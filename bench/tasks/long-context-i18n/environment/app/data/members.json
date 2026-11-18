@@ -1,0 +1,22 @@
+{
+  "members": [
+    {
+      "id": 1,
+      "name": "Jonas Weber",
+      "email": "jonas@example.org"
+    },
+    {
+      "id": 2,
+      "name": "Amara Nwosu"
+    },
+    {
+      "id": 3,
+      "name": "Lena Fischer",
+      "email": "lena@example.org"
+    },
+    {
+      "id": 4,
+      "name": "Ravi Kapoor"
+    }
+  ]
+}

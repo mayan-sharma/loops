@@ -1,0 +1,7 @@
+# Harbor overlay (`harbor run --extra-docker-compose <this file>`): lets task
+# containers reach the host as host.docker.internal on Linux Docker Engine.
+# Docker Desktop (Windows/macOS) provides the name already.
+services:
+  main:
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

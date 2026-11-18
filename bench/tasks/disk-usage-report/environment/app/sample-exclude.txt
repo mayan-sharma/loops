@@ -1,0 +1,7 @@
+# build output and caches are regenerated, don't count them
+build
+.cache
+
+# rotated logs
+logs/archive/*.log
+*.tmp

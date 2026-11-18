@@ -1,0 +1,11 @@
+{
+  "customers": [
+    {"id": "c-hartmann", "name": "Hartmann Logistik GmbH", "country": "DE", "tier": "gold", "email": "billing@hartmann-logistik.example"},
+    {"id": "c-brightside", "name": "Brightside Studio", "country": "US", "tier": "none", "email": "ap@brightside.example"},
+    {"id": "c-oakridge", "name": "Oakridge Dental", "country": "GB", "tier": "silver", "email": "office@oakridge.example"},
+    {"id": "c-lumen", "name": "Lumen Labs B.V.", "country": "NL", "tier": "none", "email": "finance@lumenlabs.example"},
+    {"id": "c-vogel", "name": "Vogel Brothers AG", "country": "CH", "tier": "platinum", "email": "kreditoren@vogel.example"},
+    {"id": "c-openfields", "name": "Open Fields Foundation", "country": "FR", "tier": "none", "tax_exempt": true, "email": "admin@openfields.example"},
+    {"id": "c-quill", "name": "Quill & Ink Publishing", "country": "GB", "tier": "silver", "email": "accounts@quill.example"}
+  ]
+}

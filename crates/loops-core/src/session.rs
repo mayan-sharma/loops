@@ -24,7 +24,7 @@ use std::{
 
 use serde::{Deserialize, Serialize};
 
-use crate::{Message, Role};
+use crate::{Message, Role, auth::write_atomic};
 
 /// Longest title, in characters, before it is cut and `…` appended.
 const TITLE_CHARS: usize = 60;
@@ -138,14 +138,12 @@ impl SessionStore {
     }
 
     /// Writes `session` to `<id>.json` as pretty JSON, through a temporary
-    /// file renamed over it so a crash never leaves half a file.
+    /// file renamed over it so a crash never leaves half a file (see
+    /// [`write_atomic`]).
     pub fn save(&self, session: &Session) -> io::Result<()> {
         let path = self.path(&session.id)?;
-        std::fs::create_dir_all(&self.dir)?;
         let json = serde_json::to_vec_pretty(session)?;
-        let tmp = path.with_extension("json.tmp");
-        std::fs::write(&tmp, json)?;
-        std::fs::rename(&tmp, &path)
+        write_atomic(&path, &json)
     }
 
     /// The session `id`, or `None` if there is none. An id that could reach

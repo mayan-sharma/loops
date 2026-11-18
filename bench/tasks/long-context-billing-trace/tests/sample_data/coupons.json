@@ -1,0 +1,8 @@
+{
+  "coupons": [
+    {"code": "WELCOME20", "kind": "percent", "value": 20, "expires": "2024-06-30"},
+    {"code": "FLAT10", "kind": "amount", "value": 1000},
+    {"code": "NONPROFIT50", "kind": "percent", "value": 50},
+    {"code": "SPRING15", "kind": "percent", "value": 15, "expires": "2023-05-31"}
+  ]
+}

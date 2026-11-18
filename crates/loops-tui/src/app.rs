@@ -46,6 +46,16 @@
 //! resumed session looks as it did. `/clear` (or `/new`) saves the current
 //! session and starts another; `/sessions` lists them to resume one.
 //!
+//! # Signing in
+//!
+//! `/login` lists the providers, then reuses the input box, masked, for the
+//! key. Enter checks it in the background by listing the provider's models
+//! with it; a key that works is saved (see [`loops_core::auth`]) and only its
+//! last four characters are ever said. Outside the box the key never enters
+//! [`App`], [`Mode`] or an [`AppEvent`], and the box forgets it (undo
+//! included) as soon as it is submitted. `/logout` removes the saved key. A key in the
+//! environment takes precedence, so both refuse while one is set.
+//!
 //! Because `update` takes plain values and touches no terminal, it can be unit
 //! tested by feeding it synthetic key events (see the tests at the bottom).
 
@@ -53,7 +63,7 @@ use std::{
     collections::{HashMap, HashSet},
     f32::consts::TAU,
     future::Future,
-    path::PathBuf,
+    path::{Path, PathBuf},
     sync::Arc,
     time::{Duration, Instant},
 };
@@ -64,6 +74,9 @@ use loops_core::{
     agent::{
         Agent, AgentEvent, CompactReport, Decision, INSTRUCTIONS_FILE, Instructions, TurnOptions,
     },
+    anthropic::HTTP_TIMEOUT,
+    auth::{self, ANTHROPIC, Credentials},
+    backend::{Provider, Router},
     chat::Thinking,
     lmstudio::{ModelInfo, ModelState},
     session::{Session, SessionStore, SessionSummary, title_from, unix_now},
@@ -106,6 +119,16 @@ pub enum AppEvent {
     },
     /// A line for the transcript from outside the app, e.g. a startup notice.
     Say(String),
+    /// A `/login` key check finished. `id` matches [`LoginStep::Key`]'s, so
+    /// the result of a check abandoned with Esc can be told apart and
+    /// dropped. Never carries the key: only its last four characters.
+    LoginResult {
+        /// Which check this is.
+        id: u64,
+        /// The key's last four characters once it worked and was saved, or
+        /// the error formatted for display.
+        result: Result<String, String>,
+    },
 }
 
 /// What a turn task reports.
@@ -223,7 +246,45 @@ pub enum Mode {
         /// Highlighted row, an index into [`PermissionOption::ALL`].
         selected: usize,
     },
+    /// `/login`: choosing a provider, then typing its key.
+    Login(LoginStep),
 }
+
+/// Where `/login` is. The key being typed lives only in the input box (masked).
+#[derive(Debug, Clone)]
+pub enum LoginStep {
+    /// The provider list is open; `selected` indexes [`LOGIN_PROVIDERS`].
+    Provider {
+        /// Highlighted row.
+        selected: usize,
+    },
+    /// The input box takes the key. `id` numbers the next or running check.
+    Key {
+        /// Matches [`AppEvent::LoginResult`]'s `id`; other results are stale.
+        id: u64,
+        /// Stops the check in flight, if one is.
+        abort: Option<AbortHandle>,
+    },
+}
+
+/// Steps are equal when they show the same thing: the same row, or the same
+/// check (an [`AbortHandle`] cannot be compared).
+impl PartialEq for LoginStep {
+    fn eq(&self, other: &Self) -> bool {
+        match (self, other) {
+            (Self::Provider { selected: a }, Self::Provider { selected: b }) => a == b,
+            (Self::Key { id: a, abort: x }, Self::Key { id: b, abort: y }) => {
+                a == b && x.is_some() == y.is_some()
+            }
+            _ => false,
+        }
+    }
+}
+
+impl Eq for LoginStep {}
+
+/// The providers `/login` offers, top to bottom.
+pub const LOGIN_PROVIDERS: [Provider; 1] = [Provider::Anthropic];
 
 /// One answer to the permission prompt, in the order the prompt lists them.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -252,7 +313,7 @@ impl PermissionOption {
 }
 
 /// Text pushed into the transcript by `/help`.
-const HELP_TEXT: &str = "commands:\n  /help             show this list\n  /model            pick and load a local model\n  /unload           unload the current model\n  /clear            start a new session; the old one stays saved\n  /new              start a new session (same as /clear)\n  /sessions         list this directory's sessions and resume one\n  /context          tokens used and left in the model's window\n  /compact          summarise the chat so far to free the window\n  /think [level]    how much the model thinks: off, low, medium, high, default\n  /max-tokens [n]   cap each reply at n tokens (off for no cap)\n  /quit (or /exit)  exit (also Ctrl+C or Ctrl+D)\nkeys:\n  Esc               cancel the running turn\n  Ctrl+O            show full command output (toggle)\n  PageUp/PageDown/End  scroll the transcript\n  ↑/↓ + Enter       answer a permission prompt (1/2/3 also work)\ntools the model can use (inside this directory):\n  read_file, list_files         read only; never ask\n  edit_file, write_file, bash   change things; ask first\n  \"don't ask again\" for bash is per exact command\n  AGENTS.md in the working directory is read at start and sent to the model";
+const HELP_TEXT: &str = "commands:\n  /help             show this list\n  /model            pick a model (LM Studio, or Claude after /login)\n  /unload           unload the current model\n  /login            sign in to a provider (Anthropic)\n  /logout           remove the saved Anthropic key\n  /clear            start a new session; the old one stays saved\n  /new              start a new session (same as /clear)\n  /sessions         list this directory's sessions and resume one\n  /context          tokens used and left in the model's window\n  /compact          summarise the chat so far to free the window\n  /think [level]    how much the model thinks: off, low, medium, high, default\n  /max-tokens [n]   cap each reply at n tokens (off for no cap)\n  /quit (or /exit)  exit (also Ctrl+C or Ctrl+D)\nkeys:\n  Esc               cancel the running turn\n  Ctrl+O            show full command output (toggle)\n  PageUp/PageDown/End  scroll the transcript\n  ↑/↓ + Enter       answer a permission prompt (1/2/3 also work)\ntools the model can use (inside this directory):\n  read_file, list_files         read only; never ask\n  edit_file, write_file, bash   change things; ask first\n  \"don't ask again\" for bash is per exact command\n  AGENTS.md in the working directory is read at start and sent to the model";
 
 /// Said when something must wait for the current turn (or `/compact`).
 const BUSY_TEXT: &str = "a turn is running; wait for it or press Esc to cancel";
@@ -262,6 +323,22 @@ const SESSIONS_OFF_TEXT: &str = "sessions are off: no home directory";
 
 /// Said by `/sessions` and `--resume` when nothing was saved here yet.
 const NO_SESSIONS_TEXT: &str = "no saved sessions for this directory";
+
+/// Said by `/login` and `/logout` while the environment's key is in charge.
+const ENV_KEY_TEXT: &str =
+    "ANTHROPIC_API_KEY is set in your environment and takes precedence; unset it to sign in here";
+
+/// Said by `/login` and `/logout` when the app has no providers (tests).
+const NO_PROVIDERS_TEXT: &str = "no providers configured";
+
+/// Said instead of sending a message that is an API key.
+const KEY_IN_CHAT_TEXT: &str = "that looks like an API key; use /login";
+
+/// The input box's placeholder while it takes a key and none is set.
+const KEY_PLACEHOLDER: &str = "paste your key · Enter to check · Esc to cancel";
+
+/// Masks the key in the input box.
+const KEY_MASK: char = '●';
 
 /// Said when something must wait for `/unload` to finish.
 const UNLOADING_TEXT: &str = "a model is unloading; wait for it";
@@ -351,8 +428,19 @@ pub struct App {
     turn: Option<Turn>,
     /// The `/compact` running, if any. Never at the same time as a turn.
     compaction: Option<Compaction>,
-    /// Number given to the next turn or compaction.
+    /// Number given to the next turn, compaction or `/login` key check.
     next_turn: u64,
+    /// The providers behind the agent's backend, for `/login`, `/logout` and
+    /// their notices. Set by `main` with [`App::with_router`]; tests may
+    /// leave it `None`.
+    router: Option<Arc<Router>>,
+    /// Where `/login` saves keys and `/logout` removes them; `None` for
+    /// `~/.loops/auth.json`. Tests point it at a temporary file (and, in a
+    /// test build, `None` saves nowhere).
+    pub creds_path: Option<PathBuf>,
+    /// Whether to treat `ANTHROPIC_API_KEY` as set, instead of reading the
+    /// environment; tests only.
+    pub env_key_override: Option<bool>,
     /// The agent loop, and through it the backend for model lists and loads.
     agent: Arc<Agent>,
     /// Where spawned tasks report back.
@@ -431,6 +519,9 @@ impl App {
             turn: None,
             compaction: None,
             next_turn: 0,
+            router: None,
+            creds_path: None,
+            env_key_override: None,
             agent,
             events,
         }
@@ -439,6 +530,13 @@ impl App {
     /// Saves sessions to `store` from now on; `None` turns them off.
     pub fn with_sessions(mut self, store: Option<SessionStore>) -> Self {
         self.sessions = store;
+        self
+    }
+
+    /// Signs in and out through `router`, the agent's backend, and shows its
+    /// notices.
+    pub fn with_router(mut self, router: Arc<Router>) -> Self {
+        self.router = Some(router);
         self
     }
 
@@ -478,6 +576,7 @@ impl App {
             AppEvent::Turn { turn, event } => self.on_turn(turn, event),
             AppEvent::Compacted { turn, result } => self.on_compacted(turn, result),
             AppEvent::Say(text) => self.say(text),
+            AppEvent::LoginResult { id, result } => self.on_login_result(id, result),
             // Nothing to change: the main loop redraws after every event.
             AppEvent::Resize => {}
         }
@@ -501,6 +600,8 @@ impl App {
             Mode::Sessions { .. } => self.on_sessions_key(key.code),
             Mode::Confirm { .. } => self.on_confirm_key(key.code),
             Mode::Permission { .. } => self.on_permission_key(key.code),
+            Mode::Login(LoginStep::Provider { .. }) => self.on_login_provider_key(key.code),
+            Mode::Login(LoginStep::Key { .. }) => self.on_login_key(key),
         }
     }
 
@@ -688,8 +789,278 @@ impl App {
         }
     }
 
+    /// `/login`: opens the provider list, or says why not (a turn runs, the
+    /// environment's key is in charge, or there are no providers).
+    fn login(&mut self) {
+        if self.router.is_none() {
+            self.say(NO_PROVIDERS_TEXT);
+        } else if self.env_key_set() {
+            self.say(ENV_KEY_TEXT);
+        } else {
+            self.mode = Mode::Login(LoginStep::Provider { selected: 0 });
+        }
+    }
+
+    /// Keys while `/login` lists the providers: Up/Down move, Enter asks for
+    /// the highlighted provider's key, Esc closes the list.
+    fn on_login_provider_key(&mut self, code: KeyCode) {
+        let Mode::Login(LoginStep::Provider { selected }) = &mut self.mode else {
+            return;
+        };
+        match code {
+            KeyCode::Up | KeyCode::Char('k') => *selected = selected.saturating_sub(1),
+            KeyCode::Down | KeyCode::Char('j') => {
+                if *selected + 1 < LOGIN_PROVIDERS.len() {
+                    *selected += 1;
+                }
+            }
+            KeyCode::Enter => {
+                let id = self.next_turn;
+                self.next_turn += 1;
+                self.mode = Mode::Login(LoginStep::Key { id, abort: None });
+                self.wipe_input();
+                self.input.set_mask_char(KEY_MASK);
+                self.input.set_placeholder_text(self.key_placeholder());
+            }
+            KeyCode::Esc => self.mode = Mode::Normal,
+            _ => {}
+        }
+    }
+
+    /// Keys while the input box takes a key: Enter checks it, Esc gives up,
+    /// everything else edits the (masked) box as in normal typing.
+    fn on_login_key(&mut self, key: KeyEvent) {
+        match key.code {
+            KeyCode::Enter => self.submit_key(),
+            KeyCode::Esc => {
+                self.end_login();
+                self.restore_saved_key();
+            }
+            _ => self.on_input_key(key),
+        }
+    }
+
+    /// Enter on the key step: starts checking the key in the box (see
+    /// [`Self::spawn_key_check`]) and empties the box. A blank box does nothing.
+    fn submit_key(&mut self) {
+        let text = self.input.lines().concat();
+        let key = text.trim();
+        if key.is_empty() {
+            return;
+        }
+        let Some(router) = &self.router else {
+            return;
+        };
+        let anthropic = Arc::clone(router.anthropic());
+        let key = key.to_owned();
+        self.wipe_input();
+        self.say("checking key…");
+        self.scroll_up = 0;
+        let id = self.next_turn;
+        self.next_turn += 1;
+        let abort = self.spawn_key_check(id, anthropic, key);
+        if let Mode::Login(LoginStep::Key {
+            id: step_id,
+            abort: step_abort,
+        }) = &mut self.mode
+        {
+            if let Some(old) = step_abort.replace(abort) {
+                old.abort();
+            }
+            *step_id = id;
+        }
+    }
+
+    /// Checks `key` in the background: Anthropic is signed in with it and
+    /// asked for its models. If that works the key is saved; if not, the
+    /// saved key (if any) is put back. The result arrives as
+    /// [`AppEvent::LoginResult`], carrying the key's last four characters
+    /// and never the key.
+    fn spawn_key_check(
+        &self,
+        id: u64,
+        anthropic: Arc<loops_core::anthropic::Anthropic>,
+        key: String,
+    ) -> AbortHandle {
+        let creds_path = self.creds_path.clone();
+        let events = self.events.clone();
+        let task = tokio::spawn(async move {
+            let tail = key_tail(&key);
+            anthropic.set_key(Some(key.clone()));
+            let checked = match tokio::time::timeout(HTTP_TIMEOUT, anthropic.list_models()).await {
+                Ok(Ok(_)) => Ok(()),
+                Ok(Err(err)) => Err(format!("{err:#}")),
+                Err(_) => Err(format!(
+                    "Anthropic did not answer within {}s",
+                    HTTP_TIMEOUT.as_secs()
+                )),
+            };
+            let mut credentials = load_credentials(creds_path.as_deref());
+            let result = checked.and_then(|()| {
+                credentials.set(ANTHROPIC, key);
+                credentials
+                    .save()
+                    .map_err(|err| format!("the key works but could not be saved: {err}"))
+            });
+            let result = match result {
+                Ok(()) => Ok(tail),
+                Err(err) => {
+                    // Back to what is saved, so memory and file agree.
+                    let saved = load_credentials(creds_path.as_deref());
+                    anthropic.set_key(saved.get(ANTHROPIC).map(str::to_owned));
+                    Err(err)
+                }
+            };
+            // A send error means the app has quit; nobody is left to tell.
+            let _ = events.send(AppEvent::LoginResult { id, result }).await;
+        });
+        task.abort_handle()
+    }
+
+    /// Applies the result of a key check; results of any check but the
+    /// running one (e.g. abandoned with Esc) are dropped. On success `/login`
+    /// ends; on failure it says why and waits for another key.
+    fn on_login_result(&mut self, id: u64, result: Result<String, String>) {
+        let Mode::Login(LoginStep::Key { id: step_id, abort }) = &mut self.mode else {
+            return;
+        };
+        if *step_id != id {
+            return;
+        }
+        *abort = None;
+        match result {
+            Ok(tail) => {
+                self.end_login();
+                let place = self
+                    .creds_file()
+                    .map_or("nowhere".to_owned(), |path| home_relative(&path));
+                self.say(format!("key accepted · ending …{tail} · saved to {place}"));
+            }
+            Err(err) => {
+                self.input.set_placeholder_text(self.key_placeholder());
+                self.say(format!("error: {err}"));
+            }
+        }
+    }
+
+    /// Leaves `/login`: stops any check, empties and unmasks the box, and
+    /// goes back to normal typing.
+    fn end_login(&mut self) {
+        if let Mode::Login(LoginStep::Key {
+            abort: Some(abort), ..
+        }) = &self.mode
+        {
+            abort.abort();
+        }
+        self.mode = Mode::Normal;
+        self.wipe_input();
+        self.input.clear_mask_char();
+        self.input.set_placeholder_text(PLACEHOLDER);
+    }
+
+    /// After a check was abandoned: signs Anthropic in with the saved key
+    /// again (or out, if none), since the check may have swapped in the key
+    /// being checked.
+    fn restore_saved_key(&self) {
+        let Some(router) = &self.router else {
+            return;
+        };
+        let saved = load_credentials(self.creds_path.as_deref());
+        router
+            .anthropic()
+            .set_key(saved.get(ANTHROPIC).map(str::to_owned));
+    }
+
+    /// The key step's placeholder: how to enter a key, or which key is in use.
+    fn key_placeholder(&self) -> String {
+        let tail = self
+            .router
+            .as_ref()
+            .and_then(|router| router.anthropic().key_tail());
+        match tail {
+            Some(tail) => format!("signed in · key ending …{tail} · paste a new key to replace"),
+            None => KEY_PLACEHOLDER.to_owned(),
+        }
+    }
+
+    /// `/logout`: forgets the saved Anthropic key and signs out. A Claude
+    /// model in use goes too. Refused while the environment's key is in charge.
+    fn logout(&mut self) {
+        let Some(router) = self.router.clone() else {
+            self.say(NO_PROVIDERS_TEXT);
+            return;
+        };
+        if self.env_key_set() {
+            self.say(ENV_KEY_TEXT);
+            return;
+        }
+        let mut credentials = load_credentials(self.creds_path.as_deref());
+        credentials.remove(ANTHROPIC);
+        let saved = credentials.save();
+        router.anthropic().set_key(None);
+        if let Some(id) = self.loaded_model()
+            && router.provider_of(id) == Provider::Anthropic
+        {
+            self.model_status = ModelStatus::NoModel;
+            self.context_length = None;
+        }
+        match saved {
+            Ok(()) => self.say("signed out of Anthropic"),
+            Err(err) => self.say(format!(
+                "signed out of Anthropic for this run; the saved key could not be removed: {err}"
+            )),
+        }
+    }
+
+    /// Whether `ANTHROPIC_API_KEY` holds a key (or tests say it does).
+    fn env_key_set(&self) -> bool {
+        self.env_key_override.unwrap_or_else(auth::env_key_set)
+    }
+
+    /// The file `/login` saves keys in, if there is one.
+    fn creds_file(&self) -> Option<PathBuf> {
+        if self.creds_path.is_some() {
+            return self.creds_path.clone();
+        }
+        if cfg!(test) {
+            return None;
+        }
+        Credentials::path()
+    }
+
+    /// Who serves `id`, as the router knows it, else by its name.
+    fn provider_of(&self, id: &str) -> Provider {
+        match &self.router {
+            Some(router) => router.provider_of(id),
+            None => Provider::of_model(id),
+        }
+    }
+
+    /// Empties the input box and forgets what it held: its undo history and
+    /// its cut text, which could hold a key.
+    fn wipe_input(&mut self) {
+        self.input.clear();
+        let histories = self.input.max_histories();
+        self.input.set_max_histories(histories);
+        self.input.set_yank_text("");
+    }
+
+    /// Shows the notices the router gathered (a provider that failed while
+    /// another worked).
+    fn say_notices(&mut self) {
+        let notices = self
+            .router
+            .as_ref()
+            .map(|router| router.take_notices())
+            .unwrap_or_default();
+        for notice in notices {
+            self.say(notice);
+        }
+    }
+
     /// Takes the input box contents and either runs a command or sends a message.
-    /// A message that cannot be sent yet stays in the box.
+    /// A message that cannot be sent yet stays in the box; one that is an
+    /// API key is never sent.
     fn submit(&mut self) {
         let text = self.input.lines().join("\n");
         let text = text.trim();
@@ -699,6 +1070,9 @@ impl App {
 
         if let Some(command) = text.strip_prefix('/') {
             self.run_command(command);
+        } else if looks_like_api_key(text) {
+            self.say(KEY_IN_CHAT_TEXT);
+            self.wipe_input();
         } else if !self.send(text) {
             return;
         }
@@ -761,9 +1135,13 @@ impl App {
             // Settings for the next request, so they work while a turn runs.
             "think" => self.think(arg),
             "max-tokens" => self.max_tokens(arg),
-            "model" | "unload" | "clear" | "new" | "compact" | "sessions" if self.busy() => {
+            "model" | "unload" | "clear" | "new" | "compact" | "sessions" | "login" | "logout"
+                if self.busy() =>
+            {
                 self.say(BUSY_TEXT);
             }
+            "login" => self.login(),
+            "logout" => self.logout(),
             "model" if self.is_unloading() => self.say(UNLOADING_TEXT),
             "model" => self.spawn_list(),
             "unload" => self.unload(),
@@ -1152,6 +1530,9 @@ impl App {
     /// loading or unloading; says so if nothing is loaded.
     fn unload(&mut self) {
         match &self.model_status {
+            ModelStatus::Ready(id) if self.provider_of(id) != Provider::LmStudio => {
+                self.say(format!("nothing to unload: {id} runs remotely"));
+            }
             ModelStatus::Ready(id) => {
                 let id = id.clone();
                 self.model_status = ModelStatus::Unloading(id.clone());
@@ -1170,6 +1551,12 @@ impl App {
 
     /// Applies the result of a background model task.
     fn on_model(&mut self, event: ModelEvent) {
+        if matches!(
+            event,
+            ModelEvent::ServerReady(_) | ModelEvent::ModelsListed(_) | ModelEvent::ListFailed(_)
+        ) {
+            self.say_notices();
+        }
         match event {
             ModelEvent::ServerReady(Some(model)) => {
                 self.context_length = model.context_length();
@@ -1183,6 +1570,9 @@ impl App {
             ModelEvent::ModelsListed(_) if self.busy() => self.say(BUSY_TEXT),
             // Asked for before `/unload`; a load now would race it.
             ModelEvent::ModelsListed(_) if self.is_unloading() => self.say(UNLOADING_TEXT),
+            // Asked for before `/login`; the list would take the box away
+            // from the key being typed. `/model` opens it again.
+            ModelEvent::ModelsListed(_) if matches!(self.mode, Mode::Login(_)) => {}
             ModelEvent::ModelsListed(models) if models.is_empty() => {
                 self.say("no chat models found in LM Studio");
             }
@@ -1537,6 +1927,44 @@ pub(crate) fn describe_instructions(instructions: &Instructions) -> String {
     }
 }
 
+/// Whether `text` is an Anthropic API key on its own: one word starting `sk-ant-`.
+fn looks_like_api_key(text: &str) -> bool {
+    text.starts_with("sk-ant-") && !text.contains(char::is_whitespace)
+}
+
+/// The last four characters of `key`, to say which key is meant.
+fn key_tail(key: &str) -> String {
+    let chars: Vec<char> = key.chars().collect();
+    chars[chars.len().saturating_sub(4)..].iter().collect()
+}
+
+/// The keys saved at `path`, else at `~/.loops/auth.json`. A test build
+/// without `path` gets an empty set that cannot be saved, so no test ever
+/// touches the real file.
+fn load_credentials(path: Option<&Path>) -> Credentials {
+    match path {
+        Some(path) => Credentials::load_from(path.to_owned()).0,
+        None if cfg!(test) => Credentials::default(),
+        None => Credentials::load(),
+    }
+}
+
+/// `path` with the home directory shown as `~`, e.g. `~/.loops/auth.json`.
+fn home_relative(path: &Path) -> String {
+    let rest =
+        std::env::home_dir().and_then(|home| path.strip_prefix(home).ok().map(Path::to_owned));
+    match rest {
+        Some(rest) => {
+            let parts: Vec<String> = rest
+                .components()
+                .map(|part| part.as_os_str().to_string_lossy().into_owned())
+                .collect();
+            format!("~/{}", parts.join("/"))
+        }
+        None => path.display().to_string(),
+    }
+}
+
 /// `n` with a comma between each group of three digits, e.g. `8,192`.
 fn thousands(n: u64) -> String {
     let digits = n.to_string();
@@ -1576,6 +2004,8 @@ pub mod testing {
             max_context_length: Some(262_144),
             loaded_context_length: (state == ModelState::Loaded).then_some(8192),
             capabilities: Vec::new(),
+            provider: loops_core::backend::Provider::LmStudio,
+            max_output_tokens: None,
         }
     }
 
@@ -1657,7 +2087,10 @@ pub mod testing {
         let agent = Arc::new(Agent::new(backend.clone(), Arc::new(tools), None));
         let (tx, rx) = mpsc::channel(16);
         let cwd = PathBuf::from(r"D:\projects\loops");
-        (App::new(agent, tx, cwd), backend, rx)
+        let mut app = App::new(agent, tx, cwd);
+        // Whatever the environment running the tests holds.
+        app.env_key_override = Some(false);
+        (app, backend, rx)
     }
 
     /// Makes the running turn's current round look `secs` seconds old.
@@ -3189,6 +3622,7 @@ mod tests {
             options[1],
             RequestOptions {
                 max_tokens: Some(100),
+                user_max_tokens: Some(100),
                 thinking: Thinking::Low,
             }
         );
@@ -3675,5 +4109,439 @@ mod tests {
             dir.0.display()
         );
         assert!(last_said(&app).ends_with(&on), "{}", last_said(&app));
+    }
+
+    // --- /login, /logout ------------------------------------------------------
+
+    use super::testing::FakeBackend;
+    use loops_core::{anthropic::Anthropic, backend::ModelBackend};
+
+    /// A key as `/login` would be given one; it ends `…7f3a`.
+    const KEY: &str = "sk-ant-api03-test-key-7f3a";
+
+    /// A listing with one model `/model` would offer.
+    const MODELS: &str = r#"{"data": [{"type": "model", "id": "claude-opus-5-5",
+        "max_input_tokens": 1000000, "max_tokens": 128000,
+        "capabilities": {"effort": {"supported": true},
+                         "thinking": {"types": {"adaptive": {"supported": true}}}}}],
+        "has_more": false}"#;
+
+    /// What the API answers a bad key with.
+    const UNAUTHORIZED: &str = r#"{"type": "error", "error": {"type": "authentication_error", "message": "invalid x-api-key"}}"#;
+
+    /// Answers one HTTP request with `status` and the JSON `body`, then
+    /// closes; returns the base URL.
+    fn serve_once(status: &'static str, body: &'static str) -> String {
+        use std::io::{Read, Write};
+
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let url = format!("http://{}", listener.local_addr().unwrap());
+        std::thread::spawn(move || {
+            let (mut socket, _) = listener.accept().unwrap();
+            // The requests here are GETs: the head is all there is.
+            let mut request = Vec::new();
+            let mut buf = [0; 4096];
+            while !request.windows(4).any(|w| w == b"\r\n\r\n") {
+                let n = socket.read(&mut buf).unwrap();
+                if n == 0 {
+                    break;
+                }
+                request.extend_from_slice(&buf[..n]);
+            }
+            let response = format!(
+                "HTTP/1.1 {status}\r\ncontent-type: application/json\r\ncontent-length: {}\r\nconnection: close\r\n\r\n{body}",
+                body.len()
+            );
+            socket.write_all(response.as_bytes()).unwrap();
+        });
+        url
+    }
+
+    /// An app with no model whose router's Anthropic, signed out, talks to
+    /// `url`, and which saves keys in `dir/auth.json`.
+    fn login_app(url: &str, dir: &TempDir) -> (App, Arc<Router>, mpsc::Receiver<AppEvent>) {
+        let (app, _backend, rx) = test_app(Vec::new());
+        let anthropic = Arc::new(Anthropic::with_base_url(url));
+        let router = Arc::new(Router::new(Arc::new(FakeBackend::default()), anthropic));
+        let mut app = app.with_router(Arc::clone(&router));
+        app.creds_path = Some(dir.0.join("auth.json"));
+        app.model_status = ModelStatus::NoModel;
+        (app, router, rx)
+    }
+
+    /// Nothing listens here; for tests that never reach the network.
+    const NOWHERE: &str = "http://127.0.0.1:9";
+
+    /// The key saved in `dir/auth.json`, if any.
+    fn saved_key(dir: &TempDir) -> Option<String> {
+        let (credentials, _) = Credentials::load_from(dir.0.join("auth.json"));
+        credentials.get(ANTHROPIC).map(str::to_owned)
+    }
+
+    /// Opens `/login` and picks Anthropic, so the box takes a key.
+    fn open_key_step(app: &mut App) {
+        type_line(app, "/login");
+        app.update(key(KeyCode::Enter));
+    }
+
+    fn no_line_holds_the_key(app: &App) {
+        for message in app.conversation.messages() {
+            assert!(!message.content.contains(KEY), "{}", message.content);
+        }
+    }
+
+    #[test]
+    fn login_lists_providers_then_masks_the_box_and_esc_backs_out() {
+        let dir = TempDir::new("login-steps");
+        let (mut app, router, _rx) = login_app(NOWHERE, &dir);
+        type_line(&mut app, "/login");
+        assert_eq!(app.mode, Mode::Login(LoginStep::Provider { selected: 0 }));
+        assert!(app.input.is_empty());
+        app.update(key(KeyCode::Down));
+        assert_eq!(
+            app.mode,
+            Mode::Login(LoginStep::Provider { selected: 0 }),
+            "one provider"
+        );
+
+        app.update(key(KeyCode::Enter));
+        assert!(matches!(
+            app.mode,
+            Mode::Login(LoginStep::Key { abort: None, .. })
+        ));
+        assert_eq!(app.input.mask_char(), Some('●'));
+        assert_eq!(app.input.placeholder_text(), KEY_PLACEHOLDER);
+        for c in "sk-ant".chars() {
+            app.update(key(KeyCode::Char(c)));
+        }
+        assert_eq!(app.input.lines(), ["sk-ant"]);
+
+        app.update(key(KeyCode::Esc));
+        assert_eq!(app.mode, Mode::Normal);
+        assert!(app.input.is_empty());
+        assert_eq!(app.input.mask_char(), None);
+        assert_eq!(app.input.placeholder_text(), PLACEHOLDER);
+        app.input.undo();
+        assert!(app.input.is_empty(), "undo cannot bring the key back");
+        assert!(app.conversation.messages().is_empty(), "Esc says nothing");
+
+        // Esc on the list closes it.
+        type_line(&mut app, "/login");
+        app.update(key(KeyCode::Esc));
+        assert_eq!(app.mode, Mode::Normal);
+
+        // Signed in already: the box says which key is in use.
+        router.anthropic().set_key(Some(KEY.into()));
+        open_key_step(&mut app);
+        assert_eq!(
+            app.input.placeholder_text(),
+            "signed in · key ending …7f3a · paste a new key to replace"
+        );
+    }
+
+    #[tokio::test]
+    async fn a_working_key_is_saved_and_only_its_tail_is_said() {
+        let dir = TempDir::new("login-ok");
+        let (mut app, router, mut rx) = login_app(&serve_once("200 OK", MODELS), &dir);
+        open_key_step(&mut app);
+        // Pasted text arrives as keys; the whitespace around it goes.
+        type_line(&mut app, &format!("  {KEY} "));
+        assert_eq!(last_said(&app), "checking key…");
+        assert!(app.input.is_empty());
+        assert!(matches!(
+            app.mode,
+            Mode::Login(LoginStep::Key { abort: Some(_), .. })
+        ));
+
+        app.update(rx.recv().await.unwrap());
+        assert_eq!(app.mode, Mode::Normal);
+        assert_eq!(app.input.mask_char(), None);
+        assert_eq!(app.input.placeholder_text(), PLACEHOLDER);
+        let said = last_said(&app);
+        assert!(
+            said.starts_with("key accepted · ending …7f3a · saved to "),
+            "{said}"
+        );
+        assert!(said.ends_with("auth.json"), "{said}");
+        assert_eq!(saved_key(&dir).as_deref(), Some(KEY));
+        assert!(router.anthropic().signed_in());
+        app.input.undo();
+        assert!(app.input.is_empty(), "undo cannot bring the key back");
+
+        // Neither the transcript nor the saved session holds the key.
+        no_line_holds_the_key(&app);
+        let sessions = TempDir::new("login-ok-sessions");
+        save_in(&mut app, &sessions);
+        app.conversation.push(Message::new(Role::User, "hi"));
+        app.save_session();
+        let session = load(&sessions, &app.session_id);
+        let text = serde_json::to_string(&session.messages).unwrap();
+        assert!(text.contains("ending …7f3a"));
+        assert!(!text.contains(KEY));
+    }
+
+    #[tokio::test]
+    async fn a_rejected_key_saves_nothing_and_asks_again() {
+        let dir = TempDir::new("login-rejected");
+        let url = serve_once("401 Unauthorized", UNAUTHORIZED);
+        let (mut app, router, mut rx) = login_app(&url, &dir);
+        open_key_step(&mut app);
+        type_line(&mut app, KEY);
+        app.update(rx.recv().await.unwrap());
+
+        assert_eq!(
+            last_said(&app),
+            "error: GET /v1/models returned 401 Unauthorized: invalid x-api-key"
+        );
+        assert!(matches!(
+            app.mode,
+            Mode::Login(LoginStep::Key { abort: None, .. })
+        ));
+        assert_eq!(app.input.mask_char(), Some('●'));
+        assert!(app.input.is_empty());
+        assert_eq!(saved_key(&dir), None);
+        assert!(!dir.0.join("auth.json").exists());
+        assert_eq!(router.anthropic().key_tail(), None);
+        no_line_holds_the_key(&app);
+    }
+
+    #[tokio::test]
+    async fn a_rejected_key_puts_the_saved_one_back() {
+        let dir = TempDir::new("login-rejected-saved");
+        let (mut credentials, _) = Credentials::load_from(dir.0.join("auth.json"));
+        credentials.set(ANTHROPIC, "sk-ant-saved-1111");
+        credentials.save().unwrap();
+        let url = serve_once("401 Unauthorized", UNAUTHORIZED);
+        let (mut app, router, mut rx) = login_app(&url, &dir);
+        router.anthropic().set_key(Some("sk-ant-saved-1111".into()));
+        open_key_step(&mut app);
+        type_line(&mut app, KEY);
+        app.update(rx.recv().await.unwrap());
+
+        assert_eq!(router.anthropic().key_tail().as_deref(), Some("1111"));
+        assert_eq!(saved_key(&dir).as_deref(), Some("sk-ant-saved-1111"));
+        assert_eq!(
+            app.input.placeholder_text(),
+            "signed in · key ending …1111 · paste a new key to replace"
+        );
+    }
+
+    #[tokio::test]
+    async fn esc_during_a_check_abandons_it_and_its_result() {
+        let dir = TempDir::new("login-esc");
+        // Accepts the connection and never answers.
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let url = format!("http://{}", listener.local_addr().unwrap());
+        let (mut app, router, mut rx) = login_app(&url, &dir);
+        open_key_step(&mut app);
+        type_line(&mut app, KEY);
+        let Mode::Login(LoginStep::Key { id, .. }) = app.mode else {
+            panic!("on the key step: {:?}", app.mode);
+        };
+        // Let the check start and swap the key in.
+        for _ in 0..10 {
+            tokio::task::yield_now().await;
+        }
+
+        app.update(key(KeyCode::Esc));
+        assert_eq!(app.mode, Mode::Normal);
+        assert_eq!(app.input.mask_char(), None);
+        assert!(!router.anthropic().signed_in(), "the unchecked key is gone");
+        tokio::task::yield_now().await;
+        assert!(rx.try_recv().is_err(), "the check was stopped");
+
+        // A result that was already on its way changes nothing.
+        let said = app.conversation.messages().len();
+        app.update(AppEvent::LoginResult {
+            id,
+            result: Ok("7f3a".into()),
+        });
+        assert_eq!(app.mode, Mode::Normal);
+        assert_eq!(app.conversation.messages().len(), said);
+        drop(listener);
+    }
+
+    #[test]
+    fn a_result_for_another_check_is_dropped() {
+        let dir = TempDir::new("login-stale");
+        let (mut app, _router, _rx) = login_app(NOWHERE, &dir);
+        open_key_step(&mut app);
+        let step = app.mode.clone();
+        let Mode::Login(LoginStep::Key { id, .. }) = step else {
+            panic!("on the key step: {step:?}");
+        };
+        app.update(AppEvent::LoginResult {
+            id: id + 1,
+            result: Ok("7f3a".into()),
+        });
+        app.update(AppEvent::LoginResult {
+            id: id + 1,
+            result: Err("boom".into()),
+        });
+        assert_eq!(app.mode, step);
+        assert!(app.conversation.messages().is_empty());
+    }
+
+    #[tokio::test]
+    async fn login_and_logout_wait_for_the_turn() {
+        let (mut app, _backend, _rx) = chat_app(Vec::new());
+        type_line(&mut app, "hello");
+        assert!(app.busy());
+        type_line(&mut app, "/login");
+        assert_eq!(last_said(&app), BUSY_TEXT);
+        type_line(&mut app, "/logout");
+        assert_eq!(last_said(&app), BUSY_TEXT);
+        assert!(!matches!(app.mode, Mode::Login(_)));
+    }
+
+    #[test]
+    fn the_environments_key_takes_precedence() {
+        let dir = TempDir::new("login-env");
+        let (mut credentials, _) = Credentials::load_from(dir.0.join("auth.json"));
+        credentials.set(ANTHROPIC, KEY);
+        credentials.save().unwrap();
+        let (mut app, router, _rx) = login_app(NOWHERE, &dir);
+        router.anthropic().set_key(Some("sk-ant-env-2222".into()));
+        app.env_key_override = Some(true);
+
+        type_line(&mut app, "/login");
+        assert_eq!(last_said(&app), ENV_KEY_TEXT);
+        assert_eq!(app.mode, Mode::Normal);
+        type_line(&mut app, "/logout");
+        assert_eq!(last_said(&app), ENV_KEY_TEXT);
+        assert_eq!(saved_key(&dir).as_deref(), Some(KEY), "the file stays");
+        assert_eq!(router.anthropic().key_tail().as_deref(), Some("2222"));
+    }
+
+    #[test]
+    fn login_and_logout_need_providers() {
+        let mut app = plain_app();
+        type_line(&mut app, "/login");
+        assert_eq!(last_said(&app), NO_PROVIDERS_TEXT);
+        assert_eq!(app.mode, Mode::Normal);
+        type_line(&mut app, "/logout");
+        assert_eq!(last_said(&app), NO_PROVIDERS_TEXT);
+    }
+
+    #[test]
+    fn logout_forgets_the_key_and_drops_a_claude_model() {
+        let dir = TempDir::new("logout");
+        let (mut credentials, _) = Credentials::load_from(dir.0.join("auth.json"));
+        credentials.set(ANTHROPIC, KEY);
+        credentials.save().unwrap();
+        let (mut app, router, _rx) = login_app(NOWHERE, &dir);
+        router.anthropic().set_key(Some(KEY.into()));
+        app.model_status = ModelStatus::Ready("claude-opus-5-5".into());
+        app.context_length = Some(1_000_000);
+
+        type_line(&mut app, "/logout");
+        assert_eq!(last_said(&app), "signed out of Anthropic");
+        assert_eq!(app.model_status, ModelStatus::NoModel);
+        assert_eq!(app.context_length, None);
+        assert!(!router.anthropic().signed_in());
+        assert!(!dir.0.join("auth.json").exists());
+
+        // A local model stays.
+        app.model_status = ModelStatus::Ready(READY_MODEL.into());
+        app.context_length = Some(8192);
+        type_line(&mut app, "/logout");
+        assert_eq!(last_said(&app), "signed out of Anthropic");
+        assert_eq!(app.model_status, ModelStatus::Ready(READY_MODEL.into()));
+        assert_eq!(app.context_length, Some(8192));
+    }
+
+    #[tokio::test]
+    async fn a_message_that_is_an_api_key_is_not_sent() {
+        let (mut app, backend, _rx) = chat_app(Vec::new());
+        type_line(&mut app, KEY);
+        assert_eq!(last_said(&app), KEY_IN_CHAT_TEXT);
+        assert_eq!(app.conversation.messages().len(), 1);
+        assert!(app.input.is_empty());
+        app.input.undo();
+        assert!(app.input.is_empty(), "undo cannot bring the key back");
+        assert!(!app.busy());
+        tokio::task::yield_now().await;
+        assert!(backend.chats.lock().unwrap().is_empty());
+
+        // Talking about keys is fine.
+        type_line(&mut app, "where do sk-ant- keys come from?");
+        assert!(app.busy());
+    }
+
+    #[tokio::test]
+    async fn unloading_a_remote_model_says_there_is_nothing_to_unload() {
+        let (mut app, backend, mut rx) = test_app(Vec::new());
+        app.model_status = ModelStatus::Ready("claude-opus-5-5".into());
+        type_line(&mut app, "/unload");
+        assert_eq!(
+            last_said(&app),
+            "nothing to unload: claude-opus-5-5 runs remotely"
+        );
+        assert_eq!(
+            app.model_status,
+            ModelStatus::Ready("claude-opus-5-5".into())
+        );
+        tokio::task::yield_now().await;
+        assert!(rx.try_recv().is_err(), "nothing was spawned");
+        assert!(backend.unloads.lock().unwrap().is_empty());
+    }
+
+    #[tokio::test]
+    async fn a_providers_failure_is_said_after_a_listing() {
+        let dir = TempDir::new("login-notice");
+        let url = serve_once("401 Unauthorized", UNAUTHORIZED);
+        let (mut app, router, _rx) = login_app(&url, &dir);
+        router.anthropic().set_key(Some(KEY.into()));
+        let models = router.list_models().await.unwrap();
+        app.update(AppEvent::Model(ModelEvent::ModelsListed(models)));
+        let said: Vec<&str> = app
+            .conversation
+            .messages()
+            .iter()
+            .map(|m| m.content.as_str())
+            .collect();
+        assert_eq!(
+            said,
+            [
+                "Anthropic: GET /v1/models returned 401 Unauthorized: invalid x-api-key",
+                "no chat models found in LM Studio",
+            ]
+        );
+        assert!(router.take_notices().is_empty(), "said once");
+    }
+
+    #[test]
+    fn a_listing_does_not_interrupt_login() {
+        let dir = TempDir::new("login-listing");
+        let (mut app, _router, _rx) = login_app(NOWHERE, &dir);
+        type_line(&mut app, "/login");
+        app.update(AppEvent::Model(ModelEvent::ModelsListed(vec![model(
+            READY_MODEL,
+            ModelState::Loaded,
+        )])));
+        assert_eq!(app.mode, Mode::Login(LoginStep::Provider { selected: 0 }));
+    }
+
+    #[test]
+    fn help_lists_login_and_logout() {
+        let mut app = plain_app();
+        type_line(&mut app, "/help");
+        let help = last_said(&app);
+        assert!(
+            help.contains("/model            pick a model (LM Studio, or Claude after /login)")
+        );
+        assert!(help.contains("/login            sign in to a provider (Anthropic)"));
+        assert!(help.contains("/logout           remove the saved Anthropic key"));
+    }
+
+    #[test]
+    fn paths_under_home_are_shown_from_tilde() {
+        let home = std::env::home_dir().expect("a home directory");
+        let path = home.join(".loops").join("auth.json");
+        assert_eq!(home_relative(&path), "~/.loops/auth.json");
+        let elsewhere = PathBuf::from("/nowhere/auth.json");
+        if !elsewhere.starts_with(&home) {
+            assert_eq!(home_relative(&elsewhere), elsewhere.display().to_string());
+        }
     }
 }

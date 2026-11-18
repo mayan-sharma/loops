@@ -1,0 +1,204 @@
+{
+  "version": 1,
+  "tickets": [
+    {
+      "id": 1,
+      "title": "VPN drops every 30 minutes",
+      "description": "Since the client update the VPN disconnects roughly every half hour.",
+      "status": "in_progress",
+      "priority": "high",
+      "reporter": "dave",
+      "assignee": "bob",
+      "tags": [
+        "vpn",
+        "network"
+      ],
+      "created_at": "2024-05-02T08:14:00Z",
+      "updated_at": "2024-05-06T10:02:00Z",
+      "closed_at": null,
+      "resolution": null
+    },
+    {
+      "id": 2,
+      "title": "Request: second monitor for reception",
+      "description": "",
+      "status": "open",
+      "priority": "low",
+      "reporter": "erin",
+      "assignee": null,
+      "tags": [
+        "hardware"
+      ],
+      "created_at": "2024-05-03T09:30:00Z",
+      "updated_at": "2024-05-03T09:30:00Z",
+      "closed_at": null,
+      "resolution": null
+    },
+    {
+      "id": 3,
+      "title": "Payroll export fails with timeout",
+      "description": "The monthly payroll export times out after 60s.",
+      "status": "waiting",
+      "priority": "urgent",
+      "reporter": "dave",
+      "assignee": "carol",
+      "tags": [
+        "payroll",
+        "export"
+      ],
+      "created_at": "2024-05-04T07:45:00Z",
+      "updated_at": "2024-05-05T16:20:00Z",
+      "closed_at": null,
+      "resolution": null
+    },
+    {
+      "id": 4,
+      "title": "Printer on floor 2 jams",
+      "description": "Paper jam on every duplex job.",
+      "status": "closed",
+      "priority": "normal",
+      "reporter": "erin",
+      "assignee": "bob",
+      "tags": [
+        "hardware",
+        "printer"
+      ],
+      "created_at": "2024-04-22T13:05:00Z",
+      "updated_at": "2024-04-25T11:00:00Z",
+      "closed_at": "2024-04-25T11:00:00Z",
+      "resolution": "replaced the fuser unit"
+    },
+    {
+      "id": 5,
+      "title": "Password reset email never arrives",
+      "description": "Users on the eu tenant do not get reset emails.",
+      "status": "open",
+      "priority": "high",
+      "reporter": "bob",
+      "assignee": null,
+      "tags": [
+        "email",
+        "auth"
+      ],
+      "created_at": "2024-05-06T11:12:00Z",
+      "updated_at": "2024-05-06T11:12:00Z",
+      "closed_at": null,
+      "resolution": null
+    },
+    {
+      "id": 6,
+      "title": "Shared drive permissions for new hires",
+      "description": "",
+      "status": "open",
+      "priority": "normal",
+      "reporter": "alice",
+      "assignee": "carol",
+      "tags": [
+        "access"
+      ],
+      "created_at": "2024-05-01T15:40:00Z",
+      "updated_at": "2024-05-02T09:00:00Z",
+      "closed_at": null,
+      "resolution": null
+    },
+    {
+      "id": 7,
+      "title": "Laptop battery swelling",
+      "description": "Battery is visibly swollen, do not charge.",
+      "status": "in_progress",
+      "priority": "urgent",
+      "reporter": "erin",
+      "assignee": "alice",
+      "tags": [
+        "hardware",
+        "safety"
+      ],
+      "created_at": "2024-05-07T08:01:00Z",
+      "updated_at": "2024-05-07T08:30:00Z",
+      "closed_at": null,
+      "resolution": null
+    },
+    {
+      "id": 8,
+      "title": "Calendar invites show wrong time zone",
+      "description": "",
+      "status": "waiting",
+      "priority": "normal",
+      "reporter": "dave",
+      "assignee": "bob",
+      "tags": [
+        "calendar"
+      ],
+      "created_at": "2024-04-18T10:10:00Z",
+      "updated_at": "2024-04-20T14:00:00Z",
+      "closed_at": null,
+      "resolution": null
+    },
+    {
+      "id": 9,
+      "title": "Old wiki pages return 404",
+      "description": "",
+      "status": "closed",
+      "priority": "low",
+      "reporter": "bob",
+      "assignee": "carol",
+      "tags": [
+        "wiki"
+      ],
+      "created_at": "2024-04-10T12:00:00Z",
+      "updated_at": "2024-04-30T09:15:00Z",
+      "closed_at": "2024-04-30T09:15:00Z",
+      "resolution": "redirects added"
+    },
+    {
+      "id": 10,
+      "title": "Badge reader at side door offline",
+      "description": "Facilities says the reader has no network.",
+      "status": "open",
+      "priority": "high",
+      "reporter": "erin",
+      "assignee": null,
+      "tags": [
+        "network",
+        "facilities"
+      ],
+      "created_at": "2024-05-07T06:55:00Z",
+      "updated_at": "2024-05-07T06:55:00Z",
+      "closed_at": null,
+      "resolution": null
+    },
+    {
+      "id": 11,
+      "title": "Install design tools for marketing",
+      "description": "",
+      "status": "waiting",
+      "priority": "low",
+      "reporter": "dave",
+      "assignee": "carol",
+      "tags": [
+        "software"
+      ],
+      "created_at": "2024-04-15T09:00:00Z",
+      "updated_at": "2024-04-16T09:00:00Z",
+      "closed_at": null,
+      "resolution": null
+    },
+    {
+      "id": 12,
+      "title": "Phishing email reported by finance",
+      "description": "Suspicious invoice email, see attachment.",
+      "status": "closed",
+      "priority": "urgent",
+      "reporter": "dave",
+      "assignee": "alice",
+      "tags": [
+        "security",
+        "email"
+      ],
+      "created_at": "2024-05-05T07:20:00Z",
+      "updated_at": "2024-05-05T09:00:00Z",
+      "closed_at": "2024-05-05T09:00:00Z",
+      "resolution": "blocked sender, notified staff"
+    }
+  ]
+}

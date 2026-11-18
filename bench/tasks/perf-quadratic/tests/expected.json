@@ -1,0 +1,40 @@
+{
+  "fail_to_pass": [
+    "test_hidden_intervals.py::test_hidden_find_overlaps_200k_is_fast",
+    "test_hidden_intervals.py::test_hidden_merge_200k_is_fast"
+  ],
+  "pass_to_pass": [
+    "test_hidden_intervals.py::test_hidden_batch_end_to_end",
+    "test_hidden_intervals.py::test_hidden_merge_accepts_generator",
+    "test_hidden_intervals.py::test_hidden_merge_adjacent_integers_do_not_merge",
+    "test_hidden_intervals.py::test_hidden_merge_basic",
+    "test_hidden_intervals.py::test_hidden_merge_chain_in_reverse_order",
+    "test_hidden_intervals.py::test_hidden_merge_duplicates_and_points",
+    "test_hidden_intervals.py::test_hidden_merge_empty",
+    "test_hidden_intervals.py::test_hidden_merge_nested_and_unsorted",
+    "test_hidden_intervals.py::test_hidden_merge_random_matches_reference[0]",
+    "test_hidden_intervals.py::test_hidden_merge_random_matches_reference[1]",
+    "test_hidden_intervals.py::test_hidden_merge_random_matches_reference[2]",
+    "test_hidden_intervals.py::test_hidden_merge_random_matches_reference[3]",
+    "test_hidden_intervals.py::test_hidden_merge_random_matches_reference[4]",
+    "test_hidden_intervals.py::test_hidden_merge_rejects_reversed",
+    "test_hidden_intervals.py::test_hidden_merge_returns_list_of_tuples_and_keeps_input",
+    "test_hidden_intervals.py::test_hidden_merge_touching_endpoints_merge",
+    "test_hidden_intervals.py::test_hidden_overlaps_basic",
+    "test_hidden_intervals.py::test_hidden_overlaps_containment_and_long_intervals",
+    "test_hidden_intervals.py::test_hidden_overlaps_duplicates_report_every_index",
+    "test_hidden_intervals.py::test_hidden_overlaps_empty",
+    "test_hidden_intervals.py::test_hidden_overlaps_helper_unchanged",
+    "test_hidden_intervals.py::test_hidden_overlaps_random_matches_reference[0]",
+    "test_hidden_intervals.py::test_hidden_overlaps_random_matches_reference[1]",
+    "test_hidden_intervals.py::test_hidden_overlaps_random_matches_reference[2]",
+    "test_hidden_intervals.py::test_hidden_overlaps_random_matches_reference[3]",
+    "test_hidden_intervals.py::test_hidden_overlaps_random_matches_reference[4]",
+    "test_hidden_intervals.py::test_hidden_overlaps_rejects_reversed",
+    "test_hidden_intervals.py::test_hidden_overlaps_symmetry",
+    "test_hidden_intervals.py::test_hidden_overlaps_touching_and_points",
+    "test_hidden_intervals.py::test_hidden_overlaps_types",
+    "test_hidden_intervals.py::test_hidden_overlaps_unsorted_inputs_sorted_output",
+    "test_hidden_intervals.py::test_hidden_total_covered"
+  ]
+}

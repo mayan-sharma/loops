@@ -1,0 +1,10 @@
+customer_id,name,email,city,country
+1001,José Álvarez,Jose.Alvarez@example.com,Málaga,es
+1002,Jürgen Müller,j.mueller@example.de,München,DE
+1003,Søren Kierkegaard,soren@example.dk,København,dk
+1004,Nguyễn Văn An,an.nguyen@example.vn,Hà Nội,VN
+1005,Zoë Dvořák,Zoe.Dvorak@example.cz,Brno,CZ
+1006,"Müller-Lüdenscheidt, Anna",anna@example.de,Köln,DE
+1007,Ana  Lúcia   Ribeiro,ana.ribeiro@example.com.br,São Paulo,br
+1008,Tom Baker,tom.baker@example.co.uk,London,GB
+,orphan row without id,,,

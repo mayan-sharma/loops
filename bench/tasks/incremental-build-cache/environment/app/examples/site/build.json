@@ -1,0 +1,9 @@
+{
+  "plugin": "rules.py",
+  "rules": [
+    {"target": "public/index.html", "inputs": ["src/header.txt", "src/index.txt"], "command": "concat"},
+    {"target": "public/about.html", "inputs": ["src/header.txt", "src/about.txt"], "command": "concat"},
+    {"target": "public/sitemap.txt", "inputs": ["public/index.html", "public/about.html"], "command": "sitemap"},
+    {"target": "public/stats.txt", "inputs": ["public/sitemap.txt"], "command": "wordcount"}
+  ]
+}

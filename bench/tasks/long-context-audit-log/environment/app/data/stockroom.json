@@ -1,0 +1,6 @@
+{
+  "currency_symbol": "$",
+  "low_stock_margin": 0,
+  "default_location_kind": "shelf",
+  "audit_log": "audit.jsonl"
+}

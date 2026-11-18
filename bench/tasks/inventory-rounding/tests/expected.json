@@ -1,0 +1,43 @@
+{
+  "fail_to_pass": [
+    "test_hidden_rounding.py::test_hidden_large_invoice",
+    "test_hidden_rounding.py::test_hidden_line_total_half_up[0.125-1-0-0.13]",
+    "test_hidden_rounding.py::test_hidden_line_total_half_up[1.005-1-0-1.01_0]",
+    "test_hidden_rounding.py::test_hidden_line_total_half_up[1.005-1-0-1.01_1]",
+    "test_hidden_rounding.py::test_hidden_report_lines_add_up",
+    "test_hidden_rounding.py::test_hidden_round_money_half_up[0.005-0.01]",
+    "test_hidden_rounding.py::test_hidden_round_money_half_up[0.125-0.13]",
+    "test_hidden_rounding.py::test_hidden_round_money_half_up[1.005-1.01]",
+    "test_hidden_rounding.py::test_hidden_round_money_half_up[2.665-2.67]",
+    "test_hidden_rounding.py::test_hidden_round_money_half_up[2.675-2.68_1]",
+    "test_hidden_rounding.py::test_hidden_round_money_half_up[raw6-5.03]",
+    "test_hidden_rounding.py::test_hidden_subtotal_half_cent_lines",
+    "test_hidden_rounding.py::test_hidden_subtotal_is_sum_of_rounded_lines",
+    "test_hidden_rounding.py::test_hidden_tax_half_up",
+    "test_hidden_rounding.py::test_hidden_tax_on_rounded_subtotal"
+  ],
+  "pass_to_pass": [
+    "test_hidden_existing_models.py::test_hidden_invoice_add_and_remove",
+    "test_hidden_existing_models.py::test_hidden_line_validation",
+    "test_hidden_existing_models.py::test_hidden_negative_price_rejected",
+    "test_hidden_existing_models.py::test_hidden_product_price_is_decimal",
+    "test_hidden_existing_models.py::test_hidden_to_decimal_goes_through_str_for_floats",
+    "test_hidden_existing_models.py::test_hidden_to_decimal_rejects_garbage",
+    "test_hidden_existing_pricing.py::test_hidden_discounted_line",
+    "test_hidden_existing_pricing.py::test_hidden_empty_invoice",
+    "test_hidden_existing_pricing.py::test_hidden_simple_line",
+    "test_hidden_existing_pricing.py::test_hidden_subtotal_tax_total",
+    "test_hidden_existing_report.py::test_hidden_format_money",
+    "test_hidden_existing_report.py::test_hidden_lines_csv",
+    "test_hidden_existing_report.py::test_hidden_render_invoice_rows",
+    "test_hidden_rounding.py::test_hidden_csv_uses_half_up",
+    "test_hidden_rounding.py::test_hidden_line_total_half_up[0.333-1-0-0.33]",
+    "test_hidden_rounding.py::test_hidden_line_total_half_up[0.335-3-0-1.01]",
+    "test_hidden_rounding.py::test_hidden_line_total_half_up[10.05-1-50-5.03]",
+    "test_hidden_rounding.py::test_hidden_line_total_half_up[19.99-3-15-50.97]",
+    "test_hidden_rounding.py::test_hidden_line_total_half_up[2.35-1-10-2.12]",
+    "test_hidden_rounding.py::test_hidden_round_money_half_up[1.004-1.00]",
+    "test_hidden_rounding.py::test_hidden_round_money_half_up[10-10.00]",
+    "test_hidden_rounding.py::test_hidden_round_money_half_up[2.675-2.68_0]"
+  ]
+}

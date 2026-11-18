@@ -1,0 +1,6 @@
+{
+  "charges": [
+    {"customer": "c-oakridge", "date": "2024-02-12", "description": "Onboarding session", "amount_cents": 15000},
+    {"customer": "c-vogel", "date": "2024-01-18", "description": "Custom SSO setup", "amount_cents": 45000}
+  ]
+}

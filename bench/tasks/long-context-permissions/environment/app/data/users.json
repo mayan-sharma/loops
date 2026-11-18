@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "users": [
+    {
+      "username": "alice",
+      "display_name": "Alice Moreau",
+      "role": "admin",
+      "active": true
+    },
+    {
+      "username": "bob",
+      "display_name": "Bob Okafor",
+      "role": "agent",
+      "active": true
+    },
+    {
+      "username": "carol",
+      "display_name": "Carol Nguyen",
+      "role": "agent",
+      "active": true
+    },
+    {
+      "username": "dave",
+      "display_name": "Dave Kim",
+      "role": "viewer",
+      "active": true
+    },
+    {
+      "username": "erin",
+      "display_name": "Erin Silva",
+      "role": "viewer",
+      "active": true
+    },
+    {
+      "username": "frank",
+      "display_name": "Frank Haddad",
+      "role": "agent",
+      "active": false
+    }
+  ]
+}

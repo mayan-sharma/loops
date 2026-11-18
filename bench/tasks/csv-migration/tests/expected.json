@@ -1,0 +1,22 @@
+{
+  "fail_to_pass": [
+    "test_hidden_migration.py::test_hidden_dates_are_iso",
+    "test_hidden_migration.py::test_hidden_duplicates_merged_into_legacy_ids",
+    "test_hidden_migration.py::test_hidden_emails_normalised_and_sorted",
+    "test_hidden_migration.py::test_hidden_empty_city_is_null_and_plan_normalised",
+    "test_hidden_migration.py::test_hidden_migrate_new_export",
+    "test_hidden_migration.py::test_hidden_migrate_new_export_rules[amy@example.com-legacy_ids-value2]",
+    "test_hidden_migration.py::test_hidden_migrate_new_export_rules[ines.duarte@example.com-signup_date-2024-01-05]",
+    "test_hidden_migration.py::test_hidden_migrate_new_export_rules[kj@example.com-name-Kim, \"KJ\" Jae]",
+    "test_hidden_migration.py::test_hidden_migrate_new_export_rules[ola@example.com-name-Ola Berg-Lund]",
+    "test_hidden_migration.py::test_hidden_migrate_new_export_rules[zed@example.com-city-None]",
+    "test_hidden_migration.py::test_hidden_migrate_reproduces_the_output",
+    "test_hidden_migration.py::test_hidden_one_entry_per_person",
+    "test_hidden_migration.py::test_hidden_output_entry_fields",
+    "test_hidden_migration.py::test_hidden_output_exists_and_has_top_level_shape",
+    "test_hidden_migration.py::test_hidden_output_matches_exactly",
+    "test_hidden_migration.py::test_hidden_quoted_fields",
+    "test_hidden_migration.py::test_hidden_same_day_tie_later_row_wins"
+  ],
+  "pass_to_pass": []
+}

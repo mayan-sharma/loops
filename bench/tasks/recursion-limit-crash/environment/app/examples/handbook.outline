@@ -1,0 +1,28 @@
+%title Team handbook
+%owner Platform group
+# The handbook is rendered to the wiki every night.
+
+Introduction {#intro}
+  | Welcome to the platform team.
+  | Start here & ask questions <early>.
+  Goals
+    Reliability
+      | Four nines for the public API.
+    Developer speed
+  Non-goals
+How we work
+  Planning
+    Weekly sync
+    Quarterly goals
+      Writing goals
+      Reviewing goals
+  On-call
+    | One week at a time.
+    Handover
+    Escalation
+      Severity 1
+      Severity 2
+  Goals
+Appendix {#intro-2}
+  Glossary
+  Introduction

@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "locations": [
+    {
+      "code": "A-01",
+      "name": "Aisle A, shelf 1",
+      "kind": "shelf",
+      "capacity": 1000
+    },
+    {
+      "code": "A-02",
+      "name": "Aisle A, shelf 2",
+      "kind": "shelf",
+      "capacity": 600
+    },
+    {
+      "code": "B-01",
+      "name": "Bin row B, bin 1",
+      "kind": "bin",
+      "capacity": 200
+    },
+    {
+      "code": "DOCK-1",
+      "name": "Receiving dock",
+      "kind": "dock",
+      "capacity": null
+    },
+    {
+      "code": "P-10",
+      "name": "Pallet space 10",
+      "kind": "pallet",
+      "capacity": 2000
+    }
+  ]
+}

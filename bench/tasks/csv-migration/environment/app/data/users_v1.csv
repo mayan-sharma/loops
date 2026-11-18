@@ -1,0 +1,311 @@
+user_id,full_name,email,signup_date,plan,city
+1377,Chloé Petrov,chloe.petrov@corp.example.net,03 Nov 2022,Pro,"Austin, TX"
+1119,Lena Rossi,lena.rossi@mail.example.org ,07/11/2021, team,Uppsala
+1361,Ugo Haddad,ugo.haddad45@example.com,2021-04-20,free,
+1640,Nils Kowalski,nils.kowalski32@corp.example.net,22 Jun 2022,TEAM,Uppsala
+1678,Elena Moreau,elena.moreau68@acme.io,12/20/2022,PRO,Uppsala
+1200,  Nils Müller ,Nils.muller@example.com,05/25/2022,pro ,
+1014,Kenji García,kenji.garcia50@fastmail.test,10 Aug 2024,Free,"Austin, TX"
+1131,José Moreau,jose.moreau46@example.com,01/29/2024, team,Sofia
+1120,Chloé García,chloe.garcia66@fastmail.test,23 Nov 2021,pro,Lyon
+1561,Bea Nguyen,  Bea.Nguyen@Corp.Example.Net  ,24 Feb 2022,FREE,Cork
+1188,Dana Novak,dana.novak@acme.io,07/21/2023,Free,Porto
+1509,Marta Nguyen, marta.lindqvist@example.com,04/10/2023,Free,Porto
+1203,  Kenji Olsen ,kenji.olsen@corp.example.net,14 Sep 2021, pro,Hanoi
+1038,Pedro Byrne,pedro.byrne@corp.example.net,05/14/2024,Free,Osaka
+1591,Chloé Haddad,chloe.haddad62@example.com,14 Nov 2023, free,Osaka
+1498,Elena Byrne,  Elena.Byrne@Example.Com  ,2024-02-29, team,Osaka
+1691,Bruno Müller,bruno.muller@acme.io,7 Aug 2024,free ,Uppsala
+1109,Dana Rossi,dana.rossi26@acme.io,05/11/2024,Team,Lyon
+1656,Vera Ibrahim,vera.ibrahim31@mail.example.org,11 Mar 2023,FREE,Cork
+1616,Quinn Rossi,quinn.rossi@acme.io,27 Feb 2023,Team,Turin
+1555,Elena Park,elena.park@mail.example.org,27 Oct 2022,pro,Hanoi
+1275,Alice Novak,alice.novak@corp.example.net,2022-02-23, free,
+1173,  Zoë Novak ,zoe.novak62@example.com,19 Mar 2024,pro,
+1139,  Gustav Park ,gustav.park@mail.example.org,2022-12-09,FREE,Cork
+1456,  Dana Haddad ,dana.haddad@acme.io,4 Sep 2023,FREE,Valencia
+1209,Lena Petrov,lena.petrov95@mail.example.org,29 Jan 2021,team,Porto
+1634,Ugo Novak,ugo.novak@corp.example.net,9 May 2023,Team,Sofia
+1010,Lena García,lena.garcia@acme.io,28 Jul 2023, team,Uppsala
+1334,Pedro Dubois,pedro.dubois7@acme.io,2024-06-26,PRO,Lagos
+1466,Yusuf Petrov,yusuf.petrov@example.com,2022-05-08,Free,Gdańsk
+1450,Tara Müller,tara.muller@corp.example.net,07/09/2021, team,
+1324,Wei Costa,wei.costa97@mail.example.org,01/12/2024,Pro,Lyon
+1157,Mei Lindqvist,mei.lindqvist86@corp.example.net,2022-05-05, pro,Gdańsk
+1753,Alice Petrov,alice.petrov@acme.io,2021-07-28,free ,Beirut
+1302,Bea Tanaka,bea.tanaka26@corp.example.net,2022-04-02,team,Sofia
+1644,Zoë Kowalski,Zoe.kowalski@example.com,16 Jun 2022,PRO,Brno
+1609,Quinn Fischer,quinn.fischer@corp.example.net,20 Feb 2022,FREE,Hanoi
+1134,Pedro Müller, pedro.muller@example.com,22 Jun 2024,PRO,
+1702,Ugo Park,ugo.park@mail.example.org,29 Jul 2024, free,Beirut
+1388,Quinn Okafor,Quinn.okafor@example.com,05/18/2021, free,Gdańsk
+1303,Vera Olsen,vera.olsen@example.com,02/24/2024,free ,Uppsala
+1407,Zoë Costa,zoe.costa@fastmail.test,2022-06-14,free ,Turin
+1405,Hana Silva, hana.silva@corp.example.net,09 Jan 2021,PRO,Valencia
+1502,Marta Okafor,marta.okafor@fastmail.test,12 Nov 2022,team ,Bremen
+1599,Lena Nguyen,lena.ibrahim@corp.example.net ,09/18/2023, team,Brno
+1719,Zoë Dubois,  Zoe.Dubois@Fastmail.Test  ,2021-06-15,free ,Paris
+1054,Pedro Olsen,pedro.olsen@corp.example.net,2022-04-23,free ,Gdańsk
+1217,Elena Lindqvist,elena.lindqvist@acme.io,06/19/2021,FREE,Paris
+1046,Ugo Müller,ugo.muller27@corp.example.net,2022-05-23,FREE,Brno
+1313,Ivan Byrne,ivan.byrne67@fastmail.test,14 Mar 2022,TEAM,Osaka
+1029,Bruno Haddad,bruno.haddad@acme.io,2021-05-06,team ,"Austin, TX"
+1140,Mei Byrne,mei.byrne95@mail.example.org,2021-03-15,PRO,Lagos
+1707,Mei Olsen, mei.olsen@corp.example.net,2024-04-12,free,"Austin, TX"
+1233,  Vera Lindqvist ,vera.lindqvist@example.com,11/04/2022, free,
+1226,Hana Haddad,hana.haddad@corp.example.net,07/23/2022,pro ,Beirut
+1728,Elena Petrov,elena.petrov21@example.com,07/05/2023,free,Gdańsk
+1444,Zoë Ibrahim,zoe.ibrahim87@corp.example.net,2022-07-08,pro ,Gdańsk
+1345,Xenia García,xenia.lindqvist79@acme.io,13 Mar 2021,Free,
+1370,  Kenji Costa ,kenji.costa@mail.example.org,02/03/2021, pro,Bremen
+1163,Carl Haddad,carl.haddad@fastmail.test,2023-09-08,PRO,Brno
+1174,Gustav Fischer,gustav.fischer@fastmail.test,12/11/2022,Free,Porto
+1756,Lena Ibrahim,lena.ibrahim@mail.example.org,25 Mar 2021,PRO,Gdańsk
+1258,Quinn Haddad,quinn.haddad71@fastmail.test,20 Sep 2024,Pro,Cork
+1284,Pedro Müller,pedro.muller@acme.io,2023-11-13, free,Lagos
+1018,Hana Park,hana.park80@example.com,2021-12-18,pro,
+1686,Dana Novak,dana.novak40@fastmail.test,11 May 2024,Team,Sofia
+1760,  José Novak ,jose.novak@mail.example.org,17 Jan 2022,team,
+1589,Pedro Fischer,pedro.fischer@acme.io ,2023-03-17,Pro,Sofia
+1123,Vera Kowalski,vera.kowalski81@mail.example.org,03/27/2021,pro ,Porto
+1740,Sven Rossi,sven.rossi73@example.com,29 Apr 2023, team,Hanoi
+1588,Farah Müller,farah.muller@corp.example.net,2023-01-14,TEAM,Cork
+1710,Dmitri Dubois,dmitri.dubois@corp.example.net,01/29/2022,team ,Osaka
+1390,Wei Silva,wei.silva@corp.example.net,06/07/2022,PRO,Sofia
+1353,Bea Okafor,  Bea.Okafor@Corp.Example.Net  ,02/01/2023,pro ,Hanoi
+1135,Gustav Nguyen,gustav.nguyen4@mail.example.org,03 Jun 2021, free,Cork
+1688,Dana García, dana.novak40@fastmail.test,27 Jan 2022, team,
+1100,José Costa, jose.park@acme.io,2023-11-22, pro,Paris
+1543,Xenia Novak,xenia.novak92@example.com,10 Apr 2024,Pro,Valencia
+1537,Rosa Fischer,Rosa.novak@example.com,2023-07-04,Team,Valencia
+1292,Xenia Fischer,xenia.okafor@acme.io ,2022-02-02, team,Turin
+1746,Jules Rossi,jules.rossi@mail.example.org,11/08/2022, team,Lyon
+1605,José Okafor,jose.okafor@mail.example.org,21 Jan 2022,free ,Paris
+1286,Dana García,dana.garcia@example.com,2023-01-24,free ,Uppsala
+1105,Bruno Moreau,bruno.moreau@corp.example.net,2024-08-27,TEAM,Sofia
+1243,Zoë Kowalski,zoe.kowalski72@fastmail.test,2024-03-11,Pro,"Portland, OR"
+1186,Marta Lindqvist,marta.lindqvist@fastmail.test,18 Jul 2021, free,Brno
+1446,  Kenji Novak ,kenji.novak80@example.com,02/14/2023,pro,
+1522,Alice Lindqvist,alice.lindqvist64@acme.io,1 Feb 2023,Team,Lagos
+1463,Gustav Costa,GUSTAV.COSTA89@ACME.IO,2023-02-22,team,"Austin, TX"
+1639,Mei Lindqvist,mei.lindqvist@acme.io,12/08/2021,PRO,Bremen
+1088,Yusuf Moreau,YUSUF.MOREAU@EXAMPLE.COM,2024-04-09,free,Osaka
+1063,Chloé Lindqvist,chloe.lindqvist@example.com,16 Oct 2022, pro,Brno
+1547,Chloé Tanaka,chloe.tanaka@fastmail.test,13 Apr 2023,Team,"Portland, OR"
+1695,Bruno Nguyen,bruno.nguyen87@corp.example.net,09/20/2021,team ,Sofia
+1396,Chloé Rossi,CHLOE.ROSSI@ACME.IO,2023-08-21, pro,"Austin, TX"
+1581,Carl Müller,carl.muller@acme.io,2024-02-17,free ,Valencia
+1384,Hana Kowalski,HANA.KOWALSKI@FASTMAIL.TEST,2021-12-06,free ,Brno
+1717,Zoë Dubois,zoe.dubois@fastmail.test,06/07/2023,pro ,Cork
+1115,Dana Olsen,dana.olsen@acme.io,01 Jul 2021,team ,Paris
+1218,Bruno Müller,bruno.muller@mail.example.org,05/06/2024, free,Osaka
+1659,Pedro Moreau,pedro.moreau39@example.com,09/18/2023,team ,Turin
+1191,Sven Olsen,sven.olsen11@mail.example.org,2022-10-04, team,Porto
+1199,Olga Petrov,olga.petrov@corp.example.net,2021-02-08,free ,Valencia
+1316,  Chloé Olsen ,chloe.olsen@mail.example.org,7 Apr 2021,pro,Hanoi
+1491,Dana Nguyen,dana.nguyen@example.com,2021-11-06,team,Cork
+1682,Tara Novak,  Tara.Novak14@Corp.Example.Net  ,2021-07-03,team ,Beirut
+1364,Rosa Silva,rosa.silva@example.com,2021-06-17, team,Gdańsk
+1328,Dmitri Dubois,dmitri.dubois81@fastmail.test,01/19/2024,free ,Valencia
+1528,Olga Fischer,olga.fischer71@fastmail.test,10/29/2024,free,"Austin, TX"
+1294,Ugo Müller,ugo.muller60@mail.example.org,02/11/2022,Team,Paris
+1397,Nils Haddad,nils.haddad67@acme.io,02/13/2023,Team,Sofia
+1540,Kenji García,kenji.garcia@fastmail.test,02/04/2022,free ,Hanoi
+1242,Amir Haddad,  Amir.Haddad@Mail.Example.Org  ,2024-07-14,free ,Bremen
+1366,Carl García,carl.garcia64@mail.example.org ,27 Jun 2024,Free,Brno
+1050,Ugo Okafor,Ugo.okafor8@example.com,10/09/2021,TEAM,Brno
+1416,Tara Costa,tara.costa@example.com,25 Nov 2023, pro,Turin
+1468,Bruno Costa,bruno.costa@mail.example.org,14 Apr 2021,team ,
+1126,Carl Tanaka,carl.tanaka93@example.com,2023-02-02,team ,
+1578,Mei García,mei.garcia85@example.com,20 Oct 2023,pro ,Lyon
+1748,Ivan Park,ivan.park@acme.io,12/13/2022,team ,"Austin, TX"
+1146,Tara Kowalski,  Tara.Kowalski33@Fastmail.Test  ,24 Mar 2023,Team,Brno
+1347,  Xenia Byrne , xenia.lindqvist79@acme.io,2023-08-04, pro,"Austin, TX"
+1252,Dmitri Nguyen,Dmitri.nguyen@acme.io,2023-01-24,free,Osaka
+1721,Dmitri Lindqvist,dmitri.lindqvist@fastmail.test,10/01/2021,Team,Turin
+1150,Dmitri Kowalski, dmitri.kowalski@example.com,06/26/2021,free ,Bremen
+
+1627,Farah Müller,farah.muller93@corp.example.net,25 Feb 2021, team,Lagos
+1482,Kenji Nguyen,kenji.nguyen@example.com,05/28/2023,pro ,"Portland, OR"
+1533,Rosa Novak,rosa.novak@example.com,2022-08-01,pro,Hanoi
+1330,Jules Costa,Jules.costa@acme.io,12/23/2021, pro,Turin
+
+1280,Ugo Lindqvist,ugo.lindqvist46@corp.example.net,29 May 2023,Free,Sofia
+1424,Vera Petrov,vera.petrov52@example.com,10 May 2023,FREE,Beirut
+1438,Pedro Silva,pedro.silva63@example.com,7 Jan 2021,pro,Sofia
+1005,Lena Park,lena.rossi@example.com,15 Dec 2021,PRO,Bremen
+1295,Gustav Silva,gustav.silva@example.com,2022-08-17,team,Lagos
+1613,Rosa Fischer,rosa.fischer30@example.com,01/11/2024,team,
+
+1569,Pedro Silva,pedro.silva@acme.io,12/05/2022,free,Hanoi
+1630,Farah Kowalski,Farah.muller93@corp.example.net,08/19/2021, team,Lyon
+1477,Kenji Park,kenji.park64@fastmail.test ,2021-09-21,free ,Lyon
+1459,Amir Ibrahim, amir.ibrahim68@corp.example.net,11 Dec 2023, free,Lyon
+1129,Gustav Okafor,gustav.okafor@corp.example.net,4 Feb 2024, pro,
+1525,  Lena Tanaka ,lena.tanaka@mail.example.org,28 Sep 2023,Team,Osaka
+1183,Vera Rossi,Vera.lindqvist@acme.io,1 Feb 2022,pro,"Austin, TX"
+1425,Xenia Haddad,xenia.haddad@corp.example.net,11/13/2023, team,
+1419,Ivan García, ivan.garcia@fastmail.test,19 Aug 2022,free ,Lyon
+1007,José Nguyen,jose.nguyen@mail.example.org,11/12/2022,team,Lyon
+1102,Rosa Costa,rosa.costa7@fastmail.test,04 Nov 2021,TEAM,Porto
+1737,Hana Nguyen,Hana.nguyen87@fastmail.test,2021-01-07,pro ,"Portland, OR"
+1653,Gustav Dubois,gustav.dubois@acme.io,03/13/2022,Free,Gdańsk
+1674,Ivan Novak,ivan.novak52@mail.example.org,09/02/2024,PRO,Beirut
+1488,Nils Costa,nils.costa89@acme.io,8 Sep 2024,team,"Portland, OR"
+1550,Olga Moreau,olga.moreau@example.com,16 Jan 2024,Team,"Portland, OR"
+1166,Vera Moreau,vera.moreau@acme.io,2 Jul 2021,Team,Hanoi
+1474,Amir Novak,amir.novak@example.com,09/12/2022,free ,Lyon
+1435,Tara Silva,tara.silva@acme.io,2022-06-08,PRO,Turin
+1742,  Lena Tanaka , lena.novak@fastmail.test,12/19/2022,Team,Cork
+1238,Mei Kowalski,mei.kowalski@corp.example.net,24 Sep 2023,team,Uppsala
+1621,Mei Petrov,mei.petrov@corp.example.net,06 Dec 2023, pro,Beirut
+1094,José Park,jose.park@acme.io,30 Nov 2022, pro,Osaka
+1320,Jules Petrov,jules.petrov59@fastmail.test,2021-03-09, team,Porto
+1090,Ugo Tanaka,ugo.tanaka@corp.example.net,2023-03-31,free,Porto
+1025,Marta Fischer,marta.fischer@acme.io,2021-03-05,TEAM,Beirut
+1132,Dmitri Kowalski,DMITRI.KOWALSKI75@MAIL.EXAMPLE.ORG,17 Oct 2022,pro ,
+1036,Ivan Byrne,Ivan.muller@example.com,11 Oct 2021,Pro,Bremen
+1178,Sven Haddad,sven.haddad@mail.example.org,2024-03-14,free ,Sofia
+1073,Lena Dubois,lena.dubois@mail.example.org,2024-10-20,free ,Hanoi
+1296,Bruno Tanaka,bruno.tanaka67@mail.example.org,2022-04-11,team,Uppsala
+1564,Kenji Tanaka,kenji.tanaka59@acme.io,24 Apr 2022,FREE,Paris
+1664,  Hana Ibrahim ,hana.ibrahim@fastmail.test,06/10/2024,PRO,
+1308,Lena Moreau,lena.moreau77@acme.io,2023-02-27,Team,Gdańsk
+1752,José Moreau,jose.moreau20@example.com,04/07/2024,FREE,Lyon
+1453,Kenji Rossi,kenji.rossi@mail.example.org,11/04/2021,team,Valencia
+1021,Yusuf Müller,yusuf.muller78@mail.example.org,5 Apr 2024,free ,"Austin, TX"
+1714,Bruno Rossi,bruno.rossi@corp.example.net,31 Dec 2023, team,Turin
+1222,José Costa,jose.costa@acme.io,23 Dec 2021,Free,
+1165,Elena Novak,elena.novak35@mail.example.org,7 Jul 2021, pro,Lagos
+1337,Pedro Dubois, pedro.dubois7@acme.io,2 Jan 2021,pro,Brno
+1189,Bea Ibrahim,bea.ibrahim@fastmail.test,31 Jul 2023,free ,Paris
+1305,Pedro Petrov,pedro.petrov@acme.io,02 Sep 2021,team,Brno
+1649,Farah Novak,farah.novak@example.com,11 Jan 2024, pro,
+1572,Hana Costa,hana.costa48@acme.io,17 May 2021,Pro,Brno
+1544,Lena Haddad,lena.haddad@example.com,27 Sep 2022, free,Gdańsk
+1567,Kenji Tanaka, kenji.tanaka59@acme.io,2021-10-22,free ,Hanoi
+1723,  José Haddad ,jose.haddad1@acme.io,01/20/2022, team,Bremen
+1712,Farah Petrov,farah.petrov5@corp.example.net,09/19/2023,pro,
+1230,Rosa Kowalski,rosa.kowalski@corp.example.net,2023-10-15,free,Porto
+1112,Amir Nguyen,amir.nguyen@fastmail.test,28 May 2021, pro,Uppsala
+1137,Amir Kowalski,amir.kowalski@mail.example.org,2021-11-11, team,Paris
+1648,Zoë Lindqvist,ZOE.KOWALSKI@EXAMPLE.COM,31 Mar 2021,pro,Porto
+1227,Ivan Lindqvist,ivan.lindqvist@corp.example.net,04/06/2022,FREE,"Portland, OR"
+1332,Marta Tanaka,marta.tanaka72@mail.example.org,06/22/2023, pro,Lyon
+1722,Jules Tanaka,jules.tanaka@mail.example.org,2023-05-23,free ,Beirut
+1325,Yusuf Silva, yusuf.silva@mail.example.org,06/21/2024,free ,Porto
+1142,Ivan Novak,ivan.novak@example.com,10/18/2021,pro ,Brno
+1154,Zoë Moreau,zoe.moreau@corp.example.net,22 Apr 2022,Team,Osaka
+1071,Lena Dubois,lena.dubois@mail.example.org,02/16/2023,free ,
+1265,Nils Park,nils.park97@example.com ,2023-11-28,FREE,Osaka
+,,,,,
+1703,Mei Olsen,mei.olsen@corp.example.net,2023-09-04,TEAM,Lyon
+1236,Kenji Silva,kenji.silva69@corp.example.net,15 Jan 2022, free,Gdańsk
+1374,Ugo Rossi,ugo.rossi34@corp.example.net,07/10/2022,Pro,Turin
+1195,  Hana Tanaka ,hana.tanaka@mail.example.org,04/24/2023, pro,Porto
+1096,José Novak,  Jose.Park@Acme.Io  ,2022-01-01, free,"Portland, OR"
+1486,Yusuf Dubois,yusuf.dubois@acme.io,1 Sep 2023,Team,
+1205,Lena Petrov,lena.petrov95@mail.example.org,26 Mar 2024,pro ,Gdańsk
+1725,José Novak,Jose.haddad1@acme.io,4 Jul 2021,TEAM,Lagos
+1077,Chloé Novak,chloe.novak@acme.io,21 Sep 2021, team,
+1059,Elena Nguyen,elena.nguyen47@acme.io,2022-10-24,team ,
+
+1085,Xenia Novak, xenia.novak@corp.example.net,09/10/2022,Team,Lyon
+1250,Farah Tanaka,farah.tanaka@mail.example.org,2022-08-07,pro,Gdańsk
+1558,Ugo García,ugo.garcia@example.com,1 Mar 2024, team,Bremen
+1381,Chloé Moreau,chloe.petrov@corp.example.net ,2023-12-18,free,
+1342,Xenia Lindqvist,xenia.lindqvist79@acme.io,22 Sep 2021,Team,Valencia
+1409,Marta Park,marta.park51@mail.example.org,2024-06-04, pro,"Austin, TX"
+1443,Ivan García,  Ivan.Garcia@Example.Com  ,5 May 2021,TEAM,Cork
+1593,Zoë Okafor,  Zoe.Okafor@Example.Com  ,2022-02-20,pro,Bremen
+1288,Xenia Okafor,xenia.okafor@acme.io,02/26/2024,free ,Porto
+1471,Dmitri Fischer,dmitri.fischer@fastmail.test,06/01/2024, pro,Lyon
+1254,Dmitri Nguyen,Dmitri.nguyen@acme.io,2024-01-30,TEAM,
+1480,  Wei Müller ,wei.muller38@mail.example.org,10/05/2023,TEAM,Lagos
+1144,Chloé Park,chloe.park@fastmail.test,16 Jan 2024,team,Valencia
+1757,Marta García,marta.garcia@mail.example.org,02/09/2022,team,Hanoi
+1531,Bruno Costa,bruno.costa22@corp.example.net,02/27/2024,Team,Lagos
+1045,Olga Lindqvist,olga.lindqvist@fastmail.test,03/10/2021,TEAM,"Portland, OR"
+1402,Hana Olsen,hana.silva@corp.example.net ,23 Oct 2022,TEAM,Turin
+1169,Wei Novak,  Wei.Novak17@Acme.Io  ,12/24/2023,free,Osaka
+1698,Tara Kowalski,tara.kowalski50@example.com,21 May 2021,team ,Bremen
+1655,Gustav Dubois,gustav.dubois@acme.io ,1 Jul 2023,free,Porto
+1042,Tara Okafor,tara.okafor20@mail.example.org,2023-01-19,Team,Gdańsk
+1269,Nils Petrov,nils.petrov@fastmail.test,12 Jun 2023,Team,Osaka
+1026,Alice Novak,  Alice.Novak@Mail.Example.Org  ,09/20/2022,free ,Sofia
+1272,Nils Petrov,Nils.petrov@fastmail.test,2024-05-13,pro ,Lagos
+1636,Elena Costa,elena.costa@example.com,10 Jan 2021,Pro,Porto
+1744,Nils Fischer,nils.fischer@corp.example.net,2023-08-26,pro,Valencia
+1182,Vera Lindqvist,vera.lindqvist@acme.io,2024-10-02,free ,"Portland, OR"
+
+1442,Quinn Silva,  Quinn.Silva@Example.Com  ,2022-10-09, free,Osaka
+1663,Quinn García,quinn.garcia@acme.io ,2 Apr 2021,team,Brno
+1351,Zoë Petrov,zoe.petrov87@mail.example.org,11/17/2021,Team,"Portland, OR"
+1495,Gustav Novak,gustav.novak64@corp.example.net,01 Nov 2021,Free,Brno
+1671,Bruno Ibrahim,bruno.ibrahim@mail.example.org,01 Aug 2021,FREE,Lyon
+1081,Alice Okafor,alice.okafor@example.com,05/06/2022,free ,Paris
+1260,Mei Moreau,mei.moreau@corp.example.net,2 Sep 2024,pro,Uppsala
+1429,Xenia Nguyen,xenia.haddad@corp.example.net ,12 Jan 2021,PRO,Uppsala
+1118,Lena Rossi,lena.rossi@mail.example.org,09/05/2021, team,Turin
+1213,Lena Rossi,lena.petrov95@mail.example.org,02/27/2021,free ,Osaka
+1607,Jules Petrov,Jules.petrov@acme.io,09/20/2023,FREE,Osaka
+1056,José Rossi,jose.rossi@mail.example.org,10/09/2023, free,Cork
+1584,Bruno Okafor,bruno.okafor@acme.io,08 May 2021, free,
+1312,  Lena Tanaka ,Lena.moreau77@acme.io,05/17/2021,FREE,Bremen
+1606,Zoë Lindqvist,zoe.lindqvist@mail.example.org,2023-11-17,PRO,Lyon
+1136,Tara Costa,tara.costa@fastmail.test,2022-10-20,team ,
+1262,Quinn Ibrahim,quinn.ibrahim58@fastmail.test,04/29/2024,team ,Lagos
+1001,Lena Rossi,lena.rossi@example.com,2023-02-22,PRO,Porto
+1244,Wei Olsen,wei.olsen@corp.example.net,6 Apr 2021,team ,"Portland, OR"
+1067,Chloé Okafor,Chloe.lindqvist@example.com,2022-09-20,team ,Cork
+1447,Ugo Kowalski,ugo.kowalski@corp.example.net,2021-06-18,pro ,Lagos
+1741,  Lena Novak ,lena.novak@fastmail.test,08/28/2023,TEAM,"Portland, OR"
+1666,Carl Byrne,carl.byrne@fastmail.test,07/21/2021,FREE,Cork
+1423,Marta Lindqvist,marta.lindqvist10@acme.io,7 Mar 2024,TEAM,Brno
+1670,Sven Petrov,sven.petrov@example.com,2024-10-03,pro ,"Portland, OR"
+1735,  Hana Nguyen ,hana.nguyen87@fastmail.test,3 Sep 2021,pro ,Gdańsk
+1624,Yusuf Park,yusuf.park@acme.io,2023-01-29,team,Uppsala
+1602,Quinn Tanaka,quinn.tanaka@fastmail.test,24 Jun 2022,Pro,Osaka
+1376,Carl Petrov,carl.petrov@fastmail.test,2024-05-27,TEAM,Osaka
+1508,Marta Lindqvist,marta.lindqvist@example.com,05/08/2021,Team,Paris
+1012,Alice Olsen,Alice.olsen@example.com,2023-05-30,PRO,"Portland, OR"
+
+1277,Xenia Tanaka,xenia.tanaka@acme.io,2021-10-28,pro,Sofia
+1440,Quinn Silva,quinn.silva@example.com,04/21/2022, pro,
+1299,Quinn Park,quinn.park@acme.io,05/12/2022,pro,Beirut
+1732,  Ivan Byrne ,ivan.byrne@fastmail.test,11/12/2022,Free,Gdańsk
+1358,Jules Okafor,jules.okafor69@mail.example.org,09/24/2022, team,Hanoi
+1511,Marta Lindqvist,marta.lindqvist@example.com ,2021-04-19,pro ,
+1410,Jules Nguyen,jules.nguyen@example.com,1 Jun 2022,Team,Valencia
+1431,Dmitri García,dmitri.garcia58@fastmail.test,10 Apr 2024, team,
+1338,Ugo Novak,ugo.novak@acme.io,2 May 2021,free ,Cork
+1393,Chloé Rossi,chloe.rossi@acme.io,01/16/2024, pro,"Austin, TX"
+1356,José Byrne,jose.byrne33@example.com,2023-05-03,free ,Bremen
+1333,Carl Olsen,carl.olsen12@corp.example.net,05/30/2021,Pro,Cork
+1574,José Kowalski,jose.kowalski@mail.example.org,08/19/2024,FREE,Hanoi
+1641,Zoë Kowalski,zoe.kowalski@example.com,01/03/2023,team,Bremen
+1506,Tara Ibrahim,tara.ibrahim@corp.example.net,02 Jun 2023, pro,Sofia
+1398,Hana Silva,hana.silva@corp.example.net,2024-01-30,Pro,Cork
+1552,Marta Costa,marta.costa59@corp.example.net ,02/09/2024,TEAM,
+1051,Farah Kowalski,  Farah.Kowalski@Example.Com  ,04/10/2024, pro,Sofia
+1268,Nils Tanaka,nils.tanaka95@fastmail.test,10/29/2022, free,Paris
+1076,Mei Novak,mei.novak99@corp.example.net,03/17/2023,PRO,Sofia
+1571,Pedro Silva,pedro.silva@acme.io,09/13/2024,pro ,Hanoi
+1248,  Gustav Nguyen ,gustav.nguyen@acme.io,30 Jul 2022,free ,Bremen
+1515,Amir Olsen,amir.olsen40@example.com,1 Sep 2022,PRO,Lyon
+1597,Lena Ibrahim,lena.ibrahim@corp.example.net,2022-12-09,pro,Valencia
+1619,Quinn Costa,Quinn.rossi@acme.io,2021-03-03,pro,Uppsala
+1089,Bea Dubois,bea.dubois@example.com,11 Jun 2021,team ,Beirut
+1159,Mei Tanaka,mei.lindqvist86@corp.example.net ,07/20/2024, pro,Sofia
+1032,Ivan Müller,ivan.muller@example.com,2022-09-12, team,Brno
+1156,Dana Novak,dana.novak@corp.example.net,23 Jun 2023,Pro,Beirut
+1669,Gustav Haddad,gustav.haddad@corp.example.net,03 Nov 2023,free,
+1422,Rosa Tanaka,rosa.tanaka@fastmail.test,27 Jan 2021, free,Beirut
+
+1414,Hana Silva,hana.silva@mail.example.org,8 Aug 2021,pro,"Austin, TX"
+1519,  Alice Lindqvist , alice.lindqvist64@acme.io,2021-03-09,Pro,"Portland, OR"
+1763,Noor Haddad,noor.haddad@acme.io,2023-03-09,free,Lyon
+1766,Noor Haddad (new),NOOR.HADDAD@ACME.IO,03/09/2023,team,Cork
+1769,Leo Brandt,leo.brandt@example.com,9 Mar 2023,free,Lyon
+1772,Leo Brandt (new),LEO.BRANDT@EXAMPLE.COM,2023-03-09,team,Cork
+1774,"Okafor, Ngozi ""Zi""",zi.okafor@acme.io,07/25/2022,Pro,Lagos

@@ -1,0 +1,32 @@
+{
+  "fail_to_pass": [
+    "test_hidden_du_report.py::test_hidden_absolute_root_from_another_directory",
+    "test_hidden_du_report.py::test_hidden_bad_top_is_an_error[-3]",
+    "test_hidden_du_report.py::test_hidden_bad_top_is_an_error[0]",
+    "test_hidden_du_report.py::test_hidden_bad_top_is_an_error[ten]",
+    "test_hidden_du_report.py::test_hidden_broken_symlink_ignored",
+    "test_hidden_du_report.py::test_hidden_default_top_is_ten",
+    "test_hidden_du_report.py::test_hidden_empty_directories_listed_with_zero",
+    "test_hidden_du_report.py::test_hidden_empty_files_count_zero",
+    "test_hidden_du_report.py::test_hidden_exclude_by_name_at_any_depth",
+    "test_hidden_du_report.py::test_hidden_exclude_by_relative_path_only_matches_that_path",
+    "test_hidden_du_report.py::test_hidden_exclude_file_comments_blanks_and_whitespace",
+    "test_hidden_du_report.py::test_hidden_excluded_directory_contents_not_listed",
+    "test_hidden_du_report.py::test_hidden_hidden_entries_are_counted",
+    "test_hidden_du_report.py::test_hidden_matching_is_case_sensitive",
+    "test_hidden_du_report.py::test_hidden_missing_exclude_file_is_an_error",
+    "test_hidden_du_report.py::test_hidden_missing_root_is_an_error",
+    "test_hidden_du_report.py::test_hidden_recursive_totals_and_root",
+    "test_hidden_du_report.py::test_hidden_root_that_is_a_file_is_an_error",
+    "test_hidden_du_report.py::test_hidden_sample_top5",
+    "test_hidden_du_report.py::test_hidden_sample_with_exclude_file",
+    "test_hidden_du_report.py::test_hidden_script_exists",
+    "test_hidden_du_report.py::test_hidden_star_matches_slash_in_relative_path",
+    "test_hidden_du_report.py::test_hidden_symlink_to_directory_not_followed_or_listed",
+    "test_hidden_du_report.py::test_hidden_symlink_to_file_not_counted",
+    "test_hidden_du_report.py::test_hidden_ties_sorted_by_path",
+    "test_hidden_du_report.py::test_hidden_top_larger_than_directory_count",
+    "test_hidden_du_report.py::test_hidden_top_one"
+  ],
+  "pass_to_pass": []
+}

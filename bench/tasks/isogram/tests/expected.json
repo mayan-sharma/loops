@@ -1,0 +1,19 @@
+{
+  "fail_to_pass": [
+    "test_hidden_isogram.py::IsogramTest::test_duplicated_character_in_the_middle",
+    "test_hidden_isogram.py::IsogramTest::test_empty_string",
+    "test_hidden_isogram.py::IsogramTest::test_hypothetical_isogrammic_word_with_hyphen",
+    "test_hidden_isogram.py::IsogramTest::test_hypothetical_word_with_duplicated_character_following_hyphen",
+    "test_hidden_isogram.py::IsogramTest::test_isogram_with_duplicated_hyphen",
+    "test_hidden_isogram.py::IsogramTest::test_isogram_with_only_lower_case_characters",
+    "test_hidden_isogram.py::IsogramTest::test_longest_reported_english_isogram",
+    "test_hidden_isogram.py::IsogramTest::test_made_up_name_that_is_an_isogram",
+    "test_hidden_isogram.py::IsogramTest::test_same_first_and_last_characters",
+    "test_hidden_isogram.py::IsogramTest::test_word_with_duplicated_character_and_with_two_hyphens",
+    "test_hidden_isogram.py::IsogramTest::test_word_with_duplicated_character_in_mixed_case",
+    "test_hidden_isogram.py::IsogramTest::test_word_with_duplicated_character_in_mixed_case_lowercase_first",
+    "test_hidden_isogram.py::IsogramTest::test_word_with_one_duplicated_character",
+    "test_hidden_isogram.py::IsogramTest::test_word_with_one_duplicated_character_from_the_end_of_the_alphabet"
+  ],
+  "pass_to_pass": []
+}

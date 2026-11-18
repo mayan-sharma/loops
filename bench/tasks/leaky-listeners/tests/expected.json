@@ -1,0 +1,42 @@
+{
+  "fail_to_pass": [
+    "test_hidden_leaks.py::test_hidden_bus_is_freed",
+    "test_hidden_leaks.py::test_hidden_cache_is_per_book",
+    "test_hidden_leaks.py::test_hidden_dashboard_is_freed_when_dropped",
+    "test_hidden_leaks.py::test_hidden_dead_subscription_is_not_called_or_counted",
+    "test_hidden_leaks.py::test_hidden_dropped_dashboard_does_not_react",
+    "test_hidden_leaks.py::test_hidden_equal_books_do_not_share_prices",
+    "test_hidden_leaks.py::test_hidden_history_zero_keeps_nothing",
+    "test_hidden_leaks.py::test_hidden_invalidate_only_clears_own_book",
+    "test_hidden_leaks.py::test_hidden_long_run_stays_bounded",
+    "test_hidden_leaks.py::test_hidden_many_subscribers_freed",
+    "test_hidden_leaks.py::test_hidden_old_payloads_are_released",
+    "test_hidden_leaks.py::test_hidden_payloads_of_dropped_bus_are_freed",
+    "test_hidden_leaks.py::test_hidden_price_book_is_freed",
+    "test_hidden_leaks.py::test_hidden_server_simulation_leaves_nothing_behind",
+    "test_hidden_leaks.py::test_hidden_subscribed_object_is_freed"
+  ],
+  "pass_to_pass": [
+    "test_hidden_leaks.py::test_hidden_callable_objects_are_held_strongly",
+    "test_hidden_leaks.py::test_hidden_functions_and_lambdas_are_held_strongly",
+    "test_hidden_leaks.py::test_hidden_history_is_per_bus",
+    "test_hidden_leaks.py::test_hidden_history_size_validation",
+    "test_hidden_leaks.py::test_hidden_live_bound_method_still_works_after_gc",
+    "test_hidden_leaks.py::test_hidden_order_and_dedup_with_mixed_callbacks",
+    "test_hidden_leaks.py::test_hidden_price_cached_until_invalidated",
+    "test_hidden_repo_suite.py::test_hidden_books_for_the_same_region_are_equal",
+    "test_hidden_repo_suite.py::test_hidden_bound_method_subscriber",
+    "test_hidden_repo_suite.py::test_hidden_dashboard_follows_price_changes",
+    "test_hidden_repo_suite.py::test_hidden_dashboard_reload",
+    "test_hidden_repo_suite.py::test_hidden_history_keeps_last_events",
+    "test_hidden_repo_suite.py::test_hidden_history_size_validation",
+    "test_hidden_repo_suite.py::test_hidden_invalidate_reloads",
+    "test_hidden_repo_suite.py::test_hidden_partial_subscriber",
+    "test_hidden_repo_suite.py::test_hidden_price_is_loaded_once_per_sku",
+    "test_hidden_repo_suite.py::test_hidden_publish_calls_subscribers_in_order",
+    "test_hidden_repo_suite.py::test_hidden_publish_without_subscribers",
+    "test_hidden_repo_suite.py::test_hidden_subscribing_twice_is_a_no_op",
+    "test_hidden_repo_suite.py::test_hidden_topics_are_separate",
+    "test_hidden_repo_suite.py::test_hidden_unsubscribe"
+  ]
+}

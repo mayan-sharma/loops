@@ -1,0 +1,13 @@
+{
+  "subscriptions": [
+    {"id": "sub-100", "customer": "c-hartmann", "plan": "business", "seats": 4, "start": "2023-03-01", "coupon": "WELCOME20"},
+    {"id": "sub-200", "customer": "c-brightside", "plan": "pro", "seats": 3, "start": "2023-09-10",
+     "changes": [{"date": "2024-02-15", "plan": "business"}]},
+    {"id": "sub-300", "customer": "c-oakridge", "plan": "starter", "seats": 2, "start": "2024-02-12", "coupon": "FLAT10"},
+    {"id": "sub-400", "customer": "c-lumen", "plan": "pro", "seats": 1, "start": "2022-01-01", "end": "2024-02-20"},
+    {"id": "sub-500", "customer": "c-vogel", "plan": "business", "seats": 10, "start": "2021-05-01",
+     "changes": [{"date": "2024-01-01", "seats": 12}]},
+    {"id": "sub-600", "customer": "c-openfields", "plan": "starter", "seats": 5, "start": "2023-01-01", "coupon": "NONPROFIT50"},
+    {"id": "sub-700", "customer": "c-quill", "plan": "pro", "seats": 2, "start": "2023-04-01", "coupon": "SPRING15"}
+  ]
+}

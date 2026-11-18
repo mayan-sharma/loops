@@ -1,0 +1,30 @@
+{
+  "fail_to_pass": [
+    "test_hidden_window_rules.py::test_hidden_automatic_sweep_once_per_window",
+    "test_hidden_window_rules.py::test_hidden_automatic_sweep_uses_construction_time",
+    "test_hidden_window_rules.py::test_hidden_boundary_exact_without_denials",
+    "test_hidden_window_rules.py::test_hidden_cleanup_boundary_and_kept_state_intact",
+    "test_hidden_window_rules.py::test_hidden_cleanup_drops_idle_keys",
+    "test_hidden_window_rules.py::test_hidden_cleanup_with_nothing_tracked",
+    "test_hidden_window_rules.py::test_hidden_decorator_client_obeys_retry_after",
+    "test_hidden_window_rules.py::test_hidden_denied_requests_do_not_consume_later_capacity",
+    "test_hidden_window_rules.py::test_hidden_denied_requests_do_not_extend_lockout",
+    "test_hidden_window_rules.py::test_hidden_explicit_cleanup_resets_sweep_timer",
+    "test_hidden_window_rules.py::test_hidden_issue_repro_boundary",
+    "test_hidden_window_rules.py::test_hidden_many_idle_keys_are_freed",
+    "test_hidden_window_rules.py::test_hidden_queries_do_not_create_state",
+    "test_hidden_window_rules.py::test_hidden_retry_after_points_at_allowed_moment",
+    "test_hidden_window_rules.py::test_hidden_sliding_window_boundary"
+  ],
+  "pass_to_pass": [
+    "test_hidden_existing_limiter.py::test_hidden_allows_up_to_limit",
+    "test_hidden_existing_limiter.py::test_hidden_decorator",
+    "test_hidden_existing_limiter.py::test_hidden_keys_are_independent",
+    "test_hidden_existing_limiter.py::test_hidden_remaining",
+    "test_hidden_existing_limiter.py::test_hidden_reset",
+    "test_hidden_existing_limiter.py::test_hidden_sliding_window_counts_recent",
+    "test_hidden_existing_limiter.py::test_hidden_validation",
+    "test_hidden_existing_limiter.py::test_hidden_window_slides",
+    "test_hidden_window_rules.py::test_hidden_reset_and_counters_unchanged"
+  ]
+}

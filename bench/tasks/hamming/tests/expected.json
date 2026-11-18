@@ -1,0 +1,14 @@
+{
+  "fail_to_pass": [
+    "test_hidden_hamming.py::HammingTest::test_disallow_empty_first_strand",
+    "test_hidden_hamming.py::HammingTest::test_disallow_empty_second_strand",
+    "test_hidden_hamming.py::HammingTest::test_disallow_first_strand_longer",
+    "test_hidden_hamming.py::HammingTest::test_disallow_second_strand_longer",
+    "test_hidden_hamming.py::HammingTest::test_empty_strands",
+    "test_hidden_hamming.py::HammingTest::test_long_different_strands",
+    "test_hidden_hamming.py::HammingTest::test_long_identical_strands",
+    "test_hidden_hamming.py::HammingTest::test_single_letter_different_strands",
+    "test_hidden_hamming.py::HammingTest::test_single_letter_identical_strands"
+  ],
+  "pass_to_pass": []
+}

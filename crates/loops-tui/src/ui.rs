@@ -24,7 +24,10 @@ use ratatui::{
 use serde_json::Value;
 
 use crate::{
-    app::{App, Mode, ModelStatus, PermissionOption, ReplyEnd, ToolOutcome, Usage},
+    app::{
+        App, LOGIN_PROVIDERS, LoginStep, Mode, ModelStatus, PermissionOption, ReplyEnd,
+        ToolOutcome, Usage,
+    },
     torus,
 };
 
@@ -66,7 +69,7 @@ const SPLASH_MIN_HEIGHT: u16 = 10;
 const SPLASH_MAX_WIDTH: u16 = 90;
 
 /// The dim line under the splash torus.
-const SPLASH_HINT: &str = "/model to pick a model · type a message to begin";
+const SPLASH_HINT: &str = "/login to add a provider · /model to pick a model · type to begin";
 
 /// Lines of command output kept from each end while it is folded (see
 /// [`fold_output`]).
@@ -119,6 +122,11 @@ pub fn draw(frame: &mut Frame, app: &App) {
         } => {
             draw_permission_prompt(frame, bottom, name, scope, *selected);
         }
+        Mode::Login(LoginStep::Provider { selected }) => {
+            draw_input(frame, bottom, app);
+            draw_login_providers(frame, transcript, *selected);
+        }
+        Mode::Login(LoginStep::Key { .. }) => draw_input(frame, bottom, app),
     }
 }
 
@@ -691,7 +699,8 @@ fn call_arguments(arguments: &str) -> String {
 /// The input box: rounded, ` ❯ ` in its top border, `Message loops…` while
 /// empty (the text area's placeholder). Its color tells the state at a glance:
 /// red after a model error, magenta while the model replies (or compacts),
-/// cyan otherwise.
+/// cyan otherwise. While `/login` takes a key, the title names what to type
+/// (the text area masks it and says how in its placeholder).
 /// (The permission prompt, which takes its place, is yellow.)
 fn draw_input(frame: &mut Frame, area: Rect, app: &App) {
     let color = match app.model_status {
@@ -699,9 +708,13 @@ fn draw_input(frame: &mut Frame, area: Rect, app: &App) {
         ModelStatus::Busy(_) => Color::Magenta,
         _ => Color::Cyan,
     };
+    let title = match app.mode {
+        Mode::Login(LoginStep::Key { .. }) => format!(" {} API key ", LOGIN_PROVIDERS[0]),
+        _ => " ❯ ".to_owned(),
+    };
     let block = rounded()
         .border_style(Style::new().fg(color))
-        .title(Span::styled(" ❯ ", Style::new().fg(color).bold()));
+        .title(Span::styled(title, Style::new().fg(color).bold()));
     let inner = block.inner(area);
     frame.render_widget(block, area);
     frame.render_widget(&app.input, inner);
@@ -828,6 +841,26 @@ fn draw_sessions(
     let block = rounded()
         .title(" resume a session ")
         .title_bottom(PICKER_HINT.dim());
+    let list = List::new(rows.into_iter().map(ListItem::new)).highlight_style(HIGHLIGHT);
+    let mut state = ListState::default().with_selected(Some(selected));
+    frame.render_widget(Clear, popup);
+    frame.render_stateful_widget(list.block(block), popup, &mut state);
+}
+
+/// The `/login` popup: one row per provider, the selected row reversed.
+fn draw_login_providers(frame: &mut Frame, area: Rect, selected: usize) {
+    let rows: Vec<Line> = LOGIN_PROVIDERS
+        .iter()
+        .map(|provider| Line::raw(format!(" {provider} ")))
+        .collect();
+    let content_width = rows
+        .iter()
+        .map(Line::width)
+        .chain([PICKER_HINT.chars().count()])
+        .max()
+        .unwrap_or(0);
+    let popup = centered(area, content_width + 2, rows.len() + 2);
+    let block = rounded().title(" sign in ").title_bottom(PICKER_HINT.dim());
     let list = List::new(rows.into_iter().map(ListItem::new)).highlight_style(HIGHLIGHT);
     let mut state = ListState::default().with_selected(Some(selected));
     frame.render_widget(Clear, popup);
@@ -1996,6 +2029,67 @@ mod tests {
             "selected row is highlighted"
         );
         assert!(!reversed("qwen/qwen3.5-9b"), "other rows are not");
+    }
+
+    /// An app that can `/login` (to nowhere: nothing here reaches the network).
+    fn login_app() -> App {
+        use crate::app::testing::FakeBackend;
+        use loops_core::{anthropic::Anthropic, backend::Router};
+        use std::sync::Arc;
+
+        let router = Router::new(Arc::new(FakeBackend::default()), Arc::new(Anthropic::new()));
+        plain_app().with_router(Arc::new(router))
+    }
+
+    #[test]
+    fn login_lists_the_providers_like_the_model_picker() {
+        let mut app = login_app();
+        type_line(&mut app, "/login");
+        let buffer = render_buffer(&app, 60, 12);
+        let rows = rows(&buffer);
+        let screen = rows.join("\n");
+        assert!(screen.contains("sign in"), "{screen}");
+        assert!(screen.contains(PICKER_HINT.trim()), "{screen}");
+        assert!(
+            cell_at(&buffer, "Anthropic")
+                .modifier
+                .contains(Modifier::REVERSED),
+            "the one row is selected"
+        );
+        assert!(rows[rows.len() - 4].contains("❯"), "the box is as usual");
+    }
+
+    #[test]
+    fn the_key_step_titles_the_box_and_masks_what_is_typed() {
+        let mut app = login_app();
+        type_line(&mut app, "/login");
+        press(&mut app, KeyCode::Enter);
+        let screen = render(&app);
+        assert!(screen.contains("Anthropic API key"), "{screen}");
+        assert!(!screen.contains("sign in"), "the list is closed");
+
+        for c in "sk-ant-x".chars() {
+            press(&mut app, KeyCode::Char(c));
+        }
+        let screen = render(&app);
+        assert!(screen.contains("●●●●●●●●"), "{screen}");
+        assert!(!screen.contains("sk-ant"), "{screen}");
+
+        press(&mut app, KeyCode::Esc);
+        let screen = render(&app);
+        assert!(!screen.contains("API key"), "{screen}");
+        assert!(screen.contains("❯"), "{screen}");
+    }
+
+    #[test]
+    fn the_splash_hint_mentions_login() {
+        assert_eq!(
+            SPLASH_HINT,
+            "/login to add a provider · /model to pick a model · type to begin"
+        );
+        let app = plain_app();
+        let screen = rows(&render_buffer(&app, 80, 30)).join("\n");
+        assert!(screen.contains(SPLASH_HINT), "{screen}");
     }
 
     #[test]

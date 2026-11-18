@@ -1,0 +1,23 @@
+{
+  "fail_to_pass": [
+    "test_hidden_migration.py::test_hidden_edge_case_rows",
+    "test_hidden_migration.py::test_hidden_migrates_a_fresh_database",
+    "test_hidden_migration.py::test_hidden_null_money_aborts_without_changes",
+    "test_hidden_migration.py::test_hidden_null_price_aborts_without_changes",
+    "test_hidden_migration.py::test_hidden_rerun_on_shop_db_is_noop",
+    "test_hidden_migration.py::test_hidden_second_run_is_noop",
+    "test_hidden_migration.py::test_hidden_shop_db_customers",
+    "test_hidden_migration.py::test_hidden_shop_db_is_version_2",
+    "test_hidden_migration.py::test_hidden_shop_db_order_items",
+    "test_hidden_migration.py::test_hidden_shop_db_orders",
+    "test_hidden_migration.py::test_hidden_shop_db_products",
+    "test_hidden_migration.py::test_hidden_shop_db_schema",
+    "test_hidden_migration.py::test_hidden_shop_db_spot_checks",
+    "test_hidden_migration.py::test_hidden_status_check_constraint",
+    "test_hidden_migration.py::test_hidden_unknown_version_rejected[0]",
+    "test_hidden_migration.py::test_hidden_unknown_version_rejected[3]"
+  ],
+  "pass_to_pass": [
+    "test_hidden_migration.py::test_hidden_shop_db_integrity"
+  ]
+}

@@ -1,0 +1,465 @@
+198.51.100.15 - - [01/Nov/2024:08:10:30 +0000] "GET /healthz HTTP/1.1" 200 58466 "https://shop.example.com/" "kube-probe/1.29" 1
+198.51.100.16 - - [01/Nov/2024:08:10:37 +0000] "GET /api/products HTTP/1.1" 200 40426 "https://shop.example.com/" "python-requests/2.32.3" 28
+203.0.113.19 - - [01/Nov/2024:08:10:40 +0000] "GET /api/search?q=lamp HTTP/1.1" 200 14484 "https://shop.example.com/cart" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 40
+198.51.100.8 - - [01/Nov/2024:08:11:12 +0000] "GET /api/orders HTTP/1.1" 200 18308 "https://shop.example.com/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 120
+203.0.113.13 - - [01/Nov/2024:08:11:39 +0000] "GET /api/cart HTTP/1.1" 200 18378 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 38
+198.51.100.6 - alice [01/Nov/2024:08:11:44 +0000] "POST /api/orders HTTP/1.1" 500 42474 "-" "curl/8.4.0" 31
+198.51.100.17 - - [01/Nov/2024:08:11:56 +0000] "GET /api/orders HTTP/1.1" 200 34405 "-" "python-requests/2.32.3" 18
+198.51.100.6 - - [01/Nov/2024:08:12:25 +0000] "GET /healthz HTTP/1.1" 200 9001 "-" "kube-probe/1.29" 2
+198.51.100.24 - - [01/Nov/2024:08:12:58 +0000] "GET /healthz HTTP/1.1" 200 12900 "https://shop.example.com/" "kube-probe/1.29" 2
+203.0.113.5 - - [01/Nov/2024:08:13:01 +0000] "GET /api/products?page=39&sort=price HTTP/1.1" 200 29979 "https://shop.example.com/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 12
+198.51.100.11 - alice [01/Nov/2024:08:13:02 +0000] "GET /api/products HTTP/1.1" 200 47871 "https://shop.example.com/cart" "python-requests/2.32.3" 20
+203.0.113.50 - - [01/Nov/2024:08:13:14 +0000] "GET /api/cart HTTP/1.1" 200 29076 "https://shop.example.com/" "kube-probe/1.29" 64
+203.0.113.12 - - [01/Nov/2024:08:13:52 +0000] "POST /api/orders HTTP/1.1" 200 57121 "https://shop.example.com/" "kube-probe/1.29" 35
+203.0.113.10 - - [01/Nov/2024:08:13:59 +0000] "POST /api/orders HTTP/1.1" 200 16147 "https://shop.example.com/cart" "python-requests/2.32.3" 45
+198.51.100.22 - - [01/Nov/2024:08:14:25 +0000] "GET /account HTTP/1.1" 200 35905 "https://shop.example.com/cart" "kube-probe/1.29" 58
+198.51.100.18 - alice [01/Nov/2024:08:14:51 +0000] "GET /static/logo.png HTTP/1.1" 304 - "https://shop.example.com/" "python-requests/2.32.3" 18
+203.0.113.59 - - [01/Nov/2024:08:15:21 +0000] "GET /healthz HTTP/1.1" 200 40284 "https://shop.example.com/cart" "kube-probe/1.29" 3
+203.0.113.5 - - [01/Nov/2024:08:15:57 +0000] "GET /login HTTP/1.1" 200 36704 "https://shop.example.com/" "kube-probe/1.29" 28
+203.0.113.53 - - [01/Nov/2024:08:16:37 +0000] "GET /healthz HTTP/1.1" 200 28720 "https://shop.example.com/cart" "kube-probe/1.29" 1
+203.0.113.16 - alice [01/Nov/2024:08:16:41 +0000] "GET /account HTTP/1.1" 200 54914 "https://shop.example.com/cart" "curl/8.4.0" 18
+198.51.100.12 - - [01/Nov/2024:08:16:50 +0000] "GET /healthz HTTP/1.1" 200 48199 "-" "kube-probe/1.29" 6
+203.0.113.12 - - [01/Nov/2024:08:16:58 +0000] "GET /api/orders HTTP/1.1" 200 16688 "-" "kube-probe/1.29" 12
+198.51.100.20 - - [01/Nov/2024:08:17:24 +0000] "GET /static/logo.png HTTP/1.1" 304 - "https://shop.example.com/cart" "kube-probe/1.29" 14
+203.0.113.2 - alice [01/Nov/2024:08:17:38 +0000] "GET /api/orders HTTP/1.1" 200 6074 "https://shop.example.com/" "curl/8.4.0" 49
+203.0.113.47 - - [01/Nov/2024:08:18:15 +0000] "GET /api/search?q=tent HTTP/1.1" 200 12639 "https://shop.example.com/cart" "python-requests/2.32.3" 107
+203.0.113.58 - - [01/Nov/2024:08:18:50 +0000] "POST /api/orders HTTP/1.1" 200 24109 "https://shop.example.com/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 36
+10.0.4.17 - - [01/Nov/2024:08:19:11 +0000] "GET /login?next=%2Faccount HTTP/1.1" 200 52463 "https://shop.example.com/cart" "kube-probe/1.29" 65
+203.0.113.29 - - [01/Nov/2024:08:19:38 +0000] "GET /api/cart HTTP/1.1" 200 34794 "https://shop.example.com/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 77
+198.51.100.19 - - [01/Nov/2024:08:19:41 +0000] "GET /healthz HTTP/1.1" 200 15333 "-" "kube-probe/1.29" 1
+198.51.100.19 - - [01/Nov/2024:08:20:15 +0000] "GET /api/search?q=tent HTTP/1.1" 400 24052 "-" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 106
+203.0.113.11 - - [01/Nov/2024:08:20:44 +0000] "GET /api/products HTTP/1.1" 200 38454 "https://shop.example.com/cart" "curl/8.4.0" 66
+203.0.113.36 - - [01/Nov/2024:08:20:51 +0000] "GET /api/products?page=38&sort=price HTTP/1.1" 200 41489 "https://shop.example.com/" "kube-probe/1.29" 63
+203.0.113.57 - - [01/Nov/2024:08:21:17 +0000] "POST /api/cart HTTP/1.1" 200 14248 "-" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 25
+203.0.113.53 - - [01/Nov/2024:08:21:29 +0000] "GET /api/products HTTP/1.1" 200 9168 "-" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 21
+203.0.113.15 - - [01/Nov/2024:08:22:09 +0000] "GET /api/products HTTP/1.1" 200 19206 "https://shop.example.com/cart" "python-requests/2.32.3" 32
+203.0.113.3 - - [01/Nov/2024:08:22:46 +0000] "GET /api/products?page=5&sort=price HTTP/1.1" 200 23384 "-" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 129
+203.0.113.28 - - [01/Nov/2024:08:22:57 +0000] "GET /api/products HTTP/1.1" 200 32644 "https://shop.example.com/" "python-requests/2.32.3" 9
+203.0.113.52 - - [01/Nov/2024:08:23:01 +0000] "GET /static/logo.png HTTP/1.1" 200 18910 "https://shop.example.com/" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 61
+198.51.100.26 - alice [01/Nov/2024:08:23:11 +0000] "GET /api/orders HTTP/1.1" 404 31074 "https://shop.example.com/cart" "kube-probe/1.29" 22
+203.0.113.44 - - [01/Nov/2024:08:23:39 +0000] "GET /admin HTTP/1.1" 403 44472 "https://shop.example.com/cart" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 23
+203.0.113.36 - - [01/Nov/2024:08:24:10 +0000] "GET /api/orders HTTP/1.1" 200 49818 "https://shop.example.com/cart" "python-requests/2.32.3" 58
+198.51.100.28 - - [01/Nov/2024:08:24:12 +0000] "GET /api/products?page=1&sort=price HTTP/1.1" 404 40515 "-" "curl/8.4.0" 30
+198.51.100.21 - - [01/Nov/2024:08:24:18 +0000] "GET / HTTP/1.1" 200 33177 "https://shop.example.com/" "kube-probe/1.29" 20
+198.51.100.6 - alice [01/Nov/2024:08:24:53 +0000] "POST /api/orders HTTP/1.1" 200 15517 "https://shop.example.com/" "kube-probe/1.29" 43
+198.51.100.24 - alice [01/Nov/2024:08:24:58 +0000] "GET /favicon.ico HTTP/1.1" 404 31575 "https://shop.example.com/cart" "curl/8.4.0" 10
+203.0.113.43 - - [01/Nov/2024:08:25:13 +0000] "GET /api/products HTTP/1.1" 200 23383 "https://shop.example.com/" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 38
+198.51.100.29 - - [01/Nov/2024:08:25:37 +0000] "GET /healthz HTTP/1.1" 200 28013 "https://shop.example.com/" "kube-probe/1.29" 5
+198.51.100.19 - - [01/Nov/2024:08:26:04 +0000] "POST /api/cart HTTP/1.1" 200 15947 "https://shop.example.com/" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 83
+203.0.113.44 - - [01/Nov/2024:08:26:12 +0000] "GET /api/search?q=tent HTTP/1.1" 200 58112 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 184
+203.0.113.7 - - [01/Nov/2024:08:26:25 +0000] "GET /healthz HTTP/1.1" 200 20682 "https://shop.example.com/" "kube-probe/1.29" 1
+203.0.113.55 - - [01/Nov/2024:08:26:51 +0000] "GET /static/app.js HTTP/1.1" 200 24903 "https://shop.example.com/" "python-requests/2.32.3" 37
+203.0.113.46 - - [01/Nov/2024:08:27:26 +0000] "GET /static/logo.png HTTP/1.1" 304 - "-" "curl/8.4.0" 22
+203.0.113.6 - - [01/Nov/2024:08:27:58 +0000] "GET /api/orders HTTP/1.1" 200 55444 "-" "kube-probe/1.29" 176
+203.0.113.20 - - [01/Nov/2024:08:28:21 +0000] "GET /static/logo.png HTTP/1.1" 200 54317 "https://shop.example.com/cart" "python-requests/2.32.3" 45
+203.0.113.39 - - [01/Nov/2024:08:28:24 +0000] "GET /healthz HTTP/1.1" 200 5874 "-" "kube-probe/1.29" 1
+203.0.113.8 - - [01/Nov/2024:08:29:00 +0000] "POST /api/orders HTTP/1.1" 200 39571 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 30
+203.0.113.55 - - [01/Nov/2024:08:29:37 +0000] "GET /healthz HTTP/1.1" 200 50178 "https://shop.example.com/" "kube-probe/1.29" 2
+198.51.100.3 - - [01/Nov/2024:08:29:53 +0000] "GET /static/app.js HTTP/1.1" 200 20164 "https://shop.example.com/cart" "python-requests/2.32.3" 33
+203.0.113.12 - - [01/Nov/2024:08:30:25 +0000] "POST /login HTTP/1.1" 200 2379 "https://shop.example.com/cart" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 5
+203.0.113.44 - alice [01/Nov/2024:08:30:42 +0000] "POST /api/orders HTTP/1.1" 200 46234 "https://shop.example.com/cart" "python-requests/2.32.3" 27
+10.0.4.17 - - [01/Nov/2024:08:31:17 +0000] "GET /account HTTP/1.1" 200 18672 "-" "python-requests/2.32.3" 15
+203.0.113.23 - - [01/Nov/2024:08:31:36 +0000] "GET /api/products HTTP/1.1" 200 27658 "-" "kube-probe/1.29" 33
+203.0.113.45 - - [01/Nov/2024:08:31:38 +0000] "GET /api/orders?id=6588 HTTP/1.1" 200 28461 "https://shop.example.com/cart" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 15
+203.0.113.32 - - [01/Nov/2024:08:31:49 +0000] "GET /api/orders HTTP/1.1" 500 20532 "-" "kube-probe/1.29" 29
+203.0.113.53 - - [01/Nov/2024:08:32:12 +0000] "GET /static/app.js HTTP/1.1" 304 - "https://shop.example.com/cart" "kube-probe/1.29" 31
+203.0.113.40 - - [01/Nov/2024:08:32:42 +0000] "GET /static/app.js HTTP/1.1" 200 19699 "https://shop.example.com/cart" "kube-probe/1.29" 37
+203.0.113.46 - - [01/Nov/2024:08:33:14 +0000] "GET /healthz HTTP/1.1" 200 40312 "https://shop.example.com/" "kube-probe/1.29" 1
+203.0.113.3 - - [01/Nov/2024:08:33:48 +0000] "POST /api/orders HTTP/1.1" 200 46365 "-" "kube-probe/1.29" 82
+198.51.100.3 - alice [01/Nov/2024:08:34:21 +0000] "GET /static/logo.png HTTP/1.1" 304 - "-" "kube-probe/1.29" 55
+203.0.113.49 - - [01/Nov/2024:08:34:30 +0000] "GET /account HTTP/1.1" 200 46288 "https://shop.example.com/cart" "curl/8.4.0" 14
+203.0.113.57 - - [01/Nov/2024:08:34:50 +0000] "GET /api/search?q=tent HTTP/1.1" 200 1846 "-" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 160
+203.0.113.34 - alice [01/Nov/2024:08:35:19 +0000] "GET /healthz HTTP/1.1" 200 34587 "https://shop.example.com/cart" "kube-probe/1.29" 5
+198.51.100.16 - - [01/Nov/2024:08:35:37 +0000] "GET /account HTTP/1.1" 200 46780 "https://shop.example.com/cart" "kube-probe/1.29" 25
+203.0.113.59 - - [01/Nov/2024:08:35:51 +0000] "POST /login HTTP/1.1" 200 33867 "https://shop.example.com/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 216
+203.0.113.31 - - [01/Nov/2024:08:36:15 +0000] "GET /api/orders HTTP/1.1" 200 1536 "https://shop.example.com/cart" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 18
+198.51.100.18 - - [01/Nov/2024:08:36:24 +0000] "GET /healthz HTTP/1.1" 200 30793 "https://shop.example.com/cart" "kube-probe/1.29" 2
+198.51.100.17 - - [01/Nov/2024:08:36:56 +0000] "POST /api/cart HTTP/1.1" 200 23449 "https://shop.example.com/cart" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 19
+198.51.100.8 - - [01/Nov/2024:12:39:08 +0000] "\x16\x03\x01\x02\x00\x01" 400 157 "-" "-" 1
+203.0.113.15 - - [01/Nov/2024:08:37:10 +0000] "GET /api/cart HTTP/1.1" 200 28069 "https://shop.example.com/" "kube-probe/1.29" 27
+203.0.113.45 - - [01/Nov/2024:08:37:15 +0000] "GET /api/products HTTP/1.1" 200 24117 "https://shop.example.com/cart" "curl/8.4.0" 47
+203.0.113.8 - - [01/Nov/2024:08:37:16 +0000] "GET /healthz HTTP/1.1" 200 43620 "-" "kube-probe/1.29" 1
+198.51.100.28 - - [01/Nov/2024:08:37:25 +0000] "GET /api/orders HTTP/1.1" 200 42143 "https://shop.example.com/" "kube-probe/1.29" 35
+203.0.113.13 - - [01/Nov/2024:08:37:37 +0000] "GET /api/search?q=lamp HTTP/1.1" 200 31859 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 333
+203.0.113.13 - - [01/Nov/2024:08:37:54 +0000] "GET /api/cart HTTP/1.1" 200 51790 "https://shop.example.com/cart" "python-requests/2.32.3" 100
+203.0.113.23 - - [01/Nov/2024:08:38:10 +0000] "POST /login HTTP/1.1" 200 90 "-" "curl/8.4.0" 65
+203.0.113.32 - - [01/Nov/2024:08:38:26 +0000] "DELETE /api/cart HTTP/1.1" 200 52638 "https://shop.example.com/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 23
+203.0.113.30 - - [01/Nov/2024:08:38:35 +0000] "POST /api/cart HTTP/1.1" 200 49801 "https://shop.example.com/" "kube-probe/1.29" 62
+198.51.100.3 - - [01/Nov/2024:08:38:44 +0000] "POST /login HTTP/1.1" 302 - "https://shop.example.com/cart" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 29
+198.51.100.23 - - [01/Nov/2024:08:38:58 +0000] "GET /healthz HTTP/1.1" 200 52277 "-" "kube-probe/1.29" 1
+198.51.100.22 - - [01/Nov/2024:08:39:01 +0000] "GET / HTTP/1.1" 200 39135 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 54
+203.0.113.52 - - [01/Nov/2024:08:39:18 +0000] "GET /api/products?page=34&sort=price HTTP/1.1" 200 1946 "-" "python-requests/2.32.3" 84
+203.0.113.7 - - [01/Nov/2024:08:39:39 +0000] "GET /api/products?page=9&sort=price HTTP/1.1" 200 58892 "-" "kube-probe/1.29" 12
+203.0.113.37 - - [01/Nov/2024:08:40:19 +0000] "POST /api/cart?session=67335707 HTTP/1.1" 200 45168 "https://shop.example.com/cart" "curl/8.4.0" 23
+198.51.100.23 - - [01/Nov/2024:08:40:42 +0000] "POST /api/orders HTTP/1.1" 400 35892 "https://shop.example.com/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 52
+203.0.113.59 - - [01/Nov/2024:08:40:43 +0000] "GET /api/products HTTP/1.1" 200 25673 "-" "curl/8.4.0" 158
+203.0.113.59 - - [01/Nov/2024:08:41:07 +0000] "POST /login HTTP/1.1" 302 - "-" "kube-probe/1.29" 15
+203.0.113.16 - - [01/Nov/2024:08:41:31 +0000] "GET /login HTTP/1.1" 200 43908 "https://shop.example.com/" "curl/8.4.0" 29
+203.0.113.35 - - [01/Nov/2024:08:41:52 +0000] "GET /api/products HTTP/1.1" 200 38439 "https://shop.example.com/cart" "kube-probe/1.29" 24
+203.0.113.21 - - [01/Nov/2024:08:42:32 +0000] "POST /api/orders HTTP/1.1" 200 30666 "https://shop.example.com/cart" "kube-probe/1.29" 27
+203.0.113.22 - - [01/Nov/2024:08:43:08 +0000] "DELETE /api/cart HTTP/1.1" 200 5163 "-" "python-requests/2.32.3" 56
+203.0.113.36 - alice [01/Nov/2024:08:43:22 +0000] "GET /api/products HTTP/1.1" 200 10706 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 89
+198.51.100.22 - - [01/Nov/2024:08:43:52 +0000] "GET /static/app.js HTTP/1.1" 200 36368 "-" "curl/8.4.0" 66
+203.0.113.40 - - [01/Nov/2024:08:43:59 +0000] "GET /api/products HTTP/1.1" 200 26675 "https://shop.example.com/" "python-requests/2.32.3" 79
+198.51.100.11 - - [01/Nov/2024:08:44:06 +0000] "GET /account HTTP/1.1" 200 35328 "https://shop.example.com/cart" "kube-probe/1.29" 38
+198.51.100.26 - - [01/Nov/2024:08:44:23 +0000] "GET /healthz HTTP/1.1" 200 3719 "https://shop.example.com/cart" "kube-probe/1.29" 1
+203.0.113.16 - - [01/Nov/2024:08:44:54 +0000] "POST /login HTTP/1.1" 200 19745 "https://shop.example.com/cart" "curl/8.4.0" 5
+203.0.113.37 - - [01/Nov/2024:08:45:31 +0000] "POST /login HTTP/1.1" 200 51975 "https://shop.example.com/cart" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 11
+203.0.113.9 - - [01/Nov/2024:08:46:11 +0000] "DELETE /api/cart HTTP/1.1" 200 27145 "https://shop.example.com/" "kube-probe/1.29" 42
+198.51.100.28 - - [01/Nov/2024:08:46:34 +0000] "GET /api/products HTTP/1.1" 200 24594 "https://shop.example.com/cart" "kube-probe/1.29" 11
+198.51.100.24 - - [01/Nov/2024:08:47:01 +0000] "GET /api/products HTTP/1.1" 200 11031 "https://shop.example.com/cart" "python-requests/2.32.3" 159
+198.51.100.25 - alice [01/Nov/2024:08:47:37 +0000] "GET /login HTTP/1.1" 302 - "https://shop.example.com/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 47
+203.0.113.2 - - [01/Nov/2024:08:47:40 +0000] "GET /api/orders HTTP/1.1" 400 33975 "-" "kube-probe/1.29" 12
+
+203.0.113.58 - - [01/Nov/2024:08:48:16 +0000] "GET /static/logo.png HTTP/1.1" 200 17818 "https://shop.example.com/cart" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 47
+203.0.113.32 - - [01/Nov/2024:08:48:47 +0000] "GET /login HTTP/1.1" 200 17063 "-" "python-requests/2.32.3" 64
+203.0.113.8 - - [01/Nov/2024:08:48:54 +0000] "GET /api/orders HTTP/1.1" 200 20346 "-" "python-requests/2.32.3" 32
+198.51.100.5 - - [01/Nov/2024:08:48:57 +0000] "GET /api/search?q=shoes HTTP/1.1" 404 27501 "-" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 141
+203.0.113.34 - - [01/Nov/2024:08:49:17 +0000] "GET /api/products HTTP/1.1" 200 37515 "https://shop.example.com/" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 34
+203.0.113.50 - - [01/Nov/2024:08:49:54 +0000] "POST /api/orders HTTP/1.1" 500 29752 "https://shop.example.com/" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 52
+198.51.100.28 - - [01/Nov/2024:08:50:22 +0000] "GET /admin HTTP/1.1" 403 56264 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 209
+203.0.113.54 - - [01/Nov/2024:08:50:51 +0000] "POST /api/orders?id=2416 HTTP/1.1" 200 13021 "https://shop.example.com/" "kube-probe/1.29" 10
+203.0.113.27 - - [01/Nov/2024:08:51:09 +0000] "GET /healthz HTTP/1.1" 200 28590 "https://shop.example.com/" "kube-probe/1.29" 2
+203.0.113.26 - alice [01/Nov/2024:08:51:43 +0000] "GET /api/products?page=18&sort=price HTTP/1.1" 200 11866 "https://shop.example.com/cart" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 81
+198.51.100.9 - - [01/Nov/2024:08:51:58 +0000] "GET /static/app.js HTTP/1.1" 304 - "-" "kube-probe/1.29" 58
+198.51.100.15 - - [01/Nov/2024:08:52:07 +0000] "GET /api/products HTTP/1.1" 200 39432 "https://shop.example.com/" "curl/8.4.0" 51
+203.0.113.5 - - [01/Nov/2024:08:52:41 +0000] "DELETE /api/cart HTTP/1.1" 200 53646 "https://shop.example.com/" "python-requests/2.32.3" 34
+203.0.113.5 - - [01/Nov/2024:08:53:18 +0000] "GET /healthz HTTP/1.1" 200 8630 "-" "kube-probe/1.29" 1
+203.0.113.32 - - [01/Nov/2024:08:53:49 +0000] "GET /api/products HTTP/1.1" 200 23953 "https://shop.example.com/cart" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 30
+203.0.113.33 - - [01/Nov/2024:08:54:25 +0000] "GET /api/orders HTTP/1.1" 200 10820 "https://shop.example.com/cart" "kube-probe/1.29" 64
+198.51.100.8 - - [01/Nov/2024:08:54:44 +0000] "GET /api/products HTTP/1.1" 200 35154 "https://shop.example.com/cart" "curl/8.4.0" 26
+198.51.100.9 - - [01/Nov/2024:08:54:53 +0000] "GET /api/orders HTTP/1.1" 200 51171 "https://shop.example.com/cart" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 55
+203.0.113.16 - - [01/Nov/2024:08:55:16 +0000] "GET /api/orders HTTP/1.1" 200 25738 "-" "python-requests/2.32.3" 21
+203.0.113.42 - - [01/Nov/2024:08:55:53 +0000] "GET /api/products?page=23&sort=price HTTP/1.1" 200 55631 "https://shop.example.com/" "python-requests/2.32.3" 24
+203.0.113.48 - - [01/Nov/2024:08:56:31 +0000] "GET /api/orders?id=6609 HTTP/1.1" 200 9645 "-" "python-requests/2.32.3" 18
+10.0.4.17 - - [01/Nov/2024:08:56:51 +0000] "GET /api/products HTTP/1.1" 200 38559 "https://shop.example.com/cart" "python-requests/2.32.3" 8
+203.0.113.24 - - [01/Nov/2024:08:57:28 +0000] "GET /healthz HTTP/1.1" 200 30217 "https://shop.example.com/cart" "kube-probe/1.29" 2
+198.51.100.9 - - [01/Nov/2024:08:57:36 +0000] "GET /static/app.js?v=3.1.0 HTTP/1.1" 200 49076 "https://shop.example.com/" "python-requests/2.32.3" 128
+203.0.113.4 - - [01/Nov/2024:08:58:01 +0000] "GET /api/orders?id=9760 HTTP/1.1" 200 30583 "https://shop.example.com/cart" "curl/8.4.0" 168
+198.51.100.16 - - [01/Nov/2024:08:58:09 +0000] "GET /healthz HTTP/1.1" 200 52153 "-" "kube-probe/1.29" 1
+203.0.113.23 - - [01/Nov/2024:08:58:38 +0000] "GET /api/orders HTTP/1.1" 200 32851 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 57
+198.51.100.16 - - [01/Nov/2024:08:59:02 +0000] "GET /api/products HTTP/1.1" 200 45588 "https://shop.example.com/cart" "kube-probe/1.29" 27
+203.0.113.28 - - [01/Nov/2024:08:59:17 +0000] "GET /account HTTP/1.1" 200 23002 "-" "kube-probe/1.29" 30
+203.0.113.57 - - [01/Nov/2024:08:59:44 +0000] "DELETE /api/cart?session=75220201 HTTP/1.1" 200 2712 "https://shop.example.com/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 117
+198.51.100.23 - - [01/Nov/2024:09:00:21 +0000] "POST /api/orders?id=9479 HTTP/1.1" 200 32997 "https://shop.example.com/" "kube-probe/1.29 Ã(ÿ" 34
+203.0.113.40 - - [01/Nov/2024:09:00:34 +0000] "GET /api/products?page=18&sort=price HTTP/1.1" 200 12414 "https://shop.example.com/cart" "python-requests/2.32.3" 50
+203.0.113.21 - - [01/Nov/2024:09:00:50 +0000] "GET /healthz HTTP/1.1" 200 50487 "-" "kube-probe/1.29" 1
+203.0.113.30 - - [01/Nov/2024:09:01:13 +0000] "GET /healthz HTTP/1.1" 200 938 "-" "kube-probe/1.29" 1
+203.0.113.4 - - [01/Nov/2024:09:01:51 +0000] "GET /healthz HTTP/1.1" 200 43950 "-" "kube-probe/1.29" 1
+203.0.113.18 - - [01/Nov/2024:09:01:52 +0000] "GET /static/app.js?v=3.1.1 HTTP/1.1" 304 - "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 66
+198.51.100.3 - alice [01/Nov/2024:09:02:16 +0000] "GET /api/search?q=red+hat HTTP/1.1" 200 32871 "-" "curl/8.4.0" 226
+203.0.113.49 - - [01/Nov/2024:09:02:40 +0000] "GET /api/cart HTTP/1.1" 200 41941 "https://shop.example.com/cart" "curl/8.4.0" 10
+203.0.113.19 - - [01/Nov/2024:09:02:53 +0000] "GET /login HTTP/1.1" 302 - "-" "python-requests/2.32.3" 64
+203.0.113.24 - - [01/Nov/2024:09:03:17 +0000] "POST /login HTTP/1.1" 200 34808 "https://shop.example.com/cart" "python-requests/2.32.3 Ã(ÿ" 12
+203.0.113.21 - - [01/Nov/2024:09:03:19 +0000] "DELETE /api/cart HTTP/1.1" 200 53591 "https://shop.example.com/" "python-requests/2.32.3" 14
+203.0.113.25 - - [01/Nov/2024:09:03:20 +0000] "GET /static/app.js HTTP/1.1" 200 2575 "-" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 18
+203.0.113.46 - - [01/Nov/2024:09:03:58 +0000] "GET /api/products?page=3&sort=price HTTP/1.1" 200 39277 "https://shop.example.com/cart" "kube-probe/1.29" 12
+198.51.100.14 - - [01/Nov/2024:09:04:14 +0000] "GET /static/logo.png HTTP/1.1" 200 20049 "https://shop.example.com/" "curl/8.4.0" 101
+203.0.113.14 - - [01/Nov/2024:09:04:18 +0000] "GET /api/products?page=25&sort=price HTTP/1.1" 200 24709 "https://shop.example.com/" "kube-probe/1.29" 15
+198.51.100.26 - - [01/Nov/2024:09:04:42 +0000] "POST /login HTTP/1.1" 200 14610 "https://shop.example.com/" "curl/8.4.0" 29
+198.51.100.8 - - [01/Nov/2024:09:05:08 +0000] "GET /api/products?page=11&sort=price HTTP/1.1" 200 44583 "https://shop.example.com/" "curl/8.4.0" 33
+203.0.113.46 - - [01/Nov/2024:09:05:42 +0000] "GET /healthz HTTP/1.1" 200 54124 "https://shop.example.com/cart" "kube-probe/1.29" 2
+203.0.113.13 - - [01/Nov/2024:09:06:13 +0000] "GET /api/products?page=38&sort=price HTTP/1.1" 200 8612 "https://shop.example.com/" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 13
+203.0.113.20 - - [01/Nov/2024:09:06:50 +0000] "GET /api/products?page=22&sort=price HTTP/1.1" 200 10305 "https://shop.example.com/cart" "curl/8.4.0" 20
+198.51.100.6 - - [01/Nov/2024:09:07:20 +0000] "GET /healthz HTTP/1.1" 200 56902 "https://shop.example.com/cart" "kube-probe/1.29" 1
+203.0.113.47 - - [01/Nov/2024:09:07:26 +0000] "POST /api/orders HTTP/1.1" 200 51766 "-" "python-requests/2.32.3" 20
+198.51.100.21 - - [01/Nov/2024:09:07:26 +0000] "GET /healthz HTTP/1.1" 200 29086 "https://shop.example.com/cart" "kube-probe/1.29" 2
+203.0.113.11 - - [01/Nov/2024:09:07:41 +0000] "DELETE /api/cart HTTP/1.1" 200 15032 "https://shop.example.com/" "curl/8.4.0" 48
+203.0.113.13 - - [01/Nov/2024:09:07:45 +0000] "GET /healthz HTTP/1.1" 200 58484 "https://shop.example.com/" "kube-probe/1.29" 1
+198.51.100.12 - - [01/Nov/2024:09:08:18 +0000] "GET /api/orders HTTP/1.1" 200 20060 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 66
+203.0.113.19 - - [01/Nov/2024:09:08:57 +0000] "POST /api/cart HTTP/1.1" 400 52511 "https://shop.example.com/cart" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 35
+198.51.100.18 - - [01/Nov/2024:09:09:18 +0000] "GET /static/logo.png HTTP/1.1" 304 - "https://shop.example.com/cart" "kube-probe/1.29" 19
+203.0.113.18 - - [01/Nov/2024:09:09:19 +0000] "POST /api/orders HTTP/1.1" 200 9225 "https://shop.example.com/" "curl/8.4.0" 83
+203.0.113.48 - - [01/Nov/2024:09:09:22 +0000] "GET /healthz HTTP/1.1" 200 3911 "-" "kube-probe/1.29" 4
+203.0.113.45 - - [01/Nov/2024:09:09:48 +0000] "POST /api/orders HTTP/1.1" 200 46205 "https://shop.example.com/" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 24
+198.51.100.14 - - [01/Nov/2024:09:10:12 +0000] "GET /api/products HTTP/1.1" 200 16321 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 35
+203.0.113.13 - alice [01/Nov/2024:09:10:31 +0000] "GET /healthz HTTP/1.1" 200 41934 "https://shop.example.com/" "kube-probe/1.29" 1
+203.0.113.23 - - [01/Nov/2024:09:11:03 +0000] "GET /static/app.js HTTP/1.1" 200 39682 "https://shop.example.com/cart" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 54
+203.0.113.49 - - [01/Nov/2024:09:11:18 +0000] "GET /api/orders HTTP/1.1" 200 48239 "https://shop.example.com/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 34
+203.0.113.35 - - [01/Nov/2024:09:11:55 +0000] "POST /login HTTP/1.1" 302 - "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 53
+203.0.113.14 - - [01/Nov/2024:09:11:59 +0000] "GET /account HTTP/1.1" 200 35216 "https://shop.example.com/cart" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 40
+198.51.100.9 - - [01/Nov/2024:09:12:35 +0000] "GET /api/orders/export HTTP/1.1" 200 50558 "-" "python-requests/2.32.3" 300
+203.0.113.55 - - [01/Nov/2024:09:12:58 +0000] "GET /api/products?page=12&sort=price HTTP/1.1" 200 40812 "https://shop.example.com/cart" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 138
+203.0.113.20 - - [01/Nov/2024:09:12:58 +0000] "DELETE /api/cart HTTP/1.1" 200 35715 "https://shop.example.com/cart" "python-requests/2.32.3" 30
+203.0.113.24 - - [01/Nov/2024:09:13:07 +0000] "GET /api/products HTTP/1.1" 200 21558 "https://shop.example.com/cart" "kube-probe/1.29" 52
+198.51.100.13 - - [01/Nov/2024:09:13:39 +0000] "GET /api/orders?id=5004 HTTP/1.1" 200 52090 "https://shop.example.com/cart" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 26
+198.51.100.12 - - [01/Nov/2024:09:14:10 +0000] "POST /api/orders HTTP/1.1" 200 14450 "https://shop.example.com/" "kube-probe/1.29" 31
+203.0.113.32 - - [01/Nov/2024:09:14:44 +0000] "POST /api/orders HTTP/1.1" 200 59941 "-" "kube-probe/1.29" 12
+203.0.113.38 - - [01/Nov/2024:09:15:20 +0000] "POST /login HTTP/1.1" 200 47960 "https://shop.example.com/" "python-requests/2.32.3" 5
+203.0.113.54 - - [01/Nov/2024:09:15:57 +0000] "GET /account HTTP/1.1" 200 55773 "https://shop.example.com/" "curl/8.4.0" 61
+203.0.113.41 - - [01/Nov/2024:09:16:34 +0000] "POST /login HTTP/1.1" 200 47114 "https://shop.example.com/" "python-requests/2.32.3" 54
+203.0.113.2 - - [01/Nov/2024:09:17:10 +0000] "GET /static/app.js HTTP/1.1" 304 - "https://shop.example.com/" "curl/8.4.0" 41
+203.0.113.46 - - [01/Nov/2024:09:17:14 +0000] "POST /api/orders HTTP/1.1" 500 50714 "-" "curl/8.4.0" 18
+203.0.113.50 - - [01/Nov/2024:09:17:43 +0000] "GET /api/products?page=31&sort=price HTTP/1.1" 200 22432 "https://shop.example.com/" "kube-probe/1.29" 83
+203.0.113.51 - - [01/Nov/2024:09:18:00 +0000] "POST /login HTTP/1.1" 200 50096 "-" "curl/8.4.0" 23
+203.0.113.24 - - [01/Nov/2024:09:18:38 +0000] "GET /api/search?q=tent HTTP/1.1" 200 37705 "https://shop.example.com/" "kube-probe/1.29" 335
+198.51.100.15 - - [01/Nov/2024:09:19:16 +0000] "GET /healthz HTTP/1.1" 200 42607 "https://shop.example.com/cart" "kube-probe/1.29" 2
+198.51.100.25 - - [01/Nov/2024:09:19:38 +0000] "GET /api/products HTTP/1.1" 200 48582 "https://shop.example.com/" "kube-probe/1.29" 168
+203.0.113.33 - - [01/Nov/2024:09:19:48 +0000] "GET /api/products HTTP/1.1" 200 25321 "https://shop.example.com/" "python-requests/2.32.3" 59
+203.0.113.24 - - [01/Nov/2024:09:19:58 +0000] "GET /api/search?q=tent HTTP/1.1" 200 7316 "https://shop.example.com/cart" "kube-probe/1.29" 82
+203.0.113.2 - - [01/Nov/2024:09:20:09 +0000] "GET /api/orders HTTP/1.1" 200 53716 "https://shop.example.com/" "kube-probe/1.29" 17
+198.51.100.23 - - [01/Nov/2024:09:20:34 +0000] "GET /api/cart HTTP/1.1" 200 53304 "https://shop.example.com/" "curl/8.4.0" 14
+198.51.100.10 - - [01/Nov/2024:09:21:07 +0000] "GET /healthz HTTP/1.1" 200 50613 "https://shop.example.com/cart" "kube-probe/1.29" 2
+203.0.113.7 - - [01/Nov/2024:09:21:22 +0000] "GET /healthz HTTP/1.1" 200 48776 "https://shop.example.com/" "kube-probe/1.29" 3
+198.51.100.4 - - [01/Nov/2024:09:21:45 +0000] "GET /healthz HTTP/1.1" 200 17329 "-" "kube-probe/1.29" 2
+203.0.113.11 - - [01/Nov/2024:09:22:20 +0000] "GET /api/search?q=shoes HTTP/1.1" 200 31750 "https://shop.example.com/cart" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 24
+198.51.100.8 - - [01/Nov/2024:09:22:33 +0000] "GET /healthz HTTP/1.1" 200 54023 "https://shop.example.com/cart" "kube-probe/1.29" 2
+203.0.113.35 - - [01/Nov/2024:09:22:41 +0000] "GET /api/products?page=25&sort=price HTTP/1.1" 200 18330 "https://shop.example.com/" "curl/8.4.0" 20
+203.0.113.27 - - [01/Nov/2024:09:23:06 +0000] "GET /healthz HTTP/1.1" 200 3739 "-" "kube-probe/1.29" 1
+198.51.100.9 - - [01/Nov/2024:09:23:10 +0000] "GET /healthz HTTP/1.1" 200 25355 "https://shop.example.com/" "kube-probe/1.29" 7
+198.51.100.2 - - [01/Nov/2024:09:23:31 +0000] "GET /api/orders HTTP/1.1" 200 4872 "https://shop.example.com/cart" "python-requests/2.32.3" 47
+203.0.113.34 - - [01/Nov/2024:09:24:07 +0000] "GET /healthz HTTP/1.1" 200 19428 "https://shop.example.com/" "kube-probe/1.29" 1
+203.0.113.4 - - [01/Nov/2024:09:24:14 +0000] "POST /api/orders HTTP/1.1" 200 40843 "https://shop.example.com/" "python-requests/2.32.3" 88
+203.0.113.36 - - [01/Nov/2024:09:24:48 +0000] "GET /api/products?page=5&sort=price HTTP/1.1" 200 34635 "https://shop.example.com/" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 13
+198.51.100.7 - - [01/Nov/2024:09:25:22 +0000] "POST /api/orders HTTP/1.1" 200 58381 "-" "python-requests/2.32.3" 41
+203.0.113.23 - - [01/Nov/2024:09:25:39 +0000] "GET /favicon.ico HTTP/1.1" 404 42079 "https://shop.example.com/cart" "kube-probe/1.29" 76
+198.51.100.12 - - [01/Nov/2024:09:26:03 +0000] "DELETE /api/cart HTTP/1.1" 400 46182 "https://shop.example.com/cart" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 41
+198.51.100.24 - - [01/Nov/2024:09:26:39 +0000] "GET /static/app.js HTTP/1.1" 200 740 "https://shop.example.com/cart" "curl/8.4.0" 7
+198.51.100.9 - alice [01/Nov/2024:09:26:40 +0000] "GET /api/orders HTTP/1.1" 200 12649 "https://shop.example.com/cart" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 14
+10.0.4.17 - - [01/Nov/2024:09:26:56 +0000] "GET /static/app.js HTTP/1.1" 200 46353 "-" "python-requests/2.32.3" 7
+203.0.113.39 - - [01/Nov/2024:09:27:30 +0000] "GET /healthz HTTP/1.1" 200 59813 "-" "kube-probe/1.29" 4
+203.0.113.37 - - [01/Nov/2024:09:27:59 +0000] "GET /api/orders HTTP/1.1" 200 15842 "https://shop.example.com/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 27
+203.0.113.46 - - [01/Nov/2024:09:28:30 +0000] "GET /api/orders HTTP/1.1" 200 34672 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 80
+203.0.113.25 - - [01/Nov/2024:09:28:53 +0000] "GET /api/products HTTP/1.1" 200 52270 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 79
+203.0.113.28 - - [01/Nov/2024:09:29:00 +0000] "GET /api/products HTTP/1.1" 200 49508 "-" "python-requests/2.32.3" 40
+203.0.113.40 - - [01/Nov/2024:09:29:32 +0000] "GET /static/logo.png HTTP/1.1" 200 56372 "-" "python-requests/2.32.3" 44
+203.0.113.19 - - [01/Nov/2024:09:29:32 +0000] "GET /healthz HTTP/1.1" 200 46196 "-" "kube-probe/1.29" 1
+203.0.113.26 - - [01/Nov/2024:09:29:45 +0000] "GET /healthz HTTP/1.1" 200 53132 "https://shop.example.com/" "kube-probe/1.29" 1
+203.0.113.21 - - [01/Nov/2024:09:30:23 +0000] "POST /api/cart HTTP/1.1" 200 21090 "https://shop.example.com/cart" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 5
+198.51.100.26 - - [01/Nov/2024:09:30:29 +0000] "POST /api/orders?id=5065 HTTP/1.1" 200 20408 "-" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 21
+203.0.113.26 - - [01/Nov/2024:09:30:45 +0000] "POST /api/orders HTTP/1.1" 200 12130 "https://shop.example.com/cart" "kube-probe/1.29" 30
+203.0.113.55 - alice [01/Nov/2024:09:31:18 +0000] "GET /login HTTP/1.1" 302 - "https://shop.example.com/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 28
+203.0.113.54 - alice [01/Nov/2024:09:31:23 +0000] "GET /api/orders HTTP/1.1" 200 1995 "https://shop.example.com/" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 179
+203.0.113.9 - - [05/Nov/2024:03:57:32 +0000] "GET /login HTTP/1.1" 200 512 "-" "curl/8.4.0"
+198.51.100.29 - - [01/Nov/2024:09:31:23 +0000] "GET /healthz HTTP/1.1" 200 47234 "https://shop.example.com/" "kube-probe/1.29" 1
+203.0.113.35 - - [01/Nov/2024:09:31:46 +0000] "GET /healthz HTTP/1.1" 200 32984 "https://shop.example.com/" "kube-probe/1.29" 2
+203.0.113.28 - - [01/Nov/2024:09:31:48 +0000] "GET /api/orders HTTP/1.1" 404 1143 "https://shop.example.com/cart" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 35
+198.51.100.14 - - [01/Nov/2024:09:31:54 +0000] "GET /api/search?q=lamp HTTP/1.1" 200 25140 "https://shop.example.com/cart" "kube-probe/1.29" 295
+203.0.113.22 - alice [01/Nov/2024:09:32:09 +0000] "GET /api/orders HTTP/1.1" 200 2687 "-" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 11
+203.0.113.19 - alice [01/Nov/2024:09:32:25 +0000] "GET /api/search?q=tent HTTP/1.1" 200 49567 "-" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 130
+203.0.113.11 - alice [01/Nov/2024:09:32:36 +0000] "GET /healthz HTTP/1.1" 200 54389 "https://shop.example.com/" "kube-probe/1.29" 1
+203.0.113.18 - alice [01/Nov/2024:09:32:36 +0000] "GET /healthz HTTP/1.1" 200 57691 "https://shop.example.com/" "kube-probe/1.29" 1
+198.51.100.2 - alice [01/Nov/2024:09:32:43 +0000] "GET /static/logo.png HTTP/1.1" 200 15332 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 22
+198.51.100.14 - - [01/Nov/2024:09:32:54 +0000] "GET /api/products?page=16&sort=price HTTP/1.1" 200 4597 "https://shop.example.com/cart" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 15
+203.0.113.25 - alice [01/Nov/2024:09:33:15 +0000] "GET /healthz HTTP/1.1" 200 8093 "https://shop.example.com/" "kube-probe/1.29" 1
+198.51.100.2 - - [01/Nov/2024:09:33:39 +0000] "GET /static/logo.png HTTP/1.1" 304 - "https://shop.example.com/cart" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 52
+198.51.100.6 - - [01/Nov/2024:09:33:40 +0000] "POST /api/cart HTTP/1.1" 200 42043 "https://shop.example.com/cart" "python-requests/2.32.3" 12
+198.51.100.2 - - [01/Nov/2024:09:34:17 +0000] "GET /healthz HTTP/1.1" 200 25859 "-" "kube-probe/1.29" 1
+203.0.113.41 - - [01/Nov/2024:09:34:48 +0000] "GET /api/search?q=lamp HTTP/1.1" 200 53531 "https://shop.example.com/cart" "curl/8.4.0" 122
+198.51.100.29 - alice [01/Nov/2024:09:35:10 +0000] "GET /static/app.js HTTP/1.1" 200 3100 "https://shop.example.com/" "kube-probe/1.29" 28
+203.0.113.13 - - [01/Nov/2024:09:35:22 +0000] "GET /api/orders HTTP/1.1" 200 41653 "-" "curl/8.4.0" 41
+198.51.100.2 - - [01/Nov/2024:09:35:40 +0000] "GET /api/cart?session=35447584 HTTP/1.1" 200 46520 "-" "python-requests/2.32.3" 63
+198.51.100.11 - alice [01/Nov/2024:09:35:52 +0000] "GET /healthz HTTP/1.1" 200 2098 "-" "kube-probe/1.29" 2
+203.0.113.57 - alice [01/Nov/2024:09:36:31 +0000] "GET /api/products?page=3&sort=price HTTP/1.1" 200 53478 "https://shop.example.com/" "curl/8.4.0" 31
+198.51.100.11 - - [01/Nov/2024:09:36:59 +0000] "POST /api/orders HTTP/1.1" 200 53480 "https://shop.example.com/cart" "curl/8.4.0" 5
+203.0.113.54 - - [01/Nov/2024:09:37:22 +0000] "GET /api/products HTTP/1.1" 500 6449 "https://shop.example.com/" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 56
+198.51.100.12 - - [01/Nov/2024:09:37:33 +0000] "GET /healthz HTTP/1.1" 200 13416 "https://shop.example.com/cart" "kube-probe/1.29" 1
+203.0.113.8 - - [01/Nov/2024:09:38:01 +0000] "GET /api/products HTTP/1.1" 200 21548 "https://shop.example.com/" "python-requests/2.32.3" 102
+203.0.113.15 - - [01/Nov/2024:09:38:30 +0000] "POST /login?next=%2Faccount HTTP/1.1" 200 23142 "https://shop.example.com/" "curl/8.4.0" 15
+203.0.113.51 - - [01/Nov/2024:09:38:56 +0000] "GET /api/products HTTP/1.1" 200 41725 "-" "kube-probe/1.29" 14
+203.0.113.23 - - [01/Nov/2024:09:38:59 +0000] "GET /static/logo.png HTTP/1.1" 304 - "https://shop.example.com/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 13
+203.0.113.57 - - [01/Nov/2024:09:38:59 +0000] "GET /api/search?q=red+hat HTTP/1.1" 200 676 "https://shop.example.com/cart" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 62
+203.0.113.58 - - [01/Nov/2024:09:39:21 +0000] "GET /api/cart?session=24217710 HTTP/1.1" 200 53617 "https://shop.example.com/cart" "curl/8.4.0" 50
+203.0.113.59 - - [01/Nov/2024:09:39:22 +0000] "GET /api/orders HTTP/1.1" 200 35928 "https://shop.example.com/" "python-requests/2.32.3" 210
+203.0.113.48 - - [01/Nov/2024:09:39:48 +0000] "GET /api/orders?id=4686 HTTP/1.1" 404 433 "https://shop.example.com/cart" "kube-probe/1.29" 7
+203.0.113.15 - alice [01/Nov/2024:09:40:13 +0000] "GET /login HTTP/1.1" 200 25259 "https://shop.example.com/cart" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 5
+198.51.100.10 - - [01/Nov/2024:09:40:51 +0000] "GET /login HTTP/1.1" 302 - "https://shop.example.com/cart" "kube-probe/1.29" 9
+203.0.113.54 - - [01/Nov/2024:09:41:26 +0000] "POST /login HTTP/1.1" 200 57506 "-" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 32
+198.51.100.24 - - [01/Nov/2024:09:41:43 +0000] "GET /api/orders HTTP/1.1" 200 22132 "-" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 15
+203.0.113.57 - - [01/Nov/2024:09:41:43 +0000] "GET /api/products HTTP/1.1" 200 41778 "https://shop.example.com/cart" "python-requests/2.32.3" 24
+203.0.113.53 - - [01/Nov/2024:09:41:54 +0000] "GET /api/orders HTTP/1.1" 200 54493 "https://shop.example.com/cart" "python-requests/2.32.3" 44
+203.0.113.3 - - [01/Nov/2024:09:42:03 +0000] "DELETE /api/cart HTTP/1.1" 200 2510 "https://shop.example.com/" "curl/8.4.0" 25
+203.0.113.41 - - [01/Nov/2024:09:42:27 +0000] "GET /api/search?q=tent HTTP/1.1" 200 51333 "-" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 7
+203.0.113.51 - - [01/Nov/2024:09:42:29 +0000] "POST /api/orders HTTP/1.1" 200 8734 "-" "curl/8.4.0" 45
+198.51.100.26 - - [01/Nov/2024:09:43:08 +0000] "GET /api/products?page=3&sort=price HTTP/1.1" 200 4691 "-" "curl/8.4.0" 40
+203.0.113.29 - - [01/Nov/2024:09:43:42 +0000] "POST /login HTTP/1.1" 302 - "https://shop.example.com/" "kube-probe/1.29" 8
+198.51.100.3 - - [01/Nov/2024:09:44:17 +0000] "GET /healthz HTTP/1.1" 200 5577 "https://shop.example.com/" "kube-probe/1.29" 1
+203.0.113.3 - - [01/Nov/2024:09:44:46 +0000] "GET /healthz HTTP/1.1" 200 27161 "https://shop.example.com/" "kube-probe/1.29" 1
+198.51.100.9 - - [01/Nov/2024:09:45:09 +0000] "GET /api/products?page=33&sort=price HTTP/1.1" 200 15125 "https://shop.example.com/cart" "kube-probe/1.29" 31
+203.0.113.47 - - [01/Nov/2024:09:45:13 +0000] "GET /static/app.js HTTP/1.1" 304 - "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 91
+203.0.113.11 - - [01/Nov/2024:09:45:45 +0000] "GET /account HTTP/1.1" 200 6563 "https://shop.example.com/cart" "curl/8.4.0" 55
+198.51.100.6 - - [01/Nov/2024:09:45:55 +0000] "POST /api/orders HTTP/1.1" 200 18695 "https://shop.example.com/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 19
+203.0.113.55 - - [01/Nov/2024:09:46:15 +0000] "GET /static/app.js HTTP/1.1" 200 20190 "https://shop.example.com/" "kube-probe/1.29" 59
+203.0.113.51 - - [01/Nov/2024:09:46:36 +0000] "GET /account HTTP/1.1" 200 13888 "-" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 14
+203.0.113.55 - - [01/Nov/2024:09:47:09 +0000] "POST /api/cart HTTP/1.1" 200 20039 "https://shop.example.com/" "curl/8.4.0" 130
+203.0.113.35 - - [01/Nov/2024:09:47:34 +0000] "GET /api/orders HTTP/1.1" 200 49614 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 23
+203.0.113.31 - alice [01/Nov/2024:09:47:58 +0000] "GET /healthz HTTP/1.1" 200 55052 "-" "kube-probe/1.29" 1
+203.0.113.51 - - [01/Nov/2024:09:48:19 +0000] "GET /api/products?page=1&sort=price HTTP/1.1" 200 37721 "-" "kube-probe/1.29" 57
+203.0.113.18 - - [01/Nov/2024:09:48:53 +0000] "GET /healthz HTTP/1.1" 200 30437 "https://shop.example.com/cart" "kube-probe/1.29" 1
+198.51.100.23 - - [01/Nov/2024:09:49:24 +0000] "GET /api/products HTTP/1.1" 200 9725 "https://shop.example.com/cart" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 15
+203.0.113.27 - - [01/Nov/2024:09:49:58 +0000] "GET /static/app.js HTTP/1.1" 200 57597 "https://shop.example.com/cart" "curl/8.4.0" 19
+203.0.113.11 - - [01/Nov/2024:09:50:18 +0000] "GET /api/orders HTTP/1.1" 200 41902 "https://shop.example.com/cart" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 10
+203.0.113.48 - - [01/Nov/2024:09:50:18 +0000] "GET /api/products?page=35&sort=price HTTP/1.1" 500 39787 "https://shop.example.com/" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 55
+203.0.113.15 - - [01/Nov/2024:09:50:42 +0000] "GET /healthz HTTP/1.1" 200 48687 "https://shop.example.com/cart" "kube-probe/1.29" 1
+203.0.113.11 - - [01/Nov/2024:09:51:16 +0000] "POST /api/orders HTTP/1.1" 200 24468 "-" "kube-probe/1.29" 29
+203.0.113.19 - - [01/Nov/2024:09:51:50 +0000] "GET /api/products HTTP/1.1" 404 9135 "https://shop.example.com/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 16
+203.0.113.47 - - [01/Nov/2024:09:51:55 +0000] "GET /api/products HTTP/1.1" 200 25654 "-" "python-requests/2.32.3" 97
+203.0.113.44 - - [01/Nov/2024:09:52:22 +0000] "POST /login HTTP/1.1" 302 - "https://shop.example.com/" "curl/8.4.0" 41
+203.0.113.26 - - [01/Nov/2024:09:52:28 +0000] "GET /api/products HTTP/1.1" 200 10575 "https://shop.example.com/" "python-requests/2.32.3" 44
+203.0.113.49 - - [01/Nov/2024:09:52:59 +0000] "GET /static/app.js HTTP/1.1" 200 42900 "-" "curl/8.4.0" 21
+203.0.113.41 - - [01/Nov/2024:09:53:37 +0000] "GET /api/products HTTP/1.1" 200 40891 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 27
+203.0.113.36 - - [01/Nov/2024:09:53:51 +0000] "POST /api/orders?id=7069 HTTP/1.1" 200 1551 "-" "python-requests/2.32.3" 42
+203.0.113.47 - - [01/Nov/2024:09:53:55 +0000] "POST /login HTTP/1.1" 200 15293 "-" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 30
+203.0.113.23 - - [01/Nov/2024:09:54:25 +0000] "GET /account HTTP/1.1" 200 54426 "https://shop.example.com/" "curl/8.4.0" 192
+203.0.113.9 - - [01/Nov/2024:09:54:26 +0000] "GET /favicon.ico HTTP/1.1" 200 53884 "https://shop.example.com/cart" "python-requests/2.32.3" 182
+203.0.113.15 - - [01/Nov/2024:09:55:01 +0000] "GET /api/products?page=28&sort=price HTTP/1.1" 200 53968 "https://shop.example.com/" "kube-probe/1.29" 50
+203.0.113.25 - - [01/Nov/2024:09:55:17 +0000] "GET /api/products?page=3&sort=price HTTP/1.1" 200 6340 "https://shop.example.com/cart" "kube-probe/1.29" 194
+203.0.113.5 - - [01/Nov/2024:09:55:43 +0000] "GET /static/app.js HTTP/1.1" 304 - "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 49
+198.51.100.22 - - [01/Nov/2024:09:55:43 +0000] "DELETE /api/cart?session=14606500 HTTP/1.1" 400 39177 "-" "kube-probe/1.29" 19
+203.0.113.53 - - [01/Nov/2024:09:56:15 +0000] "GET /api/orders HTTP/1.1" 200 28960 "-" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 40
+203.0.113.6 - - [01/Nov/2024:09:56:27 +0000] "GET /healthz HTTP/1.1" 200 7575 "https://shop.example.com/cart" "kube-probe/1.29" 2
+198.51.100.10 - - [01/Nov/2024:09:56:44 +0000] "GET /login HTTP/1.1" 200 42124 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 153
+198.51.100.14 - - [01/Nov/2024:09:57:10 +0000] "GET /favicon.ico HTTP/1.1" 200 141 "https://shop.example.com/cart" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 24
+203.0.113.31 - - [01/Nov/2024:09:57:19 +0000] "GET /api/products?page=35&sort=price HTTP/1.1" 200 26762 "https://shop.example.com/cart" "curl/8.4.0" 6
+203.0.113.23 - - [01/Nov/2024:09:57:41 +0000] "POST /login HTTP/1.1" 302 - "https://shop.example.com/" "curl/8.4.0" 24
+203.0.113.33 - - [01/Nov/2024:09:58:03 +0000] "DELETE /api/cart HTTP/1.1" 200 11917 "https://shop.example.com/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 21
+198.51.100.24 - alice [01/Nov/2024:09:58:30 +0000] "GET /api/search?q=tent HTTP/1.1" 200 18529 "https://shop.example.com/cart" "kube-probe/1.29" 118
+203.0.113.45 - - [01/Nov/2024:09:59:10 +0000] "GET /healthz HTTP/1.1" 200 24606 "https://shop.example.com/" "kube-probe/1.29" 1
+203.0.113.37 - - [01/Nov/2024:09:59:43 +0000] "GET /healthz HTTP/1.1" 200 33313 "https://shop.example.com/" "kube-probe/1.29" 1
+198.51.100.2 - - [01/Nov/2024:10:00:13 +0000] "GET /api/orders HTTP/1.1" 200 56556 "https://shop.example.com/" "python-requests/2.32.3" 14
+203.0.113.15 - - [01/Nov/2024:10:00:44 +0000] "GET /api/orders HTTP/1.1" 404 12141 "https://shop.example.com/cart" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 61
+203.0.113.28 - - [01/Nov/2024:10:01:20 +0000] "GET /login?next=%2Faccount HTTP/1.1" 200 3893 "https://shop.example.com/cart" "kube-probe/1.29" 30
+198.51.100.12 - - [01/Nov/2024:10:01:42 +0000] "GET /static/logo.png HTTP/1.1" 304 - "https://shop.example.com/" "python-requests/2.32.3" 39
+203.0.113.41 - - [01/Nov/2024:10:02:08 +0000] "GET /api/orders HTTP/1.1" 200 35409 "https://shop.example.com/cart" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 154
+198.51.100.4 - - [01/Nov/2024:10:02:36 +0000] "GET /api/orders HTTP/1.1" 200 39027 "https://shop.example.com/cart" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 26
+203.0.113.54 - - [01/Nov/2024:10:03:16 +0000] "GET /api/products?page=35&sort=price HTTP/1.1" 200 2596 "-" "python-requests/2.32.3" 45
+203.0.113.14 - - [01/Nov/2024:10:03:30 +0000] "GET /static/app.js HTTP/1.1" 200 18901 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 93
+198.51.100.25 - alice [01/Nov/2024:10:04:08 +0000] "GET /api/products?page=8&sort=price HTTP/1.1" 200 24685 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 21
+203.0.113.27 - - [01/Nov/2024:10:04:13 +0000] "GET /healthz HTTP/1.1" 200 23396 "https://shop.example.com/" "kube-probe/1.29" 1
+203.0.113.21 - - [01/Nov/2024:10:04:28 +0000] "POST /api/cart HTTP/1.1" 200 44027 "https://shop.example.com/" "curl/8.4.0" 24
+203.0.113.56 - alice [01/Nov/2024:10:04:59 +0000] "GET /api/products HTTP/1.1" 200 36568 "https://shop.example.com/cart" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 26
+198.51.100.12 - - [01/Nov/2024:10:05:21 +0000] "POST /api/cart?session=23231422 HTTP/1.1" 200 26589 "https://shop.example.com/" "python-requests/2.32.3" 13
+198.51.100.17 - - [01/Nov/2024:10:05:37 +0000] "POST /login HTTP/1.1" 302 - "https://shop.example.com/" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 88
+203.0.113.38 - - [01/Nov/2024:10:05:51 +0000] "GET /api/products?page=18&sort=price HTTP/1.1" 200 1386 "https://shop.example.com/cart" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 27
+203.0.113.48 - - [01/Nov/2024:10:06:14 +0000] "GET /api/products?page=35&sort=price HTTP/1.1" 200 29034 "https://shop.example.com/cart" "kube-probe/1.29" 18
+203.0.113.23 - - [01/Nov/2024:10:06:24 +0000] "GET /api/products?page=32&sort=price HTTP/1.1" 200 2924 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 48
+203.0.113.37 - - [01/Nov/2024:10:06:43 +0000] "GET /api/orders HTTP/1.1" 200 57786 "https://shop.example.com/" "curl/8.4.0" 12
+203.0.113.15 - - [01/Nov/2024:10:06:47 +0000] "GET /healthz HTTP/1.1" 200 53346 "https://shop.example.com/" "kube-probe/1.29" 3
+203.0.113.36 - - [01/Nov/2024:10:07:05 +0000] "GET /api/cart HTTP/1.1" 200 15498 "https://shop.example.com/cart" "kube-probe/1.29" 52
+203.0.113.49 - - [01/Nov/2024:10:07:13 +0000] "DELETE /api/cart HTTP/1.1" 200 11954 "https://shop.example.com/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 96
+198.51.100.24 - - [01/Nov/2024:10:07:48 +0000] "GET /healthz HTTP/1.1" 200 54906 "https://shop.example.com/" "kube-probe/1.29" 1
+203.0.113.35 - - [01/Nov/2024:10:08:09 +0000] "GET /healthz HTTP/1.1" 200 32982 "https://shop.example.com/cart" "kube-probe/1.29" 1
+203.0.113.5 - alice [01/Nov/2024:10:08:17 +0000] "GET /healthz HTTP/1.1" 200 32180 "https://shop.example.com/cart" "kube-probe/1.29" 1
+203.0.113.48 - - [01/Nov/2024:10:08:19 +0000] "GET /static/app.js HTTP/1.1" 200 39048 "https://shop.example.com/" "python-requests/2.32.3" 84
+198.51.100.21 - - [01/Nov/2024:10:08:54 +0000] "GET /api/products?page=27&sort=price HTTP/1.1" 404 25781 "https://shop.example.com/" "kube-probe/1.29" 23
+203.0.113.55 - - [01/Nov/2024:10:09:06 +0000] "GET /api/search?q=lamp HTTP/1.1" 200 55450 "-" "curl/8.4.0" 225
+203.0.113.37 - - [01/Nov/2024:10:09:16 +0000] "GET /api/orders HTTP/1.1" 200 49912 "https://shop.example.com/cart" "python-requests/2.32.3" 29
+203.0.113.53 - - [01/Nov/2024:10:09:17 +0000] "POST /api/orders HTTP/1.1" 200 34043 "https://shop.example.com/cart" "kube-probe/1.29" 15
+203.0.113.33 - - [01/Nov/2024:10:09:20 +0000] "GET /api/products?page=24&sort=price HTTP/1.1" 200 47540 "https://shop.example.com/" "python-requests/2.32.3" 41
+198.51.100.7 - - [04/Nov/2024:22:00:37 +0000] "-" 408 0 "-" "-" 0
+203.0.113.15 - - [01/Nov/2024:10:09:53 +0000] "GET /static/app.js HTTP/1.1" 304 - "https://shop.example.com/cart" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 95
+198.51.100.29 - - [01/Nov/2024:10:10:21 +0000] "GET /healthz HTTP/1.1" 200 1072 "-" "kube-probe/1.29" 8
+203.0.113.17 - - [01/Nov/2024:10:10:48 +0000] "GET /api/products HTTP/1.1" 200 44880 "-" "kube-probe/1.29" 149
+203.0.113.42 - - [01/Nov/2024:10:11:02 +0000] "GET /static/app.js HTTP/1.1" 200 28199 "https://shop.example.com/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 9
+203.0.113.59 - - [01/Nov/2024:10:11:26 +0000] "GET /api/search?q=tent HTTP/1.1" 200 25348 "-" "kube-probe/1.29" 145
+10.0.4.17 - - [01/Nov/2024:10:11:40 +0000] "GET /healthz HTTP/1.1" 200 13266 "https://shop.example.com/" "kube-probe/1.29" 3
+203.0.113.19 - - [01/Nov/2024:10:12:18 +0000] "GET /static/app.js?v=3.1.0 HTTP/1.1" 200 16391 "-" "curl/8.4.0" 49
+203.0.113.26 - - [01/Nov/2024:10:12:57 +0000] "GET /api/products?page=10&sort=price HTTP/1.1" 200 33311 "https://shop.example.com/" "kube-probe/1.29" 53
+203.0.113.4 - - [01/Nov/2024:10:12:59 +0000] "GET /static/logo.png HTTP/1.1" 200 34610 "-" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 96
+198.51.100.2 - - [01/Nov/2024:10:13:24 +0000] "GET /api/products?page=12&sort=price HTTP/1.1" 200 30923 "https://shop.example.com/cart" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 50
+203.0.113.49 - - [01/Nov/2024:10:14:00 +0000] "GET /api/products?page=17&sort=price HTTP/1.1" 200 50195 "https://shop.example.com/cart" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 35
+198.51.100.24 - - [01/Nov/2024:10:14:40 +0000] "GET /static/app.js HTTP/1.1" 200 20423 "https://shop.example.com/cart" "kube-probe/1.29" 32
+203.0.113.15 - - [01/Nov/2024:10:14:57 +0000] "POST /api/orders HTTP/1.1" 200 51503 "-" "kube-probe/1.29" 55
+198.51.100.2 - - [01/Nov/2024:10:15:11 +0000] "GET /api/products?page=4&sort=price HTTP/1.1" 404 16079 "-" "python-requests/2.32.3" 60
+203.0.113.55 - - [01/Nov/2024:10:15:11 +0000] "GET /healthz HTTP/1.1" 200 27915 "https://shop.example.com/cart" "kube-probe/1.29" 1
+203.0.113.39 - - [01/Nov/2024:10:15:47 +0000] "GET /static/app.js HTTP/1.1" 200 52484 "https://shop.example.com/cart" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 13
+198.51.100.17 - - [01/Nov/2024:10:16:04 +0000] "POST /login HTTP/1.1" 200 25380 "-" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 41
+198.51.100.15 - - [01/Nov/2024:10:16:06 +0000] "GET /api/orders?id=5736 HTTP/1.1" 200 16675 "https://shop.example.com/" "python-requests/2.32.3" 58
+198.51.100.5 - - [01/Nov/2024:10:16:15 +0000] "POST /api/cart HTTP/1.1" 400 36631 "-" "curl/8.4.0" 20
+203.0.113.26 - - [01/Nov/2024:10:16:22 +0000] "GET /api/orders?id=4438 HTTP/1.1" 200 34288 "https://shop.example.com/" "curl/8.4.0" 39
+198.51.100.13 - alice [01/Nov/2024:10:16:49 +0000] "GET /api/cart?session=59441812 HTTP/1.1" 200 56839 "-" "python-requests/2.32.3" 15
+203.0.113.23 - - [01/Nov/2024:10:16:50 +0000] "GET /healthz HTTP/1.1" 200 46742 "-" "kube-probe/1.29" 5
+203.0.113.24 - - [01/Nov/2024:10:17:06 +0000] "GET /static/app.js?v=3.1.1 HTTP/1.1" 304 - "https://shop.example.com/cart" "kube-probe/1.29" 69
+203.0.113.47 - - [01/Nov/2024:10:17:07 +0000] "GET /api/orders?id=7786 HTTP/1.1" 200 55715 "-" "curl/8.4.0" 85
+203.0.113.30 - - [01/Nov/2024:10:17:37 +0000] "GET /healthz HTTP/1.1" 200 14888 "-" "kube-probe/1.29" 3
+203.0.113.57 - - [01/Nov/2024:10:18:10 +0000] "GET /static/app.js HTTP/1.1" 200 19831 "https://shop.example.com/cart" "kube-probe/1.29" 45
+198.51.100.6 - - [01/Nov/2024:10:18:20 +0000] "GET /healthz HTTP/1.1" 200 13754 "-" "kube-probe/1.29" 1
+198.51.100.22 - - [01/Nov/2024:10:19:00 +0000] "GET /static/app.js HTTP/1.1" 200 30576 "https://shop.example.com/" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 38
+203.0.113.21 - - [01/Nov/2024:10:19:11 +0000] "GET /login HTTP/1.1" 200 28493 "https://shop.example.com/cart" "python-requests/2.32.3" 59
+203.0.113.57 - - [01/Nov/2024:10:19:37 +0000] "GET /api/products HTTP/1.1" 200 25183 "-" "curl/8.4.0" 22
+198.51.100.18 - - [01/Nov/2024:10:19:46 +0000] "POST /api/cart HTTP/1.1" 200 13796 "https://shop.example.com/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 23
+198.51.100.22 - - [01/Nov/2024:10:20:10 +0000] "GET /api/search?q=shoes HTTP/1.1" 200 7663 "https://shop.example.com/" "python-requests/2.32.3" 117
+203.0.113.16 - - [01/Nov/2024:10:20:32 +0000] "POST /api/orders HTTP/1.1" 200 15644 "https://shop.example.com/cart" "kube-probe/1.29" 76
+203.0.113.44 - alice [01/Nov/2024:10:20:57 +0000] "GET /favicon.ico HTTP/1.1" 200 39745 "-" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 20
+203.0.113.56 - - [01/Nov/2024:10:21:37 +0000] "GET /api/products?page=25&sort=price HTTP/1.1" 200 41285 "-" "python-requests/2.32.3" 20
+198.51.100.3 - - [01/Nov/2024:10:22:13 +0000] "GET /healthz HTTP/1.1" 200 58017 "https://shop.example.com/cart" "kube-probe/1.29" 2
+203.0.113.23 - - [01/Nov/2024:10:22:53 +0000] "GET /static/app.js HTTP/1.1" 200 49276 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 33
+198.51.100.29 - alice [01/Nov/2024:10:23:21 +0000] "GET /api/products HTTP/1.1" 200 55584 "-" "kube-probe/1.29" 24
+198.51.100.19 - - [01/Nov/2024:10:23:51 +0000] "GET /static/logo.png HTTP/1.1" 200 36500 "https://shop.example.com/" "curl/8.4.0" 35
+198.51.100.21 - - [01/Nov/2024:10:24:04 +0000] "GET /static/logo.png HTTP/1.1" 304 - "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 20
+203.0.113.19 - - [01/Nov/2024:10:24:30 +0000] "GET /api/products HTTP/1.1" 200 48710 "https://shop.example.com/cart" "python-requests/2.32.3" 277
+203.0.113.44 - alice [01/Nov/2024:10:24:59 +0000] "GET /api/products HTTP/1.1" 200 26721 "https://shop.example.com/cart" "curl/8.4.0" 103
+198.51.100.4 - - [01/Nov/2024:10:25:01 +0000] "GET /api/orders HTTP/1.1" 500 54463 "https://shop.example.com/cart" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 26
+203.0.113.49 - - [01/Nov/2024:10:25:18 +0000] "GET /api/cart HTTP/1.1" 200 2982 "-" "python-requests/2.32.3" 29
+203.0.113.17 - - [01/Nov/2024:10:25:21 +0000] "GET /api/orders HTTP/1.1" 200 42658 "https://shop.example.com/cart" "python-requests/2.32.3" 116
+203.0.113.49 - - [01/Nov/2024:10:25:51 +0000] "GET /static/app.js HTTP/1.1" 304 - "https://shop.example.com/" "python-requests/2.32.3" 11
+198.51.100.4 - - [01/Nov/2024:10:26:15 +0000] "GET /healthz HTTP/1.1" 200 56047 "https://shop.example.com/cart" "kube-probe/1.29" 1
+198.51.100.12 - - [01/Nov/2024:10:26:49 +0000] "DELETE /api/cart HTTP/1.1" 200 20457 "https://shop.example.com/cart" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 16
+203.0.113.34 - - [01/Nov/2024:10:27:19 +0000] "DELETE /api/cart HTTP/1.1" 200 9873 "-" "python-requests/2.32.3" 47
+203.0.113.45 - - [01/Nov/2024:10:27:36 +0000] "GET /api/products HTTP/1.1" 200 25142 "https://shop.example.com/" "kube-probe/1.29" 34
+203.0.113.3 - alice [01/Nov/2024:10:27:45 +0000] "GET /api/products HTTP/1.1" 404 27746 "-" "curl/8.4.0" 40
+203.0.113.38 - - [01/Nov/2024:10:27:48 +0000] "GET /api/cart?session=88014692 HTTP/1.1" 200 39690 "https://shop.example.com/" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 38
+203.0.113.40 - - [01/Nov/2024:10:27:55 +0000] "GET /api/orders HTTP/1.1" 200 17152 "-" "python-requests/2.32.3" 28
+203.0.113.47 - - [01/Nov/2024:10:28:26 +0000] "POST /api/orders HTTP/1.1" 200 50103 "https://shop.example.com/" "python-requests/2.32.3" 129
+203.0.113.10 - - [01/Nov/2024:10:28:33 +0000] "GET /login HTTP/1.1" 200 37494 "-" "curl/8.4.0" 161
+203.0.113.46 - - [01/Nov/2024:10:28:49 +0000] "GET /api/products?page=5&sort=price HTTP/1.1" 200 57504 "-" "python-requests/2.32.3" 141
+198.51.100.17 - - [01/Nov/2024:10:28:57 +0000] "GET /api/cart HTTP/1.1" 200 57857 "https://shop.example.com/cart" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 43
+203.0.113.57 - - [01/Nov/2024:10:29:02 +0000] "GET /api/products HTTP/1.1" 502 3543 "https://shop.example.com/cart" "curl/8.4.0" 26
+198.51.100.17 - - [01/Nov/2024:10:29:20 +0000] "GET /login HTTP/1.1" 200 3035 "https://shop.example.com/cart" "python-requests/2.32.3" 20
+203.0.113.48 - alice [01/Nov/2024:10:29:37 +0000] "POST /login HTTP/1.1" 200 12109 "https://shop.example.com/" "kube-probe/1.29" 173
+198.51.100.19 - - [01/Nov/2024:10:29:47 +0000] "GET /api/products?page=34&sort=price HTTP/1.1" 200 2469 "-" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 46
+203.0.113.50 - - [01/Nov/2024:10:30:17 +0000] "GET /api/products?page=24&sort=price HTTP/1.1" 200 55439 "https://shop.example.com/cart" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 49
+203.0.113.45 - - [01/Nov/2024:10:30:20 +0000] "DELETE /api/cart HTTP/1.1" 200 31805 "https://shop.example.com/cart" "curl/8.4.0" 58
+198.51.100.11 - - [01/Nov/2024:10:30:26 +0000] "GET /static/app.js HTTP/1.1" 304 - "-" "python-requests/2.32.3" 13
+203.0.113.31 - - [01/Nov/2024:10:30:42 +0000] "GET /api/orders HTTP/1.1" 400 26368 "-" "curl/8.4.0" 3
+203.0.113.35 - - [01/Nov/2024:10:31:21 +0000] "GET /healthz HTTP/1.1" 200 29706 "https://shop.example.com/" "kube-probe/1.29" 1
+203.0.113.56 - - [01/Nov/2024:10:31:32 +0000] "GET /static/app.js HTTP/1.1" 200 16856 "-" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 65
+198.51.100.28 - - [01/Nov/2024:10:31:32 +0000] "GET /api/orders HTTP/1.1" 200 11206 "https://shop.example.com/" "kube-probe/1.29" 25
+203.0.113.49 - - [01/Nov/2024:10:31:54 +0000] "GET /static/app.js HTTP/1.1" 200 54714 "-" "kube-probe/1.29" 96
+198.51.100.27 - - [01/Nov/2024:10:32:14 +0000] "GET /api/orders HTTP/1.1" 200 19777 "https://shop.example.com/" "python-requests/2.32.3" 25
+198.51.100.28 - alice [01/Nov/2024:10:32:35 +0000] "GET /login HTTP/1.1" 200 43342 "-" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 62
+203.0.113.15 - - [01/Nov/2024:10:32:48 +0000] "GET /api/products HTTP/1.1" 200 47068 "-" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 32
+203.0.113.33 - - [01/Nov/2024:10:32:53 +0000] "GET /api/products?page=32&sort=price HTTP/1.1" 200 40497 "https://shop.example.com/" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 36
+203.0.113.5 - - [01/Nov/2024:10:33:02 +0000] "GET /api/search?q=lamp HTTP/1.1" 200 44680 "https://shop.example.com/cart" "kube-probe/1.29" 41
+203.0.113.40 - - [01/Nov/2024:10:33:18 +0000] "POST /api/orders HTTP/1.1" 200 1006 "https://shop.example.com/" "kube-probe/1.29" 69
+198.51.100.23 - - [01/Nov/2024:10:33:54 +0000] "GET /account HTTP/1.1" 200 46528 "https://shop.example.com/" "kube-probe/1.29" 43
+198.51.100.19 - - [01/Nov/2024:10:34:21 +0000] "POST /login HTTP/1.1" 302 - "-" "python-requests/2.32.3" 23
+203.0.113.38 - - [01/Nov/2024:10:34:26 +0000] "GET /api/products?page=34&sort=price HTTP/1.1" 200 45695 "https://shop.example.com/cart" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 10
+198.51.100.9 - - [01/Nov/2024:10:34:50 +0000] "GET /api/products?page=9&sort=price HTTP/1.1" 200 45411 "https://shop.example.com/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 23
+203.0.113.52 - - [01/Nov/2024:10:35:03 +0000] "GET /api/products HTTP/1.1" 200 1281 "https://shop.example.com/cart" "python-requests/2.32.3" 136
+203.0.113.56 - - [01/Nov/2024:10:35:37 +0000] "GET /api/orders HTTP/1.1" 200 59259 "https://shop.example.com/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 28
+203.0.113.11 - - [01/Nov/2024:10:35:57 +0000] "GET /api/search?q=shoes HTTP/1.1" 200 34120 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 56
+203.0.113.35 - - [01/Nov/2024:10:36:20 +0000] "GET /api/orders HTTP/1.1" 200 17528 "-" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 13
+203.0.113.49 - - [01/Nov/2024:10:36:50 +0000] "GET /static/logo.png HTTP/1.1" 200 15699 "https://shop.example.com/" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 15
+198.51.100.13 - - [01/Nov/2024:10:36:51 +0000] "GET /api/search?q=red+hat HTTP/1.1" 200 11808 "https://shop.example.com/" "kube-probe/1.29" 186
+198.51.100.10 - - [01/Nov/2024:10:37:23 +0000] "GET /healthz HTTP/1.1" 200 15114 "https://shop.example.com/" "kube-probe/1.29" 2
+203.0.113.49 - - [01/Nov/2024:10:37:55 +0000] "GET /favicon.ico HTTP/1.1" 200 53834 "https://shop.example.com/cart" "curl/8.4.0" 24
+198.51.100.8 - - [01/Nov/2024:10:37:55 +0000] "GET /api/products?page=5&sort=price HTTP/1.1" 200 32020 "https://shop.example.com/cart" "kube-probe/1.29" 54
+203.0.113.57 - - [01/Nov/2024:10:38:18 +0000] "GET /healthz HTTP/1.1" 200 22722 "https://shop.example.com/" "kube-probe/1.29" 2
+203.0.113.20 - - [01/Nov/2024:10:38:37 +0000] "POST /api/orders HTTP/1.1" 200 34598 "https://shop.example.com/cart" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 40
+203.0.113.3 - alice [01/Nov/2024:10:38:56 +0000] "POST /api/orders HTTP/1.1" 200 44095 "https://shop.example.com/" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 32
+203.0.113.11 - - [01/Nov/2024:10:39:20 +0000] "GET /favicon.ico HTTP/1.1" 200 33973 "https://shop.example.com/cart" "curl/8.4.0" 8
+203.0.113.21 - - [01/Nov/2024:10:39:47 +0000] "DELETE /api/cart HTTP/1.1" 200 32084 "https://shop.example.com/" "python-requests/2.32.3" 44
+198.51.100.13 - - [01/Nov/2024:10:40:17 +0000] "POST /api/orders HTTP/1.1" 200 59025 "https://shop.example.com/cart" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 24
+203.0.113.41 - - [01/Nov/2024:10:40:53 +0000] "GET /static/app.js HTTP/1.1" 200 3390 "-" "python-requests/2.32.3" 27
+203.0.113.43 - - [01/Nov/2024:10:41:19 +0000] "GET /api/search?q=red+hat HTTP/1.1" 404 3428 "https://shop.example.com/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 82
+198.51.100.13 - - [01/Nov/2024:10:41:45 +0000] "GET /api/products?page=33&sort=price HTTP/1.1" 200 10711 "-" "python-requests/2.32.3" 125
+198.51.100.13 - - [01/Nov/2024:10:42:15 +0000] "GET /api/orders HTTP/1.1" 200 26394 "https://shop.example.com/cart" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 19
+198.51.100.10 - alice [01/Nov/2024:10:42:21 +0000] "GET /static/app.js HTTP/1.1" 304 - "https://shop.example.com/" "python-requests/2.32.3" 66
+203.0.113.30 - - [01/Nov/2024:10:42:40 +0000] "GET /healthz HTTP/1.1" 200 22901 "-" "kube-probe/1.29" 1
+203.0.113.24 - - [01/Nov/2024:10:42:47 +0000] "GET /healthz HTTP/1.1" 200 37291 "https://shop.example.com/cart" "kube-probe/1.29" 6
+203.0.113.29 - - [01/Nov/2024:10:43:15 +0000] "GET /api/products?page=16&sort=price HTTP/1.1" 502 29330 "https://shop.example.com/cart" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 10
+203.0.113.5 - - [01/Nov/2024:10:43:33 +0000] "GET /api/orders HTTP/1.1" 200 31104 "-" "kube-probe/1.29" 13
+198.51.100.18 - - [01/Nov/2024:10:44:05 +0000] "GET /api/products HTTP/1.1" 200 18590 "https://shop.example.com/cart" "curl/8.4.0" 31
+198.51.100.15 - alice [01/Nov/2024:10:44:43 +0000] "POST /api/orders HTTP/1.1" 200 58861 "-" "kube-probe/1.29" 105
+198.51.100.23 - - [01/Nov/2024:10:45:01 +0000] "GET /api/orders HTTP/1.1" 200 58436 "-" "python-requests/2.32.3" 23
+203.0.113.50 - - [01/Nov/2024:10:45:24 +0000] "GET /api/search?q=tent HTTP/1.1" 200 37715 "-" "curl/8.4.0" 300
+203.0.113.53 - - [01/Nov/2024:10:45:32 +0000] "GET /api/products HTTP/1.1" 500 31084 "https://shop.example.com/cart" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 34
+198.51.100.24 - - [01/Nov/2024:10:46:10 +0000] "GET /static/app.js?v=3.1.0 HTTP/1.1" 200 31218 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 20
+203.0.113.46 - - [01/Nov/2024:10:46:29 +0000] "GET /api/products?page=36&sort=price HTTP/1.1" 200 51135 "https://shop.example.com/cart" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 23
+203.0.113.31 - - [01/Nov/2024:10:46:50 +0000] "GET /api/orders HTTP/1.1" 200 56843 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 53
+203.0.113.27 - - [01/Nov/2024:10:46:55 +0000] "GET /api/products HTTP/1.1" 200 50870 "https://shop.example.com/" "curl/8.4.0" 38
+203.0.113.23 - - [01/Nov/2024:10:47:31 +0000] "GET /login HTTP/1.1" 200 38841 "-" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 22
+203.0.113.16 - - [01/Nov/2024:10:48:09 +0000] "GET /api/orders HTTP/1.1" 400 11519 "https://shop.example.com/" "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0" 25
+198.51.100.11 - - [01/Nov/2024:10:48:42 +0000] "GET /api/products?page=15&sort=price HTTP/1.1" 200 21662 "https://shop.example.com/" "curl/8.4.0" 76
+198.51.100.8 - alice [01/Nov/2024:10:48:43 +0000] "GET /api/orders HTTP/1.1" 200 23533 "https://shop.example.com/cart" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15" 35

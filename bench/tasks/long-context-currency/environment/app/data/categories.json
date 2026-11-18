@@ -1,0 +1,39 @@
+[
+  {
+    "id": "groceries",
+    "name": "Groceries",
+    "monthly_budget_cents": 60000
+  },
+  {
+    "id": "dining",
+    "name": "Dining out",
+    "monthly_budget_cents": 25000
+  },
+  {
+    "id": "transport",
+    "name": "Transport",
+    "monthly_budget_cents": 15000
+  },
+  {
+    "id": "utilities",
+    "name": "Utilities",
+    "monthly_budget_cents": 20000
+  },
+  {
+    "id": "entertainment",
+    "name": "Entertainment",
+    "monthly_budget_cents": 10000
+  },
+  {
+    "id": "health",
+    "name": "Health"
+  },
+  {
+    "id": "travel",
+    "name": "Travel"
+  },
+  {
+    "id": "home",
+    "name": "Home & garden"
+  }
+]

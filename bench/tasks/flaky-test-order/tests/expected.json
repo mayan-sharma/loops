@@ -1,0 +1,31 @@
+{
+  "fail_to_pass": [
+    "test_hidden_isolation.py::test_hidden_broadcast_reaches_only_own_channels",
+    "test_hidden_isolation.py::test_hidden_default_tag_lists_are_not_shared",
+    "test_hidden_isolation.py::test_hidden_default_tags_do_not_accumulate",
+    "test_hidden_isolation.py::test_hidden_digest_with_events_still_works",
+    "test_hidden_isolation.py::test_hidden_digests_are_independent",
+    "test_hidden_isolation.py::test_hidden_dispatchers_have_their_own_channels",
+    "test_hidden_isolation.py::test_hidden_explicit_tags_still_work",
+    "test_hidden_isolation.py::test_hidden_log_channel_writes_to_its_own_dispatcher",
+    "test_hidden_isolation.py::test_hidden_pipeline_filters_belong_to_their_pipeline",
+    "test_hidden_isolation.py::test_hidden_pipelines_are_independent",
+    "test_hidden_isolation.py::test_hidden_render_depends_on_locale_not_history",
+    "test_hidden_isolation.py::test_hidden_render_english_then_german",
+    "test_hidden_isolation.py::test_hidden_unregister_only_affects_one_dispatcher",
+    "test_hidden_suite_orders.py::test_hidden_every_test_reversed",
+    "test_hidden_suite_orders.py::test_hidden_file_orders[default]",
+    "test_hidden_suite_orders.py::test_hidden_file_orders[order3]",
+    "test_hidden_suite_orders.py::test_hidden_file_orders[order4]",
+    "test_hidden_suite_orders.py::test_hidden_file_orders[order5]",
+    "test_hidden_suite_orders.py::test_hidden_file_orders[reversed]",
+    "test_hidden_suite_orders.py::test_hidden_tests_interleaved_by_name"
+  ],
+  "pass_to_pass": [
+    "test_hidden_suite_orders.py::test_hidden_each_file_alone[digest]",
+    "test_hidden_suite_orders.py::test_hidden_each_file_alone[dispatcher]",
+    "test_hidden_suite_orders.py::test_hidden_each_file_alone[events]",
+    "test_hidden_suite_orders.py::test_hidden_each_file_alone[pipeline]",
+    "test_hidden_suite_orders.py::test_hidden_each_file_alone[templates]"
+  ]
+}

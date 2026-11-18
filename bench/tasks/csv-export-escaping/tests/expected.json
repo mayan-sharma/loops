@@ -1,0 +1,27 @@
+{
+  "fail_to_pass": [
+    "test_hidden_escaping.py::test_hidden_carriage_return_alone_is_quoted",
+    "test_hidden_escaping.py::test_hidden_comma_in_name",
+    "test_hidden_escaping.py::test_hidden_empty_report_is_header_only",
+    "test_hidden_escaping.py::test_hidden_export_customers_bytes",
+    "test_hidden_escaping.py::test_hidden_export_order_lines_bytes",
+    "test_hidden_escaping.py::test_hidden_issue_example",
+    "test_hidden_escaping.py::test_hidden_lone_quote_field",
+    "test_hidden_escaping.py::test_hidden_newlines_in_notes_kept",
+    "test_hidden_escaping.py::test_hidden_order_lines_escaping",
+    "test_hidden_escaping.py::test_hidden_order_lines_multiple_orders_crlf",
+    "test_hidden_escaping.py::test_hidden_plain_rows_use_crlf",
+    "test_hidden_escaping.py::test_hidden_quotes_are_doubled",
+    "test_hidden_escaping.py::test_hidden_roundtrip_with_csv_reader",
+    "test_hidden_escaping.py::test_hidden_spaces_and_other_punctuation_not_quoted"
+  ],
+  "pass_to_pass": [
+    "test_hidden_existing_export.py::test_hidden_customer_rows",
+    "test_hidden_existing_export.py::test_hidden_empty_customer_report_has_header",
+    "test_hidden_existing_export.py::test_hidden_export_writes_file",
+    "test_hidden_existing_export.py::test_hidden_order_line_rows",
+    "test_hidden_existing_formatting.py::test_hidden_format_date",
+    "test_hidden_existing_formatting.py::test_hidden_format_money",
+    "test_hidden_existing_formatting.py::test_hidden_format_quantity"
+  ]
+}

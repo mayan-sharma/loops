@@ -18,20 +18,35 @@ use tokio::{process::Command, sync::mpsc};
 
 use crate::{
     Message,
-    backend::{BoxFuture, ModelBackend},
+    backend::{BoxFuture, ModelBackend, Provider},
     chat::{ChatDelta, RequestOptions, SseParser, parse_chunk, request_body},
     tools::ToolSpec,
 };
 
 /// Where `lms server start` listens unless configured otherwise.
 pub const DEFAULT_BASE_URL: &str = "http://localhost:1234";
+/// Environment variable that overrides [`DEFAULT_BASE_URL`], for a server on
+/// another machine (e.g. `http://host.docker.internal:1234` in a container).
+pub const BASE_URL_ENV: &str = "LOOPS_BASE_URL";
+
+/// The server address to use: `flag` if given, else `env` (the value of
+/// [`BASE_URL_ENV`]), else [`DEFAULT_BASE_URL`]. Blank values count as unset.
+pub fn resolve_base_url(flag: Option<&str>, env: Option<&str>) -> String {
+    [flag, env]
+        .into_iter()
+        .flatten()
+        .map(str::trim)
+        .find(|url| !url.is_empty())
+        .unwrap_or(DEFAULT_BASE_URL)
+        .to_owned()
+}
 
 /// Delay between readiness checks while the server starts.
 const POLL_INTERVAL: Duration = Duration::from_millis(250);
 /// How long to wait for the server to start and then answer.
 const START_TIMEOUT: Duration = Duration::from_secs(15);
 /// Cap on a single REST call, so a wedged server cannot hang the caller.
-const HTTP_TIMEOUT: Duration = Duration::from_secs(10);
+pub const HTTP_TIMEOUT: Duration = Duration::from_secs(10);
 /// How much `lms` output to keep in an error message.
 const ERROR_TAIL_LINES: usize = 20;
 
@@ -72,6 +87,14 @@ pub struct ModelInfo {
     /// Extra abilities such as `tool_use`.
     #[serde(default)]
     pub capabilities: Vec<String>,
+    /// Who serves the model. Set by the code that lists it, never read from
+    /// the wire, so LM Studio's entries are always [`Provider::LmStudio`].
+    #[serde(default, skip_deserializing)]
+    pub provider: Provider,
+    /// Most tokens one reply may use, when the provider says (Anthropic does;
+    /// LM Studio does not).
+    #[serde(default)]
+    pub max_output_tokens: Option<u64>,
 }
 
 impl ModelInfo {
@@ -123,10 +146,23 @@ impl LmStudio {
         }
     }
 
+    /// Creates a client for `flag`, else `$LOOPS_BASE_URL`, else the default
+    /// address (see [`resolve_base_url`]).
+    pub fn from_env(flag: Option<&str>) -> Self {
+        let env = std::env::var(BASE_URL_ENV).ok();
+        Self::new(resolve_base_url(flag, env.as_deref()))
+    }
+
     /// Makes sure the server answers, running `lms server start` if it does not.
+    /// A server at another address than the default is not started: `lms`
+    /// would start a local one, not that one, so its error is returned as is.
     pub async fn ensure_server(&self) -> Result<()> {
-        if self.fetch_models().await.is_ok() {
+        let reachable = self.fetch_models().await;
+        if reachable.is_ok() {
             return Ok(());
+        }
+        if self.base_url != DEFAULT_BASE_URL {
+            return reachable.map(drop);
         }
 
         // Output is discarded rather than piped: `lms server start` may leave a
@@ -441,6 +477,47 @@ mod tests {
         assert_eq!(mystery.loaded_context_length, None);
         assert!(mystery.capabilities.is_empty());
         assert_eq!(mystery.state, ModelState::NotLoaded);
+    }
+
+    #[test]
+    fn lm_studio_entries_are_its_own_and_have_no_output_cap() {
+        for model in fixture_models() {
+            assert_eq!(model.provider, Provider::LmStudio, "{}", model.id);
+            assert_eq!(model.max_output_tokens, None, "{}", model.id);
+        }
+        // A `provider` field on the wire is not trusted.
+        let entry: ModelInfo =
+            serde_json::from_str(r#"{"id": "x", "provider": "Anthropic"}"#).unwrap();
+        assert_eq!(entry.provider, Provider::LmStudio);
+    }
+
+    #[test]
+    fn the_base_url_comes_from_the_flag_then_the_environment_then_the_default() {
+        let flag = Some("http://flag:1");
+        let env = Some("http://env:2");
+        assert_eq!(resolve_base_url(flag, env), "http://flag:1");
+        assert_eq!(resolve_base_url(None, env), "http://env:2");
+        assert_eq!(resolve_base_url(None, None), DEFAULT_BASE_URL);
+        // Blank is unset, e.g. `LOOPS_BASE_URL=` in a script.
+        assert_eq!(resolve_base_url(Some(" "), Some("")), DEFAULT_BASE_URL);
+        assert_eq!(
+            LmStudio::new(resolve_base_url(None, Some("http://h:1234/"))).base_url,
+            "http://h:1234"
+        );
+    }
+
+    /// Port 9 (discard) has no LM Studio; the error names the address instead
+    /// of trying to start a local server with `lms`.
+    #[tokio::test]
+    async fn a_server_elsewhere_is_not_started_with_lms() {
+        let err = LmStudio::new("http://127.0.0.1:9")
+            .ensure_server()
+            .await
+            .unwrap_err();
+        assert!(
+            format!("{err:#}").contains("GET http://127.0.0.1:9/api/v0/models"),
+            "{err:#}"
+        );
     }
 
     #[test]

@@ -1,0 +1,761 @@
+{
+  "version": 1,
+  "expenses": [
+    {
+      "id": 1,
+      "date": "2024-01-03",
+      "amount_cents": 6350,
+      "category": "dining",
+      "merchant": "Luigi's Trattoria"
+    },
+    {
+      "id": 2,
+      "date": "2024-01-03",
+      "amount_cents": 275,
+      "category": "transport",
+      "merchant": "City Metro",
+      "tags": [
+        "reimbursable"
+      ]
+    },
+    {
+      "id": 3,
+      "date": "2024-01-07",
+      "amount_cents": 2793,
+      "category": "dining",
+      "merchant": "Pho Saigon"
+    },
+    {
+      "id": 4,
+      "date": "2024-01-07",
+      "amount_cents": 616,
+      "category": "dining",
+      "merchant": "Blue Bottle Coffee",
+      "tags": [
+        "gift"
+      ]
+    },
+    {
+      "id": 5,
+      "date": "2024-01-08",
+      "amount_cents": 3228,
+      "category": "utilities",
+      "merchant": "Water District",
+      "tags": [
+        "work"
+      ]
+    },
+    {
+      "id": 6,
+      "date": "2024-01-10",
+      "amount_cents": 1830,
+      "category": "groceries",
+      "merchant": "Farmers market",
+      "tags": [
+        "reimbursable"
+      ]
+    },
+    {
+      "id": 7,
+      "date": "2024-01-12",
+      "amount_cents": 4002,
+      "category": "transport",
+      "merchant": "Shell"
+    },
+    {
+      "id": 8,
+      "date": "2024-01-13",
+      "amount_cents": 1626,
+      "category": "transport",
+      "merchant": "Lyft",
+      "tags": [
+        "work"
+      ]
+    },
+    {
+      "id": 9,
+      "date": "2024-01-14",
+      "amount_cents": 5215,
+      "category": "dining",
+      "merchant": "Luigi's Trattoria"
+    },
+    {
+      "id": 10,
+      "date": "2024-01-15",
+      "amount_cents": 5906,
+      "category": "groceries",
+      "merchant": "Trader Joe's"
+    },
+    {
+      "id": 11,
+      "date": "2024-01-16",
+      "amount_cents": 2533,
+      "category": "entertainment",
+      "merchant": "AMC Theatres"
+    },
+    {
+      "id": 12,
+      "date": "2024-01-16",
+      "amount_cents": 1540,
+      "category": "dining",
+      "merchant": "Pho Saigon"
+    },
+    {
+      "id": 13,
+      "date": "2024-01-17",
+      "amount_cents": 1916,
+      "category": "entertainment",
+      "merchant": "AMC Theatres"
+    },
+    {
+      "id": 14,
+      "date": "2024-01-20",
+      "amount_cents": 14235,
+      "category": "home",
+      "merchant": "IKEA"
+    },
+    {
+      "id": 15,
+      "date": "2024-01-22",
+      "amount_cents": 10182,
+      "category": "groceries",
+      "merchant": "Whole Foods"
+    },
+    {
+      "id": 16,
+      "date": "2024-01-24",
+      "amount_cents": 23279,
+      "category": "health",
+      "merchant": "Dr. Patel DDS",
+      "note": "monthly"
+    },
+    {
+      "id": 17,
+      "date": "2024-01-25",
+      "amount_cents": 6915,
+      "category": "transport",
+      "merchant": "Shell"
+    },
+    {
+      "id": 18,
+      "date": "2024-01-25",
+      "amount_cents": 6010,
+      "category": "groceries",
+      "merchant": "Whole Foods"
+    },
+    {
+      "id": 19,
+      "date": "2024-01-28",
+      "amount_cents": 3365,
+      "category": "groceries",
+      "merchant": "Farmers market"
+    },
+    {
+      "id": 20,
+      "date": "2024-01-28",
+      "amount_cents": 3531,
+      "category": "entertainment",
+      "merchant": "AMC Theatres"
+    },
+    {
+      "id": 21,
+      "date": "2024-01-29",
+      "amount_cents": 1749,
+      "category": "transport",
+      "merchant": "Lyft",
+      "tags": [
+        "work"
+      ]
+    },
+    {
+      "id": 22,
+      "date": "2024-01-31",
+      "amount_cents": 4020,
+      "category": "groceries",
+      "merchant": "Farmers market"
+    },
+    {
+      "id": 23,
+      "date": "2024-02-01",
+      "amount_cents": 9913,
+      "category": "home",
+      "merchant": "IKEA",
+      "tags": [
+        "work"
+      ]
+    },
+    {
+      "id": 24,
+      "date": "2024-02-01",
+      "amount_cents": 486,
+      "category": "dining",
+      "merchant": "Blue Bottle Coffee"
+    },
+    {
+      "id": 25,
+      "date": "2024-02-02",
+      "amount_cents": 1948,
+      "category": "dining",
+      "merchant": "Pho Saigon"
+    },
+    {
+      "id": 26,
+      "date": "2024-02-04",
+      "amount_cents": 2336,
+      "category": "dining",
+      "merchant": "Pho Saigon"
+    },
+    {
+      "id": 27,
+      "date": "2024-02-04",
+      "amount_cents": 896,
+      "category": "dining",
+      "merchant": "Blue Bottle Coffee"
+    },
+    {
+      "id": 28,
+      "date": "2024-02-06",
+      "amount_cents": 5865,
+      "category": "groceries",
+      "merchant": "Trader Joe's"
+    },
+    {
+      "id": 29,
+      "date": "2024-02-07",
+      "amount_cents": 4900,
+      "category": "dining",
+      "merchant": "Luigi's Trattoria"
+    },
+    {
+      "id": 30,
+      "date": "2024-02-08",
+      "amount_cents": 3115,
+      "category": "utilities",
+      "merchant": "Water District"
+    },
+    {
+      "id": 31,
+      "date": "2024-02-08",
+      "amount_cents": 17795,
+      "category": "home",
+      "merchant": "IKEA"
+    },
+    {
+      "id": 32,
+      "date": "2024-02-09",
+      "amount_cents": -1200,
+      "category": "dining",
+      "merchant": "Pho Saigon",
+      "note": "overcharged"
+    },
+    {
+      "id": 33,
+      "date": "2024-02-13",
+      "amount_cents": 29476,
+      "category": "travel",
+      "merchant": "United Airlines",
+      "tags": [
+        "gift"
+      ]
+    },
+    {
+      "id": 34,
+      "date": "2024-02-14",
+      "amount_cents": 12926,
+      "category": "utilities",
+      "merchant": "PG&E"
+    },
+    {
+      "id": 35,
+      "date": "2024-02-23",
+      "amount_cents": 11912,
+      "category": "groceries",
+      "merchant": "Whole Foods"
+    },
+    {
+      "id": 36,
+      "date": "2024-02-25",
+      "amount_cents": 7721,
+      "category": "dining",
+      "merchant": "Luigi's Trattoria",
+      "tags": [
+        "reimbursable"
+      ]
+    },
+    {
+      "id": 37,
+      "date": "2024-02-26",
+      "amount_cents": 2329,
+      "category": "groceries",
+      "merchant": "Farmers market"
+    },
+    {
+      "id": 38,
+      "date": "2024-02-26",
+      "amount_cents": 13647,
+      "category": "utilities",
+      "merchant": "PG&E"
+    },
+    {
+      "id": 39,
+      "date": "2024-02-27",
+      "amount_cents": 275,
+      "category": "transport",
+      "merchant": "City Metro",
+      "note": "split with Sam"
+    },
+    {
+      "id": 40,
+      "date": "2024-02-27",
+      "amount_cents": 20174,
+      "category": "home",
+      "merchant": "IKEA"
+    },
+    {
+      "id": 41,
+      "date": "2024-02-28",
+      "amount_cents": 4403,
+      "category": "transport",
+      "merchant": "Shell"
+    },
+    {
+      "id": 42,
+      "date": "2024-03-01",
+      "amount_cents": 1691,
+      "category": "transport",
+      "merchant": "Lyft",
+      "tags": [
+        "family"
+      ]
+    },
+    {
+      "id": 43,
+      "date": "2024-03-02",
+      "amount_cents": 7550,
+      "category": "groceries",
+      "merchant": "Whole Foods"
+    },
+    {
+      "id": 44,
+      "date": "2024-03-04",
+      "amount_cents": 4196,
+      "category": "dining",
+      "merchant": "Luigi's Trattoria"
+    },
+    {
+      "id": 45,
+      "date": "2024-03-04",
+      "amount_cents": 1289,
+      "category": "transport",
+      "merchant": "Lyft"
+    },
+    {
+      "id": 46,
+      "date": "2024-03-05",
+      "amount_cents": 28114,
+      "category": "health",
+      "merchant": "Dr. Patel DDS",
+      "note": "conference"
+    },
+    {
+      "id": 47,
+      "date": "2024-03-05",
+      "amount_cents": 2241,
+      "category": "transport",
+      "merchant": "Lyft"
+    },
+    {
+      "id": 48,
+      "date": "2024-03-07",
+      "amount_cents": 4569,
+      "category": "entertainment",
+      "merchant": "Steam"
+    },
+    {
+      "id": 49,
+      "date": "2024-03-09",
+      "amount_cents": 1685,
+      "category": "health",
+      "merchant": "CVS Pharmacy",
+      "tags": [
+        "work"
+      ]
+    },
+    {
+      "id": 50,
+      "date": "2024-03-09",
+      "amount_cents": 3157,
+      "category": "entertainment",
+      "merchant": "Steam"
+    },
+    {
+      "id": 51,
+      "date": "2024-03-09",
+      "amount_cents": 4305,
+      "category": "dining",
+      "merchant": "Luigi's Trattoria"
+    },
+    {
+      "id": 52,
+      "date": "2024-03-09",
+      "amount_cents": 1191,
+      "category": "dining",
+      "merchant": "Blue Bottle Coffee"
+    },
+    {
+      "id": 53,
+      "date": "2024-03-11",
+      "amount_cents": 2607,
+      "category": "groceries",
+      "merchant": "Farmers market"
+    },
+    {
+      "id": 54,
+      "date": "2024-03-12",
+      "amount_cents": 9563,
+      "category": "groceries",
+      "merchant": "Whole Foods"
+    },
+    {
+      "id": 55,
+      "date": "2024-03-17",
+      "amount_cents": 7999,
+      "category": "utilities",
+      "merchant": "Comcast"
+    },
+    {
+      "id": 56,
+      "date": "2024-03-18",
+      "amount_cents": -4599,
+      "category": "home",
+      "merchant": "IKEA",
+      "note": "returned lamp"
+    },
+    {
+      "id": 57,
+      "date": "2024-03-21",
+      "amount_cents": 28896,
+      "category": "health",
+      "merchant": "Dr. Patel DDS"
+    },
+    {
+      "id": 58,
+      "date": "2024-03-24",
+      "amount_cents": 914,
+      "category": "dining",
+      "merchant": "Blue Bottle Coffee"
+    },
+    {
+      "id": 59,
+      "date": "2024-03-24",
+      "amount_cents": 275,
+      "category": "transport",
+      "merchant": "City Metro"
+    },
+    {
+      "id": 60,
+      "date": "2024-03-25",
+      "amount_cents": 6348,
+      "category": "transport",
+      "merchant": "Shell"
+    },
+    {
+      "id": 61,
+      "date": "2024-03-26",
+      "amount_cents": 7999,
+      "category": "utilities",
+      "merchant": "Comcast"
+    },
+    {
+      "id": 62,
+      "date": "2024-03-27",
+      "amount_cents": 8825,
+      "category": "groceries",
+      "merchant": "Whole Foods"
+    },
+    {
+      "id": 63,
+      "date": "2024-03-27",
+      "amount_cents": 4439,
+      "category": "groceries",
+      "merchant": "Farmers market"
+    },
+    {
+      "id": 64,
+      "date": "2024-03-28",
+      "amount_cents": 6605,
+      "category": "groceries",
+      "merchant": "Whole Foods"
+    },
+    {
+      "id": 65,
+      "date": "2024-03-28",
+      "amount_cents": 11748,
+      "category": "utilities",
+      "merchant": "PG&E"
+    },
+    {
+      "id": 66,
+      "date": "2024-03-29",
+      "amount_cents": 31483,
+      "category": "health",
+      "merchant": "Dr. Patel DDS",
+      "tags": [
+        "gift"
+      ]
+    },
+    {
+      "id": 67,
+      "date": "2024-03-30",
+      "amount_cents": 5563,
+      "category": "dining",
+      "merchant": "Luigi's Trattoria"
+    },
+    {
+      "id": 68,
+      "date": "2024-04-02",
+      "amount_cents": 5293,
+      "category": "groceries",
+      "merchant": "Whole Foods",
+      "note": "split with Sam"
+    },
+    {
+      "id": 69,
+      "date": "2024-04-06",
+      "amount_cents": 5848,
+      "category": "dining",
+      "merchant": "Luigi's Trattoria"
+    },
+    {
+      "id": 70,
+      "date": "2024-04-09",
+      "amount_cents": 2614,
+      "category": "dining",
+      "merchant": "Pho Saigon"
+    },
+    {
+      "id": 71,
+      "date": "2024-04-09",
+      "amount_cents": 10740,
+      "category": "dining",
+      "merchant": "Luigi's Trattoria",
+      "tags": [
+        "gift"
+      ],
+      "note": "monthly"
+    },
+    {
+      "id": 72,
+      "date": "2024-04-12",
+      "amount_cents": 3850,
+      "category": "entertainment",
+      "merchant": "AMC Theatres"
+    },
+    {
+      "id": 73,
+      "date": "2024-04-13",
+      "amount_cents": 5322,
+      "category": "groceries",
+      "merchant": "Whole Foods"
+    },
+    {
+      "id": 74,
+      "date": "2024-04-13",
+      "amount_cents": 3544,
+      "category": "transport",
+      "merchant": "Lyft",
+      "note": "conference"
+    },
+    {
+      "id": 75,
+      "date": "2024-04-14",
+      "amount_cents": 1538,
+      "category": "transport",
+      "merchant": "Lyft"
+    },
+    {
+      "id": 76,
+      "date": "2024-04-14",
+      "amount_cents": 3857,
+      "category": "groceries",
+      "merchant": "Whole Foods"
+    },
+    {
+      "id": 77,
+      "date": "2024-04-15",
+      "amount_cents": 8108,
+      "category": "home",
+      "merchant": "Home Depot"
+    },
+    {
+      "id": 78,
+      "date": "2024-04-15",
+      "amount_cents": 6657,
+      "category": "transport",
+      "merchant": "Shell",
+      "tags": [
+        "work"
+      ],
+      "note": "split with Sam"
+    },
+    {
+      "id": 79,
+      "date": "2024-04-16",
+      "amount_cents": 1626,
+      "category": "transport",
+      "merchant": "Lyft"
+    },
+    {
+      "id": 80,
+      "date": "2024-04-16",
+      "amount_cents": 13067,
+      "category": "utilities",
+      "merchant": "PG&E"
+    },
+    {
+      "id": 81,
+      "date": "2024-04-17",
+      "amount_cents": 24398,
+      "category": "home",
+      "merchant": "IKEA"
+    },
+    {
+      "id": 82,
+      "date": "2024-04-17",
+      "amount_cents": 8886,
+      "category": "dining",
+      "merchant": "Luigi's Trattoria",
+      "tags": [
+        "reimbursable"
+      ],
+      "note": "conference"
+    },
+    {
+      "id": 83,
+      "date": "2024-04-18",
+      "amount_cents": 3158,
+      "category": "groceries",
+      "merchant": "Farmers market"
+    },
+    {
+      "id": 84,
+      "date": "2024-04-19",
+      "amount_cents": 939,
+      "category": "dining",
+      "merchant": "Blue Bottle Coffee",
+      "tags": [
+        "work"
+      ]
+    },
+    {
+      "id": 85,
+      "date": "2024-04-19",
+      "amount_cents": 6573,
+      "category": "dining",
+      "merchant": "Luigi's Trattoria",
+      "tags": [
+        "family"
+      ]
+    },
+    {
+      "id": 86,
+      "date": "2024-04-19",
+      "amount_cents": 1681,
+      "category": "groceries",
+      "merchant": "Farmers market",
+      "tags": [
+        "family"
+      ]
+    },
+    {
+      "id": 87,
+      "date": "2024-04-20",
+      "amount_cents": 946,
+      "category": "dining",
+      "merchant": "Blue Bottle Coffee"
+    },
+    {
+      "id": 88,
+      "date": "2024-04-20",
+      "amount_cents": 6044,
+      "category": "groceries",
+      "merchant": "Whole Foods"
+    },
+    {
+      "id": 89,
+      "date": "2024-04-22",
+      "amount_cents": 806,
+      "category": "dining",
+      "merchant": "Blue Bottle Coffee"
+    },
+    {
+      "id": 90,
+      "date": "2024-04-23",
+      "amount_cents": 275,
+      "category": "transport",
+      "merchant": "City Metro",
+      "tags": [
+        "family"
+      ]
+    },
+    {
+      "id": 91,
+      "date": "2024-04-23",
+      "amount_cents": 589,
+      "category": "dining",
+      "merchant": "Blue Bottle Coffee"
+    },
+    {
+      "id": 92,
+      "date": "2024-04-24",
+      "amount_cents": 1549,
+      "category": "entertainment",
+      "merchant": "Netflix"
+    },
+    {
+      "id": 93,
+      "date": "2024-04-25",
+      "amount_cents": 1549,
+      "category": "entertainment",
+      "merchant": "Netflix",
+      "tags": [
+        "gift"
+      ]
+    },
+    {
+      "id": 94,
+      "date": "2024-04-26",
+      "amount_cents": 1923,
+      "category": "health",
+      "merchant": "CVS Pharmacy"
+    },
+    {
+      "id": 95,
+      "date": "2024-04-26",
+      "amount_cents": 24205,
+      "category": "health",
+      "merchant": "Dr. Patel DDS"
+    },
+    {
+      "id": 96,
+      "date": "2024-04-28",
+      "amount_cents": 3573,
+      "category": "health",
+      "merchant": "CVS Pharmacy"
+    },
+    {
+      "id": 97,
+      "date": "2024-04-28",
+      "amount_cents": 4483,
+      "category": "dining",
+      "merchant": "Luigi's Trattoria"
+    },
+    {
+      "id": 98,
+      "date": "2024-04-30",
+      "amount_cents": 2048,
+      "category": "groceries",
+      "merchant": "Farmers market"
+    }
+  ]
+}

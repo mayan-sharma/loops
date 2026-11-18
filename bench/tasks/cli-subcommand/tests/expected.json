@@ -1,0 +1,27 @@
+{
+  "fail_to_pass": [
+    "test_hidden_archive.py::test_hidden_appends_to_existing_archive",
+    "test_hidden_archive.py::test_hidden_archive_next_to_store_in_subdir",
+    "test_hidden_archive.py::test_hidden_archive_works_with_add_and_done",
+    "test_hidden_archive.py::test_hidden_archives_items_completed_before_date",
+    "test_hidden_archive.py::test_hidden_boundary_date_is_not_archived",
+    "test_hidden_archive.py::test_hidden_list_after_archive",
+    "test_hidden_archive.py::test_hidden_nothing_to_archive_touches_nothing",
+    "test_hidden_archive.py::test_hidden_pending_items_never_archived",
+    "test_hidden_archive.py::test_hidden_relative_store_path",
+    "test_hidden_archive.py::test_hidden_single_item_message"
+  ],
+  "pass_to_pass": [
+    "test_hidden_archive.py::test_hidden_invalid_date[03/01/2024]",
+    "test_hidden_archive.py::test_hidden_invalid_date[2024-02-30]",
+    "test_hidden_archive.py::test_hidden_invalid_date[2024-13-01]",
+    "test_hidden_archive.py::test_hidden_invalid_date[]",
+    "test_hidden_archive.py::test_hidden_invalid_date[yesterday]",
+    "test_hidden_existing_cli.py::test_hidden_add_and_list",
+    "test_hidden_existing_cli.py::test_hidden_done_marks_completed",
+    "test_hidden_existing_cli.py::test_hidden_done_unknown_id",
+    "test_hidden_existing_cli.py::test_hidden_empty_list",
+    "test_hidden_existing_cli.py::test_hidden_ids_keep_increasing",
+    "test_hidden_existing_cli.py::test_hidden_list_pending"
+  ]
+}

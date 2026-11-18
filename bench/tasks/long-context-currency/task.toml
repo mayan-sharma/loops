@@ -1,0 +1,19 @@
+schema_version = "1.4"
+
+[metadata]
+category = "long-context"
+difficulty = "hard"
+tier = "full"
+held_out = false
+source = "authored"
+
+[verifier]
+timeout_sec = 300.0
+environment_mode = "shared"
+
+[agent]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 600.0
+os = "linux"

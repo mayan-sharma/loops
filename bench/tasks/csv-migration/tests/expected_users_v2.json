@@ -1,0 +1,2629 @@
+{
+  "schema_version": 2,
+  "users": [
+    {
+      "email": "alice.lindqvist64@acme.io",
+      "name": "Alice Lindqvist",
+      "plan": "team",
+      "signup_date": "2023-02-01",
+      "city": "Lagos",
+      "legacy_ids": [
+        1519,
+        1522
+      ]
+    },
+    {
+      "email": "alice.novak@corp.example.net",
+      "name": "Alice Novak",
+      "plan": "free",
+      "signup_date": "2022-02-23",
+      "city": null,
+      "legacy_ids": [
+        1275
+      ]
+    },
+    {
+      "email": "alice.novak@mail.example.org",
+      "name": "Alice Novak",
+      "plan": "free",
+      "signup_date": "2022-09-20",
+      "city": "Sofia",
+      "legacy_ids": [
+        1026
+      ]
+    },
+    {
+      "email": "alice.okafor@example.com",
+      "name": "Alice Okafor",
+      "plan": "free",
+      "signup_date": "2022-05-06",
+      "city": "Paris",
+      "legacy_ids": [
+        1081
+      ]
+    },
+    {
+      "email": "alice.olsen@example.com",
+      "name": "Alice Olsen",
+      "plan": "pro",
+      "signup_date": "2023-05-30",
+      "city": "Portland, OR",
+      "legacy_ids": [
+        1012
+      ]
+    },
+    {
+      "email": "alice.petrov@acme.io",
+      "name": "Alice Petrov",
+      "plan": "free",
+      "signup_date": "2021-07-28",
+      "city": "Beirut",
+      "legacy_ids": [
+        1753
+      ]
+    },
+    {
+      "email": "amir.haddad@mail.example.org",
+      "name": "Amir Haddad",
+      "plan": "free",
+      "signup_date": "2024-07-14",
+      "city": "Bremen",
+      "legacy_ids": [
+        1242
+      ]
+    },
+    {
+      "email": "amir.ibrahim68@corp.example.net",
+      "name": "Amir Ibrahim",
+      "plan": "free",
+      "signup_date": "2023-12-11",
+      "city": "Lyon",
+      "legacy_ids": [
+        1459
+      ]
+    },
+    {
+      "email": "amir.kowalski@mail.example.org",
+      "name": "Amir Kowalski",
+      "plan": "team",
+      "signup_date": "2021-11-11",
+      "city": "Paris",
+      "legacy_ids": [
+        1137
+      ]
+    },
+    {
+      "email": "amir.nguyen@fastmail.test",
+      "name": "Amir Nguyen",
+      "plan": "pro",
+      "signup_date": "2021-05-28",
+      "city": "Uppsala",
+      "legacy_ids": [
+        1112
+      ]
+    },
+    {
+      "email": "amir.novak@example.com",
+      "name": "Amir Novak",
+      "plan": "free",
+      "signup_date": "2022-09-12",
+      "city": "Lyon",
+      "legacy_ids": [
+        1474
+      ]
+    },
+    {
+      "email": "amir.olsen40@example.com",
+      "name": "Amir Olsen",
+      "plan": "pro",
+      "signup_date": "2022-09-01",
+      "city": "Lyon",
+      "legacy_ids": [
+        1515
+      ]
+    },
+    {
+      "email": "bea.dubois@example.com",
+      "name": "Bea Dubois",
+      "plan": "team",
+      "signup_date": "2021-06-11",
+      "city": "Beirut",
+      "legacy_ids": [
+        1089
+      ]
+    },
+    {
+      "email": "bea.ibrahim@fastmail.test",
+      "name": "Bea Ibrahim",
+      "plan": "free",
+      "signup_date": "2023-07-31",
+      "city": "Paris",
+      "legacy_ids": [
+        1189
+      ]
+    },
+    {
+      "email": "bea.nguyen@corp.example.net",
+      "name": "Bea Nguyen",
+      "plan": "free",
+      "signup_date": "2022-02-24",
+      "city": "Cork",
+      "legacy_ids": [
+        1561
+      ]
+    },
+    {
+      "email": "bea.okafor@corp.example.net",
+      "name": "Bea Okafor",
+      "plan": "pro",
+      "signup_date": "2023-02-01",
+      "city": "Hanoi",
+      "legacy_ids": [
+        1353
+      ]
+    },
+    {
+      "email": "bea.tanaka26@corp.example.net",
+      "name": "Bea Tanaka",
+      "plan": "team",
+      "signup_date": "2022-04-02",
+      "city": "Sofia",
+      "legacy_ids": [
+        1302
+      ]
+    },
+    {
+      "email": "bruno.costa22@corp.example.net",
+      "name": "Bruno Costa",
+      "plan": "team",
+      "signup_date": "2024-02-27",
+      "city": "Lagos",
+      "legacy_ids": [
+        1531
+      ]
+    },
+    {
+      "email": "bruno.costa@mail.example.org",
+      "name": "Bruno Costa",
+      "plan": "team",
+      "signup_date": "2021-04-14",
+      "city": null,
+      "legacy_ids": [
+        1468
+      ]
+    },
+    {
+      "email": "bruno.haddad@acme.io",
+      "name": "Bruno Haddad",
+      "plan": "team",
+      "signup_date": "2021-05-06",
+      "city": "Austin, TX",
+      "legacy_ids": [
+        1029
+      ]
+    },
+    {
+      "email": "bruno.ibrahim@mail.example.org",
+      "name": "Bruno Ibrahim",
+      "plan": "free",
+      "signup_date": "2021-08-01",
+      "city": "Lyon",
+      "legacy_ids": [
+        1671
+      ]
+    },
+    {
+      "email": "bruno.moreau@corp.example.net",
+      "name": "Bruno Moreau",
+      "plan": "team",
+      "signup_date": "2024-08-27",
+      "city": "Sofia",
+      "legacy_ids": [
+        1105
+      ]
+    },
+    {
+      "email": "bruno.muller@acme.io",
+      "name": "Bruno Müller",
+      "plan": "free",
+      "signup_date": "2024-08-07",
+      "city": "Uppsala",
+      "legacy_ids": [
+        1691
+      ]
+    },
+    {
+      "email": "bruno.muller@mail.example.org",
+      "name": "Bruno Müller",
+      "plan": "free",
+      "signup_date": "2024-05-06",
+      "city": "Osaka",
+      "legacy_ids": [
+        1218
+      ]
+    },
+    {
+      "email": "bruno.nguyen87@corp.example.net",
+      "name": "Bruno Nguyen",
+      "plan": "team",
+      "signup_date": "2021-09-20",
+      "city": "Sofia",
+      "legacy_ids": [
+        1695
+      ]
+    },
+    {
+      "email": "bruno.okafor@acme.io",
+      "name": "Bruno Okafor",
+      "plan": "free",
+      "signup_date": "2021-05-08",
+      "city": null,
+      "legacy_ids": [
+        1584
+      ]
+    },
+    {
+      "email": "bruno.rossi@corp.example.net",
+      "name": "Bruno Rossi",
+      "plan": "team",
+      "signup_date": "2023-12-31",
+      "city": "Turin",
+      "legacy_ids": [
+        1714
+      ]
+    },
+    {
+      "email": "bruno.tanaka67@mail.example.org",
+      "name": "Bruno Tanaka",
+      "plan": "team",
+      "signup_date": "2022-04-11",
+      "city": "Uppsala",
+      "legacy_ids": [
+        1296
+      ]
+    },
+    {
+      "email": "carl.byrne@fastmail.test",
+      "name": "Carl Byrne",
+      "plan": "free",
+      "signup_date": "2021-07-21",
+      "city": "Cork",
+      "legacy_ids": [
+        1666
+      ]
+    },
+    {
+      "email": "carl.garcia64@mail.example.org",
+      "name": "Carl García",
+      "plan": "free",
+      "signup_date": "2024-06-27",
+      "city": "Brno",
+      "legacy_ids": [
+        1366
+      ]
+    },
+    {
+      "email": "carl.haddad@fastmail.test",
+      "name": "Carl Haddad",
+      "plan": "pro",
+      "signup_date": "2023-09-08",
+      "city": "Brno",
+      "legacy_ids": [
+        1163
+      ]
+    },
+    {
+      "email": "carl.muller@acme.io",
+      "name": "Carl Müller",
+      "plan": "free",
+      "signup_date": "2024-02-17",
+      "city": "Valencia",
+      "legacy_ids": [
+        1581
+      ]
+    },
+    {
+      "email": "carl.olsen12@corp.example.net",
+      "name": "Carl Olsen",
+      "plan": "pro",
+      "signup_date": "2021-05-30",
+      "city": "Cork",
+      "legacy_ids": [
+        1333
+      ]
+    },
+    {
+      "email": "carl.petrov@fastmail.test",
+      "name": "Carl Petrov",
+      "plan": "team",
+      "signup_date": "2024-05-27",
+      "city": "Osaka",
+      "legacy_ids": [
+        1376
+      ]
+    },
+    {
+      "email": "carl.tanaka93@example.com",
+      "name": "Carl Tanaka",
+      "plan": "team",
+      "signup_date": "2023-02-02",
+      "city": null,
+      "legacy_ids": [
+        1126
+      ]
+    },
+    {
+      "email": "chloe.garcia66@fastmail.test",
+      "name": "Chloé García",
+      "plan": "pro",
+      "signup_date": "2021-11-23",
+      "city": "Lyon",
+      "legacy_ids": [
+        1120
+      ]
+    },
+    {
+      "email": "chloe.haddad62@example.com",
+      "name": "Chloé Haddad",
+      "plan": "free",
+      "signup_date": "2023-11-14",
+      "city": "Osaka",
+      "legacy_ids": [
+        1591
+      ]
+    },
+    {
+      "email": "chloe.lindqvist@example.com",
+      "name": "Chloé Lindqvist",
+      "plan": "pro",
+      "signup_date": "2022-10-16",
+      "city": "Brno",
+      "legacy_ids": [
+        1063,
+        1067
+      ]
+    },
+    {
+      "email": "chloe.novak@acme.io",
+      "name": "Chloé Novak",
+      "plan": "team",
+      "signup_date": "2021-09-21",
+      "city": null,
+      "legacy_ids": [
+        1077
+      ]
+    },
+    {
+      "email": "chloe.olsen@mail.example.org",
+      "name": "Chloé Olsen",
+      "plan": "pro",
+      "signup_date": "2021-04-07",
+      "city": "Hanoi",
+      "legacy_ids": [
+        1316
+      ]
+    },
+    {
+      "email": "chloe.park@fastmail.test",
+      "name": "Chloé Park",
+      "plan": "team",
+      "signup_date": "2024-01-16",
+      "city": "Valencia",
+      "legacy_ids": [
+        1144
+      ]
+    },
+    {
+      "email": "chloe.petrov@corp.example.net",
+      "name": "Chloé Moreau",
+      "plan": "free",
+      "signup_date": "2023-12-18",
+      "city": null,
+      "legacy_ids": [
+        1377,
+        1381
+      ]
+    },
+    {
+      "email": "chloe.rossi@acme.io",
+      "name": "Chloé Rossi",
+      "plan": "pro",
+      "signup_date": "2024-01-16",
+      "city": "Austin, TX",
+      "legacy_ids": [
+        1393,
+        1396
+      ]
+    },
+    {
+      "email": "chloe.tanaka@fastmail.test",
+      "name": "Chloé Tanaka",
+      "plan": "team",
+      "signup_date": "2023-04-13",
+      "city": "Portland, OR",
+      "legacy_ids": [
+        1547
+      ]
+    },
+    {
+      "email": "dana.garcia@example.com",
+      "name": "Dana García",
+      "plan": "free",
+      "signup_date": "2023-01-24",
+      "city": "Uppsala",
+      "legacy_ids": [
+        1286
+      ]
+    },
+    {
+      "email": "dana.haddad@acme.io",
+      "name": "Dana Haddad",
+      "plan": "free",
+      "signup_date": "2023-09-04",
+      "city": "Valencia",
+      "legacy_ids": [
+        1456
+      ]
+    },
+    {
+      "email": "dana.nguyen@example.com",
+      "name": "Dana Nguyen",
+      "plan": "team",
+      "signup_date": "2021-11-06",
+      "city": "Cork",
+      "legacy_ids": [
+        1491
+      ]
+    },
+    {
+      "email": "dana.novak40@fastmail.test",
+      "name": "Dana Novak",
+      "plan": "team",
+      "signup_date": "2024-05-11",
+      "city": "Sofia",
+      "legacy_ids": [
+        1686,
+        1688
+      ]
+    },
+    {
+      "email": "dana.novak@acme.io",
+      "name": "Dana Novak",
+      "plan": "free",
+      "signup_date": "2023-07-21",
+      "city": "Porto",
+      "legacy_ids": [
+        1188
+      ]
+    },
+    {
+      "email": "dana.novak@corp.example.net",
+      "name": "Dana Novak",
+      "plan": "pro",
+      "signup_date": "2023-06-23",
+      "city": "Beirut",
+      "legacy_ids": [
+        1156
+      ]
+    },
+    {
+      "email": "dana.olsen@acme.io",
+      "name": "Dana Olsen",
+      "plan": "team",
+      "signup_date": "2021-07-01",
+      "city": "Paris",
+      "legacy_ids": [
+        1115
+      ]
+    },
+    {
+      "email": "dana.rossi26@acme.io",
+      "name": "Dana Rossi",
+      "plan": "team",
+      "signup_date": "2024-05-11",
+      "city": "Lyon",
+      "legacy_ids": [
+        1109
+      ]
+    },
+    {
+      "email": "dmitri.dubois81@fastmail.test",
+      "name": "Dmitri Dubois",
+      "plan": "free",
+      "signup_date": "2024-01-19",
+      "city": "Valencia",
+      "legacy_ids": [
+        1328
+      ]
+    },
+    {
+      "email": "dmitri.dubois@corp.example.net",
+      "name": "Dmitri Dubois",
+      "plan": "team",
+      "signup_date": "2022-01-29",
+      "city": "Osaka",
+      "legacy_ids": [
+        1710
+      ]
+    },
+    {
+      "email": "dmitri.fischer@fastmail.test",
+      "name": "Dmitri Fischer",
+      "plan": "pro",
+      "signup_date": "2024-06-01",
+      "city": "Lyon",
+      "legacy_ids": [
+        1471
+      ]
+    },
+    {
+      "email": "dmitri.garcia58@fastmail.test",
+      "name": "Dmitri García",
+      "plan": "team",
+      "signup_date": "2024-04-10",
+      "city": null,
+      "legacy_ids": [
+        1431
+      ]
+    },
+    {
+      "email": "dmitri.kowalski75@mail.example.org",
+      "name": "Dmitri Kowalski",
+      "plan": "pro",
+      "signup_date": "2022-10-17",
+      "city": null,
+      "legacy_ids": [
+        1132
+      ]
+    },
+    {
+      "email": "dmitri.kowalski@example.com",
+      "name": "Dmitri Kowalski",
+      "plan": "free",
+      "signup_date": "2021-06-26",
+      "city": "Bremen",
+      "legacy_ids": [
+        1150
+      ]
+    },
+    {
+      "email": "dmitri.lindqvist@fastmail.test",
+      "name": "Dmitri Lindqvist",
+      "plan": "team",
+      "signup_date": "2021-10-01",
+      "city": "Turin",
+      "legacy_ids": [
+        1721
+      ]
+    },
+    {
+      "email": "dmitri.nguyen@acme.io",
+      "name": "Dmitri Nguyen",
+      "plan": "team",
+      "signup_date": "2024-01-30",
+      "city": null,
+      "legacy_ids": [
+        1252,
+        1254
+      ]
+    },
+    {
+      "email": "elena.byrne@example.com",
+      "name": "Elena Byrne",
+      "plan": "team",
+      "signup_date": "2024-02-29",
+      "city": "Osaka",
+      "legacy_ids": [
+        1498
+      ]
+    },
+    {
+      "email": "elena.costa@example.com",
+      "name": "Elena Costa",
+      "plan": "pro",
+      "signup_date": "2021-01-10",
+      "city": "Porto",
+      "legacy_ids": [
+        1636
+      ]
+    },
+    {
+      "email": "elena.lindqvist@acme.io",
+      "name": "Elena Lindqvist",
+      "plan": "free",
+      "signup_date": "2021-06-19",
+      "city": "Paris",
+      "legacy_ids": [
+        1217
+      ]
+    },
+    {
+      "email": "elena.moreau68@acme.io",
+      "name": "Elena Moreau",
+      "plan": "pro",
+      "signup_date": "2022-12-20",
+      "city": "Uppsala",
+      "legacy_ids": [
+        1678
+      ]
+    },
+    {
+      "email": "elena.nguyen47@acme.io",
+      "name": "Elena Nguyen",
+      "plan": "team",
+      "signup_date": "2022-10-24",
+      "city": null,
+      "legacy_ids": [
+        1059
+      ]
+    },
+    {
+      "email": "elena.novak35@mail.example.org",
+      "name": "Elena Novak",
+      "plan": "pro",
+      "signup_date": "2021-07-07",
+      "city": "Lagos",
+      "legacy_ids": [
+        1165
+      ]
+    },
+    {
+      "email": "elena.park@mail.example.org",
+      "name": "Elena Park",
+      "plan": "pro",
+      "signup_date": "2022-10-27",
+      "city": "Hanoi",
+      "legacy_ids": [
+        1555
+      ]
+    },
+    {
+      "email": "elena.petrov21@example.com",
+      "name": "Elena Petrov",
+      "plan": "free",
+      "signup_date": "2023-07-05",
+      "city": "Gdańsk",
+      "legacy_ids": [
+        1728
+      ]
+    },
+    {
+      "email": "farah.kowalski@example.com",
+      "name": "Farah Kowalski",
+      "plan": "pro",
+      "signup_date": "2024-04-10",
+      "city": "Sofia",
+      "legacy_ids": [
+        1051
+      ]
+    },
+    {
+      "email": "farah.muller93@corp.example.net",
+      "name": "Farah Kowalski",
+      "plan": "team",
+      "signup_date": "2021-08-19",
+      "city": "Lyon",
+      "legacy_ids": [
+        1627,
+        1630
+      ]
+    },
+    {
+      "email": "farah.muller@corp.example.net",
+      "name": "Farah Müller",
+      "plan": "team",
+      "signup_date": "2023-01-14",
+      "city": "Cork",
+      "legacy_ids": [
+        1588
+      ]
+    },
+    {
+      "email": "farah.novak@example.com",
+      "name": "Farah Novak",
+      "plan": "pro",
+      "signup_date": "2024-01-11",
+      "city": null,
+      "legacy_ids": [
+        1649
+      ]
+    },
+    {
+      "email": "farah.petrov5@corp.example.net",
+      "name": "Farah Petrov",
+      "plan": "pro",
+      "signup_date": "2023-09-19",
+      "city": null,
+      "legacy_ids": [
+        1712
+      ]
+    },
+    {
+      "email": "farah.tanaka@mail.example.org",
+      "name": "Farah Tanaka",
+      "plan": "pro",
+      "signup_date": "2022-08-07",
+      "city": "Gdańsk",
+      "legacy_ids": [
+        1250
+      ]
+    },
+    {
+      "email": "gustav.costa89@acme.io",
+      "name": "Gustav Costa",
+      "plan": "team",
+      "signup_date": "2023-02-22",
+      "city": "Austin, TX",
+      "legacy_ids": [
+        1463
+      ]
+    },
+    {
+      "email": "gustav.dubois@acme.io",
+      "name": "Gustav Dubois",
+      "plan": "free",
+      "signup_date": "2023-07-01",
+      "city": "Porto",
+      "legacy_ids": [
+        1653,
+        1655
+      ]
+    },
+    {
+      "email": "gustav.fischer@fastmail.test",
+      "name": "Gustav Fischer",
+      "plan": "free",
+      "signup_date": "2022-12-11",
+      "city": "Porto",
+      "legacy_ids": [
+        1174
+      ]
+    },
+    {
+      "email": "gustav.haddad@corp.example.net",
+      "name": "Gustav Haddad",
+      "plan": "free",
+      "signup_date": "2023-11-03",
+      "city": null,
+      "legacy_ids": [
+        1669
+      ]
+    },
+    {
+      "email": "gustav.nguyen4@mail.example.org",
+      "name": "Gustav Nguyen",
+      "plan": "free",
+      "signup_date": "2021-06-03",
+      "city": "Cork",
+      "legacy_ids": [
+        1135
+      ]
+    },
+    {
+      "email": "gustav.nguyen@acme.io",
+      "name": "Gustav Nguyen",
+      "plan": "free",
+      "signup_date": "2022-07-30",
+      "city": "Bremen",
+      "legacy_ids": [
+        1248
+      ]
+    },
+    {
+      "email": "gustav.novak64@corp.example.net",
+      "name": "Gustav Novak",
+      "plan": "free",
+      "signup_date": "2021-11-01",
+      "city": "Brno",
+      "legacy_ids": [
+        1495
+      ]
+    },
+    {
+      "email": "gustav.okafor@corp.example.net",
+      "name": "Gustav Okafor",
+      "plan": "pro",
+      "signup_date": "2024-02-04",
+      "city": null,
+      "legacy_ids": [
+        1129
+      ]
+    },
+    {
+      "email": "gustav.park@mail.example.org",
+      "name": "Gustav Park",
+      "plan": "free",
+      "signup_date": "2022-12-09",
+      "city": "Cork",
+      "legacy_ids": [
+        1139
+      ]
+    },
+    {
+      "email": "gustav.silva@example.com",
+      "name": "Gustav Silva",
+      "plan": "team",
+      "signup_date": "2022-08-17",
+      "city": "Lagos",
+      "legacy_ids": [
+        1295
+      ]
+    },
+    {
+      "email": "hana.costa48@acme.io",
+      "name": "Hana Costa",
+      "plan": "pro",
+      "signup_date": "2021-05-17",
+      "city": "Brno",
+      "legacy_ids": [
+        1572
+      ]
+    },
+    {
+      "email": "hana.haddad@corp.example.net",
+      "name": "Hana Haddad",
+      "plan": "pro",
+      "signup_date": "2022-07-23",
+      "city": "Beirut",
+      "legacy_ids": [
+        1226
+      ]
+    },
+    {
+      "email": "hana.ibrahim@fastmail.test",
+      "name": "Hana Ibrahim",
+      "plan": "pro",
+      "signup_date": "2024-06-10",
+      "city": null,
+      "legacy_ids": [
+        1664
+      ]
+    },
+    {
+      "email": "hana.kowalski@fastmail.test",
+      "name": "Hana Kowalski",
+      "plan": "free",
+      "signup_date": "2021-12-06",
+      "city": "Brno",
+      "legacy_ids": [
+        1384
+      ]
+    },
+    {
+      "email": "hana.nguyen87@fastmail.test",
+      "name": "Hana Nguyen",
+      "plan": "pro",
+      "signup_date": "2021-09-03",
+      "city": "Gdańsk",
+      "legacy_ids": [
+        1735,
+        1737
+      ]
+    },
+    {
+      "email": "hana.park80@example.com",
+      "name": "Hana Park",
+      "plan": "pro",
+      "signup_date": "2021-12-18",
+      "city": null,
+      "legacy_ids": [
+        1018
+      ]
+    },
+    {
+      "email": "hana.silva@corp.example.net",
+      "name": "Hana Silva",
+      "plan": "pro",
+      "signup_date": "2024-01-30",
+      "city": "Cork",
+      "legacy_ids": [
+        1398,
+        1402,
+        1405
+      ]
+    },
+    {
+      "email": "hana.silva@mail.example.org",
+      "name": "Hana Silva",
+      "plan": "pro",
+      "signup_date": "2021-08-08",
+      "city": "Austin, TX",
+      "legacy_ids": [
+        1414
+      ]
+    },
+    {
+      "email": "hana.tanaka@mail.example.org",
+      "name": "Hana Tanaka",
+      "plan": "pro",
+      "signup_date": "2023-04-24",
+      "city": "Porto",
+      "legacy_ids": [
+        1195
+      ]
+    },
+    {
+      "email": "ivan.byrne67@fastmail.test",
+      "name": "Ivan Byrne",
+      "plan": "team",
+      "signup_date": "2022-03-14",
+      "city": "Osaka",
+      "legacy_ids": [
+        1313
+      ]
+    },
+    {
+      "email": "ivan.byrne@fastmail.test",
+      "name": "Ivan Byrne",
+      "plan": "free",
+      "signup_date": "2022-11-12",
+      "city": "Gdańsk",
+      "legacy_ids": [
+        1732
+      ]
+    },
+    {
+      "email": "ivan.garcia@example.com",
+      "name": "Ivan García",
+      "plan": "team",
+      "signup_date": "2021-05-05",
+      "city": "Cork",
+      "legacy_ids": [
+        1443
+      ]
+    },
+    {
+      "email": "ivan.garcia@fastmail.test",
+      "name": "Ivan García",
+      "plan": "free",
+      "signup_date": "2022-08-19",
+      "city": "Lyon",
+      "legacy_ids": [
+        1419
+      ]
+    },
+    {
+      "email": "ivan.lindqvist@corp.example.net",
+      "name": "Ivan Lindqvist",
+      "plan": "free",
+      "signup_date": "2022-04-06",
+      "city": "Portland, OR",
+      "legacy_ids": [
+        1227
+      ]
+    },
+    {
+      "email": "ivan.muller@example.com",
+      "name": "Ivan Müller",
+      "plan": "team",
+      "signup_date": "2022-09-12",
+      "city": "Brno",
+      "legacy_ids": [
+        1032,
+        1036
+      ]
+    },
+    {
+      "email": "ivan.novak52@mail.example.org",
+      "name": "Ivan Novak",
+      "plan": "pro",
+      "signup_date": "2024-09-02",
+      "city": "Beirut",
+      "legacy_ids": [
+        1674
+      ]
+    },
+    {
+      "email": "ivan.novak@example.com",
+      "name": "Ivan Novak",
+      "plan": "pro",
+      "signup_date": "2021-10-18",
+      "city": "Brno",
+      "legacy_ids": [
+        1142
+      ]
+    },
+    {
+      "email": "ivan.park@acme.io",
+      "name": "Ivan Park",
+      "plan": "team",
+      "signup_date": "2022-12-13",
+      "city": "Austin, TX",
+      "legacy_ids": [
+        1748
+      ]
+    },
+    {
+      "email": "jose.byrne33@example.com",
+      "name": "José Byrne",
+      "plan": "free",
+      "signup_date": "2023-05-03",
+      "city": "Bremen",
+      "legacy_ids": [
+        1356
+      ]
+    },
+    {
+      "email": "jose.costa@acme.io",
+      "name": "José Costa",
+      "plan": "free",
+      "signup_date": "2021-12-23",
+      "city": null,
+      "legacy_ids": [
+        1222
+      ]
+    },
+    {
+      "email": "jose.haddad1@acme.io",
+      "name": "José Haddad",
+      "plan": "team",
+      "signup_date": "2022-01-20",
+      "city": "Bremen",
+      "legacy_ids": [
+        1723,
+        1725
+      ]
+    },
+    {
+      "email": "jose.kowalski@mail.example.org",
+      "name": "José Kowalski",
+      "plan": "free",
+      "signup_date": "2024-08-19",
+      "city": "Hanoi",
+      "legacy_ids": [
+        1574
+      ]
+    },
+    {
+      "email": "jose.moreau20@example.com",
+      "name": "José Moreau",
+      "plan": "free",
+      "signup_date": "2024-04-07",
+      "city": "Lyon",
+      "legacy_ids": [
+        1752
+      ]
+    },
+    {
+      "email": "jose.moreau46@example.com",
+      "name": "José Moreau",
+      "plan": "team",
+      "signup_date": "2024-01-29",
+      "city": "Sofia",
+      "legacy_ids": [
+        1131
+      ]
+    },
+    {
+      "email": "jose.nguyen@mail.example.org",
+      "name": "José Nguyen",
+      "plan": "team",
+      "signup_date": "2022-11-12",
+      "city": "Lyon",
+      "legacy_ids": [
+        1007
+      ]
+    },
+    {
+      "email": "jose.novak@mail.example.org",
+      "name": "José Novak",
+      "plan": "team",
+      "signup_date": "2022-01-17",
+      "city": null,
+      "legacy_ids": [
+        1760
+      ]
+    },
+    {
+      "email": "jose.okafor@mail.example.org",
+      "name": "José Okafor",
+      "plan": "free",
+      "signup_date": "2022-01-21",
+      "city": "Paris",
+      "legacy_ids": [
+        1605
+      ]
+    },
+    {
+      "email": "jose.park@acme.io",
+      "name": "José Costa",
+      "plan": "pro",
+      "signup_date": "2023-11-22",
+      "city": "Paris",
+      "legacy_ids": [
+        1094,
+        1096,
+        1100
+      ]
+    },
+    {
+      "email": "jose.rossi@mail.example.org",
+      "name": "José Rossi",
+      "plan": "free",
+      "signup_date": "2023-10-09",
+      "city": "Cork",
+      "legacy_ids": [
+        1056
+      ]
+    },
+    {
+      "email": "jules.costa@acme.io",
+      "name": "Jules Costa",
+      "plan": "pro",
+      "signup_date": "2021-12-23",
+      "city": "Turin",
+      "legacy_ids": [
+        1330
+      ]
+    },
+    {
+      "email": "jules.nguyen@example.com",
+      "name": "Jules Nguyen",
+      "plan": "team",
+      "signup_date": "2022-06-01",
+      "city": "Valencia",
+      "legacy_ids": [
+        1410
+      ]
+    },
+    {
+      "email": "jules.okafor69@mail.example.org",
+      "name": "Jules Okafor",
+      "plan": "team",
+      "signup_date": "2022-09-24",
+      "city": "Hanoi",
+      "legacy_ids": [
+        1358
+      ]
+    },
+    {
+      "email": "jules.petrov59@fastmail.test",
+      "name": "Jules Petrov",
+      "plan": "team",
+      "signup_date": "2021-03-09",
+      "city": "Porto",
+      "legacy_ids": [
+        1320
+      ]
+    },
+    {
+      "email": "jules.petrov@acme.io",
+      "name": "Jules Petrov",
+      "plan": "free",
+      "signup_date": "2023-09-20",
+      "city": "Osaka",
+      "legacy_ids": [
+        1607
+      ]
+    },
+    {
+      "email": "jules.rossi@mail.example.org",
+      "name": "Jules Rossi",
+      "plan": "team",
+      "signup_date": "2022-11-08",
+      "city": "Lyon",
+      "legacy_ids": [
+        1746
+      ]
+    },
+    {
+      "email": "jules.tanaka@mail.example.org",
+      "name": "Jules Tanaka",
+      "plan": "free",
+      "signup_date": "2023-05-23",
+      "city": "Beirut",
+      "legacy_ids": [
+        1722
+      ]
+    },
+    {
+      "email": "kenji.costa@mail.example.org",
+      "name": "Kenji Costa",
+      "plan": "pro",
+      "signup_date": "2021-02-03",
+      "city": "Bremen",
+      "legacy_ids": [
+        1370
+      ]
+    },
+    {
+      "email": "kenji.garcia50@fastmail.test",
+      "name": "Kenji García",
+      "plan": "free",
+      "signup_date": "2024-08-10",
+      "city": "Austin, TX",
+      "legacy_ids": [
+        1014
+      ]
+    },
+    {
+      "email": "kenji.garcia@fastmail.test",
+      "name": "Kenji García",
+      "plan": "free",
+      "signup_date": "2022-02-04",
+      "city": "Hanoi",
+      "legacy_ids": [
+        1540
+      ]
+    },
+    {
+      "email": "kenji.nguyen@example.com",
+      "name": "Kenji Nguyen",
+      "plan": "pro",
+      "signup_date": "2023-05-28",
+      "city": "Portland, OR",
+      "legacy_ids": [
+        1482
+      ]
+    },
+    {
+      "email": "kenji.novak80@example.com",
+      "name": "Kenji Novak",
+      "plan": "pro",
+      "signup_date": "2023-02-14",
+      "city": null,
+      "legacy_ids": [
+        1446
+      ]
+    },
+    {
+      "email": "kenji.olsen@corp.example.net",
+      "name": "Kenji Olsen",
+      "plan": "pro",
+      "signup_date": "2021-09-14",
+      "city": "Hanoi",
+      "legacy_ids": [
+        1203
+      ]
+    },
+    {
+      "email": "kenji.park64@fastmail.test",
+      "name": "Kenji Park",
+      "plan": "free",
+      "signup_date": "2021-09-21",
+      "city": "Lyon",
+      "legacy_ids": [
+        1477
+      ]
+    },
+    {
+      "email": "kenji.rossi@mail.example.org",
+      "name": "Kenji Rossi",
+      "plan": "team",
+      "signup_date": "2021-11-04",
+      "city": "Valencia",
+      "legacy_ids": [
+        1453
+      ]
+    },
+    {
+      "email": "kenji.silva69@corp.example.net",
+      "name": "Kenji Silva",
+      "plan": "free",
+      "signup_date": "2022-01-15",
+      "city": "Gdańsk",
+      "legacy_ids": [
+        1236
+      ]
+    },
+    {
+      "email": "kenji.tanaka59@acme.io",
+      "name": "Kenji Tanaka",
+      "plan": "free",
+      "signup_date": "2022-04-24",
+      "city": "Paris",
+      "legacy_ids": [
+        1564,
+        1567
+      ]
+    },
+    {
+      "email": "lena.dubois@mail.example.org",
+      "name": "Lena Dubois",
+      "plan": "free",
+      "signup_date": "2024-10-20",
+      "city": "Hanoi",
+      "legacy_ids": [
+        1071,
+        1073
+      ]
+    },
+    {
+      "email": "lena.garcia@acme.io",
+      "name": "Lena García",
+      "plan": "team",
+      "signup_date": "2023-07-28",
+      "city": "Uppsala",
+      "legacy_ids": [
+        1010
+      ]
+    },
+    {
+      "email": "lena.haddad@example.com",
+      "name": "Lena Haddad",
+      "plan": "free",
+      "signup_date": "2022-09-27",
+      "city": "Gdańsk",
+      "legacy_ids": [
+        1544
+      ]
+    },
+    {
+      "email": "lena.ibrahim@corp.example.net",
+      "name": "Lena Nguyen",
+      "plan": "team",
+      "signup_date": "2023-09-18",
+      "city": "Brno",
+      "legacy_ids": [
+        1597,
+        1599
+      ]
+    },
+    {
+      "email": "lena.ibrahim@mail.example.org",
+      "name": "Lena Ibrahim",
+      "plan": "pro",
+      "signup_date": "2021-03-25",
+      "city": "Gdańsk",
+      "legacy_ids": [
+        1756
+      ]
+    },
+    {
+      "email": "lena.moreau77@acme.io",
+      "name": "Lena Moreau",
+      "plan": "team",
+      "signup_date": "2023-02-27",
+      "city": "Gdańsk",
+      "legacy_ids": [
+        1308,
+        1312
+      ]
+    },
+    {
+      "email": "lena.novak@fastmail.test",
+      "name": "Lena Novak",
+      "plan": "team",
+      "signup_date": "2023-08-28",
+      "city": "Portland, OR",
+      "legacy_ids": [
+        1741,
+        1742
+      ]
+    },
+    {
+      "email": "lena.petrov95@mail.example.org",
+      "name": "Lena Petrov",
+      "plan": "pro",
+      "signup_date": "2024-03-26",
+      "city": "Gdańsk",
+      "legacy_ids": [
+        1205,
+        1209,
+        1213
+      ]
+    },
+    {
+      "email": "lena.rossi@example.com",
+      "name": "Lena Rossi",
+      "plan": "pro",
+      "signup_date": "2023-02-22",
+      "city": "Porto",
+      "legacy_ids": [
+        1001,
+        1005
+      ]
+    },
+    {
+      "email": "lena.rossi@mail.example.org",
+      "name": "Lena Rossi",
+      "plan": "team",
+      "signup_date": "2021-09-05",
+      "city": "Turin",
+      "legacy_ids": [
+        1118,
+        1119
+      ]
+    },
+    {
+      "email": "lena.tanaka@mail.example.org",
+      "name": "Lena Tanaka",
+      "plan": "team",
+      "signup_date": "2023-09-28",
+      "city": "Osaka",
+      "legacy_ids": [
+        1525
+      ]
+    },
+    {
+      "email": "leo.brandt@example.com",
+      "name": "Leo Brandt (new)",
+      "plan": "team",
+      "signup_date": "2023-03-09",
+      "city": "Cork",
+      "legacy_ids": [
+        1769,
+        1772
+      ]
+    },
+    {
+      "email": "marta.costa59@corp.example.net",
+      "name": "Marta Costa",
+      "plan": "team",
+      "signup_date": "2024-02-09",
+      "city": null,
+      "legacy_ids": [
+        1552
+      ]
+    },
+    {
+      "email": "marta.fischer@acme.io",
+      "name": "Marta Fischer",
+      "plan": "team",
+      "signup_date": "2021-03-05",
+      "city": "Beirut",
+      "legacy_ids": [
+        1025
+      ]
+    },
+    {
+      "email": "marta.garcia@mail.example.org",
+      "name": "Marta García",
+      "plan": "team",
+      "signup_date": "2022-02-09",
+      "city": "Hanoi",
+      "legacy_ids": [
+        1757
+      ]
+    },
+    {
+      "email": "marta.lindqvist10@acme.io",
+      "name": "Marta Lindqvist",
+      "plan": "team",
+      "signup_date": "2024-03-07",
+      "city": "Brno",
+      "legacy_ids": [
+        1423
+      ]
+    },
+    {
+      "email": "marta.lindqvist@example.com",
+      "name": "Marta Nguyen",
+      "plan": "free",
+      "signup_date": "2023-04-10",
+      "city": "Porto",
+      "legacy_ids": [
+        1508,
+        1509,
+        1511
+      ]
+    },
+    {
+      "email": "marta.lindqvist@fastmail.test",
+      "name": "Marta Lindqvist",
+      "plan": "free",
+      "signup_date": "2021-07-18",
+      "city": "Brno",
+      "legacy_ids": [
+        1186
+      ]
+    },
+    {
+      "email": "marta.okafor@fastmail.test",
+      "name": "Marta Okafor",
+      "plan": "team",
+      "signup_date": "2022-11-12",
+      "city": "Bremen",
+      "legacy_ids": [
+        1502
+      ]
+    },
+    {
+      "email": "marta.park51@mail.example.org",
+      "name": "Marta Park",
+      "plan": "pro",
+      "signup_date": "2024-06-04",
+      "city": "Austin, TX",
+      "legacy_ids": [
+        1409
+      ]
+    },
+    {
+      "email": "marta.tanaka72@mail.example.org",
+      "name": "Marta Tanaka",
+      "plan": "pro",
+      "signup_date": "2023-06-22",
+      "city": "Lyon",
+      "legacy_ids": [
+        1332
+      ]
+    },
+    {
+      "email": "mei.byrne95@mail.example.org",
+      "name": "Mei Byrne",
+      "plan": "pro",
+      "signup_date": "2021-03-15",
+      "city": "Lagos",
+      "legacy_ids": [
+        1140
+      ]
+    },
+    {
+      "email": "mei.garcia85@example.com",
+      "name": "Mei García",
+      "plan": "pro",
+      "signup_date": "2023-10-20",
+      "city": "Lyon",
+      "legacy_ids": [
+        1578
+      ]
+    },
+    {
+      "email": "mei.kowalski@corp.example.net",
+      "name": "Mei Kowalski",
+      "plan": "team",
+      "signup_date": "2023-09-24",
+      "city": "Uppsala",
+      "legacy_ids": [
+        1238
+      ]
+    },
+    {
+      "email": "mei.lindqvist86@corp.example.net",
+      "name": "Mei Tanaka",
+      "plan": "pro",
+      "signup_date": "2024-07-20",
+      "city": "Sofia",
+      "legacy_ids": [
+        1157,
+        1159
+      ]
+    },
+    {
+      "email": "mei.lindqvist@acme.io",
+      "name": "Mei Lindqvist",
+      "plan": "pro",
+      "signup_date": "2021-12-08",
+      "city": "Bremen",
+      "legacy_ids": [
+        1639
+      ]
+    },
+    {
+      "email": "mei.moreau@corp.example.net",
+      "name": "Mei Moreau",
+      "plan": "pro",
+      "signup_date": "2024-09-02",
+      "city": "Uppsala",
+      "legacy_ids": [
+        1260
+      ]
+    },
+    {
+      "email": "mei.novak99@corp.example.net",
+      "name": "Mei Novak",
+      "plan": "pro",
+      "signup_date": "2023-03-17",
+      "city": "Sofia",
+      "legacy_ids": [
+        1076
+      ]
+    },
+    {
+      "email": "mei.olsen@corp.example.net",
+      "name": "Mei Olsen",
+      "plan": "free",
+      "signup_date": "2024-04-12",
+      "city": "Austin, TX",
+      "legacy_ids": [
+        1703,
+        1707
+      ]
+    },
+    {
+      "email": "mei.petrov@corp.example.net",
+      "name": "Mei Petrov",
+      "plan": "pro",
+      "signup_date": "2023-12-06",
+      "city": "Beirut",
+      "legacy_ids": [
+        1621
+      ]
+    },
+    {
+      "email": "nils.costa89@acme.io",
+      "name": "Nils Costa",
+      "plan": "team",
+      "signup_date": "2024-09-08",
+      "city": "Portland, OR",
+      "legacy_ids": [
+        1488
+      ]
+    },
+    {
+      "email": "nils.fischer@corp.example.net",
+      "name": "Nils Fischer",
+      "plan": "pro",
+      "signup_date": "2023-08-26",
+      "city": "Valencia",
+      "legacy_ids": [
+        1744
+      ]
+    },
+    {
+      "email": "nils.haddad67@acme.io",
+      "name": "Nils Haddad",
+      "plan": "team",
+      "signup_date": "2023-02-13",
+      "city": "Sofia",
+      "legacy_ids": [
+        1397
+      ]
+    },
+    {
+      "email": "nils.kowalski32@corp.example.net",
+      "name": "Nils Kowalski",
+      "plan": "team",
+      "signup_date": "2022-06-22",
+      "city": "Uppsala",
+      "legacy_ids": [
+        1640
+      ]
+    },
+    {
+      "email": "nils.muller@example.com",
+      "name": "Nils Müller",
+      "plan": "pro",
+      "signup_date": "2022-05-25",
+      "city": null,
+      "legacy_ids": [
+        1200
+      ]
+    },
+    {
+      "email": "nils.park97@example.com",
+      "name": "Nils Park",
+      "plan": "free",
+      "signup_date": "2023-11-28",
+      "city": "Osaka",
+      "legacy_ids": [
+        1265
+      ]
+    },
+    {
+      "email": "nils.petrov@fastmail.test",
+      "name": "Nils Petrov",
+      "plan": "pro",
+      "signup_date": "2024-05-13",
+      "city": "Lagos",
+      "legacy_ids": [
+        1269,
+        1272
+      ]
+    },
+    {
+      "email": "nils.tanaka95@fastmail.test",
+      "name": "Nils Tanaka",
+      "plan": "free",
+      "signup_date": "2022-10-29",
+      "city": "Paris",
+      "legacy_ids": [
+        1268
+      ]
+    },
+    {
+      "email": "noor.haddad@acme.io",
+      "name": "Noor Haddad (new)",
+      "plan": "team",
+      "signup_date": "2023-03-09",
+      "city": "Cork",
+      "legacy_ids": [
+        1763,
+        1766
+      ]
+    },
+    {
+      "email": "olga.fischer71@fastmail.test",
+      "name": "Olga Fischer",
+      "plan": "free",
+      "signup_date": "2024-10-29",
+      "city": "Austin, TX",
+      "legacy_ids": [
+        1528
+      ]
+    },
+    {
+      "email": "olga.lindqvist@fastmail.test",
+      "name": "Olga Lindqvist",
+      "plan": "team",
+      "signup_date": "2021-03-10",
+      "city": "Portland, OR",
+      "legacy_ids": [
+        1045
+      ]
+    },
+    {
+      "email": "olga.moreau@example.com",
+      "name": "Olga Moreau",
+      "plan": "team",
+      "signup_date": "2024-01-16",
+      "city": "Portland, OR",
+      "legacy_ids": [
+        1550
+      ]
+    },
+    {
+      "email": "olga.petrov@corp.example.net",
+      "name": "Olga Petrov",
+      "plan": "free",
+      "signup_date": "2021-02-08",
+      "city": "Valencia",
+      "legacy_ids": [
+        1199
+      ]
+    },
+    {
+      "email": "pedro.byrne@corp.example.net",
+      "name": "Pedro Byrne",
+      "plan": "free",
+      "signup_date": "2024-05-14",
+      "city": "Osaka",
+      "legacy_ids": [
+        1038
+      ]
+    },
+    {
+      "email": "pedro.dubois7@acme.io",
+      "name": "Pedro Dubois",
+      "plan": "pro",
+      "signup_date": "2024-06-26",
+      "city": "Lagos",
+      "legacy_ids": [
+        1334,
+        1337
+      ]
+    },
+    {
+      "email": "pedro.fischer@acme.io",
+      "name": "Pedro Fischer",
+      "plan": "pro",
+      "signup_date": "2023-03-17",
+      "city": "Sofia",
+      "legacy_ids": [
+        1589
+      ]
+    },
+    {
+      "email": "pedro.moreau39@example.com",
+      "name": "Pedro Moreau",
+      "plan": "team",
+      "signup_date": "2023-09-18",
+      "city": "Turin",
+      "legacy_ids": [
+        1659
+      ]
+    },
+    {
+      "email": "pedro.muller@acme.io",
+      "name": "Pedro Müller",
+      "plan": "free",
+      "signup_date": "2023-11-13",
+      "city": "Lagos",
+      "legacy_ids": [
+        1284
+      ]
+    },
+    {
+      "email": "pedro.muller@example.com",
+      "name": "Pedro Müller",
+      "plan": "pro",
+      "signup_date": "2024-06-22",
+      "city": null,
+      "legacy_ids": [
+        1134
+      ]
+    },
+    {
+      "email": "pedro.olsen@corp.example.net",
+      "name": "Pedro Olsen",
+      "plan": "free",
+      "signup_date": "2022-04-23",
+      "city": "Gdańsk",
+      "legacy_ids": [
+        1054
+      ]
+    },
+    {
+      "email": "pedro.petrov@acme.io",
+      "name": "Pedro Petrov",
+      "plan": "team",
+      "signup_date": "2021-09-02",
+      "city": "Brno",
+      "legacy_ids": [
+        1305
+      ]
+    },
+    {
+      "email": "pedro.silva63@example.com",
+      "name": "Pedro Silva",
+      "plan": "pro",
+      "signup_date": "2021-01-07",
+      "city": "Sofia",
+      "legacy_ids": [
+        1438
+      ]
+    },
+    {
+      "email": "pedro.silva@acme.io",
+      "name": "Pedro Silva",
+      "plan": "pro",
+      "signup_date": "2024-09-13",
+      "city": "Hanoi",
+      "legacy_ids": [
+        1569,
+        1571
+      ]
+    },
+    {
+      "email": "quinn.fischer@corp.example.net",
+      "name": "Quinn Fischer",
+      "plan": "free",
+      "signup_date": "2022-02-20",
+      "city": "Hanoi",
+      "legacy_ids": [
+        1609
+      ]
+    },
+    {
+      "email": "quinn.garcia@acme.io",
+      "name": "Quinn García",
+      "plan": "team",
+      "signup_date": "2021-04-02",
+      "city": "Brno",
+      "legacy_ids": [
+        1663
+      ]
+    },
+    {
+      "email": "quinn.haddad71@fastmail.test",
+      "name": "Quinn Haddad",
+      "plan": "pro",
+      "signup_date": "2024-09-20",
+      "city": "Cork",
+      "legacy_ids": [
+        1258
+      ]
+    },
+    {
+      "email": "quinn.ibrahim58@fastmail.test",
+      "name": "Quinn Ibrahim",
+      "plan": "team",
+      "signup_date": "2024-04-29",
+      "city": "Lagos",
+      "legacy_ids": [
+        1262
+      ]
+    },
+    {
+      "email": "quinn.okafor@example.com",
+      "name": "Quinn Okafor",
+      "plan": "free",
+      "signup_date": "2021-05-18",
+      "city": "Gdańsk",
+      "legacy_ids": [
+        1388
+      ]
+    },
+    {
+      "email": "quinn.park@acme.io",
+      "name": "Quinn Park",
+      "plan": "pro",
+      "signup_date": "2022-05-12",
+      "city": "Beirut",
+      "legacy_ids": [
+        1299
+      ]
+    },
+    {
+      "email": "quinn.rossi@acme.io",
+      "name": "Quinn Rossi",
+      "plan": "team",
+      "signup_date": "2023-02-27",
+      "city": "Turin",
+      "legacy_ids": [
+        1616,
+        1619
+      ]
+    },
+    {
+      "email": "quinn.silva@example.com",
+      "name": "Quinn Silva",
+      "plan": "free",
+      "signup_date": "2022-10-09",
+      "city": "Osaka",
+      "legacy_ids": [
+        1440,
+        1442
+      ]
+    },
+    {
+      "email": "quinn.tanaka@fastmail.test",
+      "name": "Quinn Tanaka",
+      "plan": "pro",
+      "signup_date": "2022-06-24",
+      "city": "Osaka",
+      "legacy_ids": [
+        1602
+      ]
+    },
+    {
+      "email": "rosa.costa7@fastmail.test",
+      "name": "Rosa Costa",
+      "plan": "team",
+      "signup_date": "2021-11-04",
+      "city": "Porto",
+      "legacy_ids": [
+        1102
+      ]
+    },
+    {
+      "email": "rosa.fischer30@example.com",
+      "name": "Rosa Fischer",
+      "plan": "team",
+      "signup_date": "2024-01-11",
+      "city": null,
+      "legacy_ids": [
+        1613
+      ]
+    },
+    {
+      "email": "rosa.kowalski@corp.example.net",
+      "name": "Rosa Kowalski",
+      "plan": "free",
+      "signup_date": "2023-10-15",
+      "city": "Porto",
+      "legacy_ids": [
+        1230
+      ]
+    },
+    {
+      "email": "rosa.novak@example.com",
+      "name": "Rosa Fischer",
+      "plan": "team",
+      "signup_date": "2023-07-04",
+      "city": "Valencia",
+      "legacy_ids": [
+        1533,
+        1537
+      ]
+    },
+    {
+      "email": "rosa.silva@example.com",
+      "name": "Rosa Silva",
+      "plan": "team",
+      "signup_date": "2021-06-17",
+      "city": "Gdańsk",
+      "legacy_ids": [
+        1364
+      ]
+    },
+    {
+      "email": "rosa.tanaka@fastmail.test",
+      "name": "Rosa Tanaka",
+      "plan": "free",
+      "signup_date": "2021-01-27",
+      "city": "Beirut",
+      "legacy_ids": [
+        1422
+      ]
+    },
+    {
+      "email": "sven.haddad@mail.example.org",
+      "name": "Sven Haddad",
+      "plan": "free",
+      "signup_date": "2024-03-14",
+      "city": "Sofia",
+      "legacy_ids": [
+        1178
+      ]
+    },
+    {
+      "email": "sven.olsen11@mail.example.org",
+      "name": "Sven Olsen",
+      "plan": "team",
+      "signup_date": "2022-10-04",
+      "city": "Porto",
+      "legacy_ids": [
+        1191
+      ]
+    },
+    {
+      "email": "sven.petrov@example.com",
+      "name": "Sven Petrov",
+      "plan": "pro",
+      "signup_date": "2024-10-03",
+      "city": "Portland, OR",
+      "legacy_ids": [
+        1670
+      ]
+    },
+    {
+      "email": "sven.rossi73@example.com",
+      "name": "Sven Rossi",
+      "plan": "team",
+      "signup_date": "2023-04-29",
+      "city": "Hanoi",
+      "legacy_ids": [
+        1740
+      ]
+    },
+    {
+      "email": "tara.costa@example.com",
+      "name": "Tara Costa",
+      "plan": "pro",
+      "signup_date": "2023-11-25",
+      "city": "Turin",
+      "legacy_ids": [
+        1416
+      ]
+    },
+    {
+      "email": "tara.costa@fastmail.test",
+      "name": "Tara Costa",
+      "plan": "team",
+      "signup_date": "2022-10-20",
+      "city": null,
+      "legacy_ids": [
+        1136
+      ]
+    },
+    {
+      "email": "tara.ibrahim@corp.example.net",
+      "name": "Tara Ibrahim",
+      "plan": "pro",
+      "signup_date": "2023-06-02",
+      "city": "Sofia",
+      "legacy_ids": [
+        1506
+      ]
+    },
+    {
+      "email": "tara.kowalski33@fastmail.test",
+      "name": "Tara Kowalski",
+      "plan": "team",
+      "signup_date": "2023-03-24",
+      "city": "Brno",
+      "legacy_ids": [
+        1146
+      ]
+    },
+    {
+      "email": "tara.kowalski50@example.com",
+      "name": "Tara Kowalski",
+      "plan": "team",
+      "signup_date": "2021-05-21",
+      "city": "Bremen",
+      "legacy_ids": [
+        1698
+      ]
+    },
+    {
+      "email": "tara.muller@corp.example.net",
+      "name": "Tara Müller",
+      "plan": "team",
+      "signup_date": "2021-07-09",
+      "city": null,
+      "legacy_ids": [
+        1450
+      ]
+    },
+    {
+      "email": "tara.novak14@corp.example.net",
+      "name": "Tara Novak",
+      "plan": "team",
+      "signup_date": "2021-07-03",
+      "city": "Beirut",
+      "legacy_ids": [
+        1682
+      ]
+    },
+    {
+      "email": "tara.okafor20@mail.example.org",
+      "name": "Tara Okafor",
+      "plan": "team",
+      "signup_date": "2023-01-19",
+      "city": "Gdańsk",
+      "legacy_ids": [
+        1042
+      ]
+    },
+    {
+      "email": "tara.silva@acme.io",
+      "name": "Tara Silva",
+      "plan": "pro",
+      "signup_date": "2022-06-08",
+      "city": "Turin",
+      "legacy_ids": [
+        1435
+      ]
+    },
+    {
+      "email": "ugo.garcia@example.com",
+      "name": "Ugo García",
+      "plan": "team",
+      "signup_date": "2024-03-01",
+      "city": "Bremen",
+      "legacy_ids": [
+        1558
+      ]
+    },
+    {
+      "email": "ugo.haddad45@example.com",
+      "name": "Ugo Haddad",
+      "plan": "free",
+      "signup_date": "2021-04-20",
+      "city": null,
+      "legacy_ids": [
+        1361
+      ]
+    },
+    {
+      "email": "ugo.kowalski@corp.example.net",
+      "name": "Ugo Kowalski",
+      "plan": "pro",
+      "signup_date": "2021-06-18",
+      "city": "Lagos",
+      "legacy_ids": [
+        1447
+      ]
+    },
+    {
+      "email": "ugo.lindqvist46@corp.example.net",
+      "name": "Ugo Lindqvist",
+      "plan": "free",
+      "signup_date": "2023-05-29",
+      "city": "Sofia",
+      "legacy_ids": [
+        1280
+      ]
+    },
+    {
+      "email": "ugo.muller27@corp.example.net",
+      "name": "Ugo Müller",
+      "plan": "free",
+      "signup_date": "2022-05-23",
+      "city": "Brno",
+      "legacy_ids": [
+        1046
+      ]
+    },
+    {
+      "email": "ugo.muller60@mail.example.org",
+      "name": "Ugo Müller",
+      "plan": "team",
+      "signup_date": "2022-02-11",
+      "city": "Paris",
+      "legacy_ids": [
+        1294
+      ]
+    },
+    {
+      "email": "ugo.novak@acme.io",
+      "name": "Ugo Novak",
+      "plan": "free",
+      "signup_date": "2021-05-02",
+      "city": "Cork",
+      "legacy_ids": [
+        1338
+      ]
+    },
+    {
+      "email": "ugo.novak@corp.example.net",
+      "name": "Ugo Novak",
+      "plan": "team",
+      "signup_date": "2023-05-09",
+      "city": "Sofia",
+      "legacy_ids": [
+        1634
+      ]
+    },
+    {
+      "email": "ugo.okafor8@example.com",
+      "name": "Ugo Okafor",
+      "plan": "team",
+      "signup_date": "2021-10-09",
+      "city": "Brno",
+      "legacy_ids": [
+        1050
+      ]
+    },
+    {
+      "email": "ugo.park@mail.example.org",
+      "name": "Ugo Park",
+      "plan": "free",
+      "signup_date": "2024-07-29",
+      "city": "Beirut",
+      "legacy_ids": [
+        1702
+      ]
+    },
+    {
+      "email": "ugo.rossi34@corp.example.net",
+      "name": "Ugo Rossi",
+      "plan": "pro",
+      "signup_date": "2022-07-10",
+      "city": "Turin",
+      "legacy_ids": [
+        1374
+      ]
+    },
+    {
+      "email": "ugo.tanaka@corp.example.net",
+      "name": "Ugo Tanaka",
+      "plan": "free",
+      "signup_date": "2023-03-31",
+      "city": "Porto",
+      "legacy_ids": [
+        1090
+      ]
+    },
+    {
+      "email": "vera.ibrahim31@mail.example.org",
+      "name": "Vera Ibrahim",
+      "plan": "free",
+      "signup_date": "2023-03-11",
+      "city": "Cork",
+      "legacy_ids": [
+        1656
+      ]
+    },
+    {
+      "email": "vera.kowalski81@mail.example.org",
+      "name": "Vera Kowalski",
+      "plan": "pro",
+      "signup_date": "2021-03-27",
+      "city": "Porto",
+      "legacy_ids": [
+        1123
+      ]
+    },
+    {
+      "email": "vera.lindqvist@acme.io",
+      "name": "Vera Lindqvist",
+      "plan": "free",
+      "signup_date": "2024-10-02",
+      "city": "Portland, OR",
+      "legacy_ids": [
+        1182,
+        1183
+      ]
+    },
+    {
+      "email": "vera.lindqvist@example.com",
+      "name": "Vera Lindqvist",
+      "plan": "free",
+      "signup_date": "2022-11-04",
+      "city": null,
+      "legacy_ids": [
+        1233
+      ]
+    },
+    {
+      "email": "vera.moreau@acme.io",
+      "name": "Vera Moreau",
+      "plan": "team",
+      "signup_date": "2021-07-02",
+      "city": "Hanoi",
+      "legacy_ids": [
+        1166
+      ]
+    },
+    {
+      "email": "vera.olsen@example.com",
+      "name": "Vera Olsen",
+      "plan": "free",
+      "signup_date": "2024-02-24",
+      "city": "Uppsala",
+      "legacy_ids": [
+        1303
+      ]
+    },
+    {
+      "email": "vera.petrov52@example.com",
+      "name": "Vera Petrov",
+      "plan": "free",
+      "signup_date": "2023-05-10",
+      "city": "Beirut",
+      "legacy_ids": [
+        1424
+      ]
+    },
+    {
+      "email": "wei.costa97@mail.example.org",
+      "name": "Wei Costa",
+      "plan": "pro",
+      "signup_date": "2024-01-12",
+      "city": "Lyon",
+      "legacy_ids": [
+        1324
+      ]
+    },
+    {
+      "email": "wei.muller38@mail.example.org",
+      "name": "Wei Müller",
+      "plan": "team",
+      "signup_date": "2023-10-05",
+      "city": "Lagos",
+      "legacy_ids": [
+        1480
+      ]
+    },
+    {
+      "email": "wei.novak17@acme.io",
+      "name": "Wei Novak",
+      "plan": "free",
+      "signup_date": "2023-12-24",
+      "city": "Osaka",
+      "legacy_ids": [
+        1169
+      ]
+    },
+    {
+      "email": "wei.olsen@corp.example.net",
+      "name": "Wei Olsen",
+      "plan": "team",
+      "signup_date": "2021-04-06",
+      "city": "Portland, OR",
+      "legacy_ids": [
+        1244
+      ]
+    },
+    {
+      "email": "wei.silva@corp.example.net",
+      "name": "Wei Silva",
+      "plan": "pro",
+      "signup_date": "2022-06-07",
+      "city": "Sofia",
+      "legacy_ids": [
+        1390
+      ]
+    },
+    {
+      "email": "xenia.haddad@corp.example.net",
+      "name": "Xenia Haddad",
+      "plan": "team",
+      "signup_date": "2023-11-13",
+      "city": null,
+      "legacy_ids": [
+        1425,
+        1429
+      ]
+    },
+    {
+      "email": "xenia.lindqvist79@acme.io",
+      "name": "Xenia Byrne",
+      "plan": "pro",
+      "signup_date": "2023-08-04",
+      "city": "Austin, TX",
+      "legacy_ids": [
+        1342,
+        1345,
+        1347
+      ]
+    },
+    {
+      "email": "xenia.novak92@example.com",
+      "name": "Xenia Novak",
+      "plan": "pro",
+      "signup_date": "2024-04-10",
+      "city": "Valencia",
+      "legacy_ids": [
+        1543
+      ]
+    },
+    {
+      "email": "xenia.novak@corp.example.net",
+      "name": "Xenia Novak",
+      "plan": "team",
+      "signup_date": "2022-09-10",
+      "city": "Lyon",
+      "legacy_ids": [
+        1085
+      ]
+    },
+    {
+      "email": "xenia.okafor@acme.io",
+      "name": "Xenia Okafor",
+      "plan": "free",
+      "signup_date": "2024-02-26",
+      "city": "Porto",
+      "legacy_ids": [
+        1288,
+        1292
+      ]
+    },
+    {
+      "email": "xenia.tanaka@acme.io",
+      "name": "Xenia Tanaka",
+      "plan": "pro",
+      "signup_date": "2021-10-28",
+      "city": "Sofia",
+      "legacy_ids": [
+        1277
+      ]
+    },
+    {
+      "email": "yusuf.dubois@acme.io",
+      "name": "Yusuf Dubois",
+      "plan": "team",
+      "signup_date": "2023-09-01",
+      "city": null,
+      "legacy_ids": [
+        1486
+      ]
+    },
+    {
+      "email": "yusuf.moreau@example.com",
+      "name": "Yusuf Moreau",
+      "plan": "free",
+      "signup_date": "2024-04-09",
+      "city": "Osaka",
+      "legacy_ids": [
+        1088
+      ]
+    },
+    {
+      "email": "yusuf.muller78@mail.example.org",
+      "name": "Yusuf Müller",
+      "plan": "free",
+      "signup_date": "2024-04-05",
+      "city": "Austin, TX",
+      "legacy_ids": [
+        1021
+      ]
+    },
+    {
+      "email": "yusuf.park@acme.io",
+      "name": "Yusuf Park",
+      "plan": "team",
+      "signup_date": "2023-01-29",
+      "city": "Uppsala",
+      "legacy_ids": [
+        1624
+      ]
+    },
+    {
+      "email": "yusuf.petrov@example.com",
+      "name": "Yusuf Petrov",
+      "plan": "free",
+      "signup_date": "2022-05-08",
+      "city": "Gdańsk",
+      "legacy_ids": [
+        1466
+      ]
+    },
+    {
+      "email": "yusuf.silva@mail.example.org",
+      "name": "Yusuf Silva",
+      "plan": "free",
+      "signup_date": "2024-06-21",
+      "city": "Porto",
+      "legacy_ids": [
+        1325
+      ]
+    },
+    {
+      "email": "zi.okafor@acme.io",
+      "name": "Okafor, Ngozi \"Zi\"",
+      "plan": "pro",
+      "signup_date": "2022-07-25",
+      "city": "Lagos",
+      "legacy_ids": [
+        1774
+      ]
+    },
+    {
+      "email": "zoe.costa@fastmail.test",
+      "name": "Zoë Costa",
+      "plan": "free",
+      "signup_date": "2022-06-14",
+      "city": "Turin",
+      "legacy_ids": [
+        1407
+      ]
+    },
+    {
+      "email": "zoe.dubois@fastmail.test",
+      "name": "Zoë Dubois",
+      "plan": "pro",
+      "signup_date": "2023-06-07",
+      "city": "Cork",
+      "legacy_ids": [
+        1717,
+        1719
+      ]
+    },
+    {
+      "email": "zoe.ibrahim87@corp.example.net",
+      "name": "Zoë Ibrahim",
+      "plan": "pro",
+      "signup_date": "2022-07-08",
+      "city": "Gdańsk",
+      "legacy_ids": [
+        1444
+      ]
+    },
+    {
+      "email": "zoe.kowalski72@fastmail.test",
+      "name": "Zoë Kowalski",
+      "plan": "pro",
+      "signup_date": "2024-03-11",
+      "city": "Portland, OR",
+      "legacy_ids": [
+        1243
+      ]
+    },
+    {
+      "email": "zoe.kowalski@example.com",
+      "name": "Zoë Kowalski",
+      "plan": "team",
+      "signup_date": "2023-01-03",
+      "city": "Bremen",
+      "legacy_ids": [
+        1641,
+        1644,
+        1648
+      ]
+    },
+    {
+      "email": "zoe.lindqvist@mail.example.org",
+      "name": "Zoë Lindqvist",
+      "plan": "pro",
+      "signup_date": "2023-11-17",
+      "city": "Lyon",
+      "legacy_ids": [
+        1606
+      ]
+    },
+    {
+      "email": "zoe.moreau@corp.example.net",
+      "name": "Zoë Moreau",
+      "plan": "team",
+      "signup_date": "2022-04-22",
+      "city": "Osaka",
+      "legacy_ids": [
+        1154
+      ]
+    },
+    {
+      "email": "zoe.novak62@example.com",
+      "name": "Zoë Novak",
+      "plan": "pro",
+      "signup_date": "2024-03-19",
+      "city": null,
+      "legacy_ids": [
+        1173
+      ]
+    },
+    {
+      "email": "zoe.okafor@example.com",
+      "name": "Zoë Okafor",
+      "plan": "pro",
+      "signup_date": "2022-02-20",
+      "city": "Bremen",
+      "legacy_ids": [
+        1593
+      ]
+    },
+    {
+      "email": "zoe.petrov87@mail.example.org",
+      "name": "Zoë Petrov",
+      "plan": "team",
+      "signup_date": "2021-11-17",
+      "city": "Portland, OR",
+      "legacy_ids": [
+        1351
+      ]
+    }
+  ]
+}

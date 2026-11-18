@@ -1,0 +1,39 @@
+{
+  "base": "USD",
+  "as_of": "2024-04-30",
+  "source": "finance team, month-end rates",
+  "rates": {
+    "USD": {
+      "rate": 1,
+      "symbol": "$"
+    },
+    "EUR": {
+      "rate": 0.9352,
+      "symbol": "€"
+    },
+    "GBP": {
+      "rate": 0.7996,
+      "symbol": "£"
+    },
+    "JPY": {
+      "rate": 157.86,
+      "symbol": "¥"
+    },
+    "CAD": {
+      "rate": 1.3687,
+      "symbol": "C$"
+    },
+    "CHF": {
+      "rate": 0.9168,
+      "symbol": "CHF "
+    },
+    "INR": {
+      "rate": 83.44,
+      "symbol": "₹"
+    },
+    "MXN": {
+      "rate": 17.05,
+      "symbol": "MX$"
+    }
+  }
+}

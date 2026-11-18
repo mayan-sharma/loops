@@ -1,0 +1,8 @@
+{
+  "name": "thumbnailer",
+  "queue": "high",
+  "concurrency": 8,
+  "timeout": 2.5,
+  "retry": {"attempts": 3},
+  "tags": ["images", "cpu"]
+}

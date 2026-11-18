@@ -1,13 +1,17 @@
 //! Core types for the loops harness. No UI code lives here (see D5).
 //!
 //! The in-memory conversation model lives here; LM Studio control is in
-//! [`lmstudio`], behind the [`backend::ModelBackend`] seam, and streamed chat
-//! parsing is in [`chat`]. The agent loop is in [`agent`], and the tools it can
-//! run are in [`tools`]. Saved conversations are in [`session`].
+//! [`lmstudio`] and the Anthropic Messages API in [`anthropic`], both behind
+//! the [`backend::ModelBackend`] seam (joined by [`backend::Router`]), and
+//! streamed chat parsing is in [`chat`]. The agent loop is in [`agent`], and
+//! the tools it can run are in [`tools`]. Saved conversations are in
+//! [`session`], saved API keys in [`auth`].
 
 use serde::{Deserialize, Serialize};
 
 pub mod agent;
+pub mod anthropic;
+pub mod auth;
 pub mod backend;
 pub mod chat;
 pub mod lmstudio;

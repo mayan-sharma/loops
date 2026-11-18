@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "sku": "BOLT-M8",
+      "name": "Hex bolt M8x40",
+      "category": "fasteners",
+      "unit": "ea",
+      "unit_cost": 0.12,
+      "reorder_level": 200,
+      "created_at": "2024-03-01T08:00:00Z",
+      "updated_at": "2024-03-01T08:00:00Z"
+    },
+    {
+      "sku": "BOX-S",
+      "name": "Shipping box small",
+      "category": "packing",
+      "unit": "ea",
+      "unit_cost": 0.85,
+      "reorder_level": 100,
+      "created_at": "2024-03-04T10:15:00Z",
+      "updated_at": "2024-03-04T10:15:00Z"
+    },
+    {
+      "sku": "DRILL-18V",
+      "name": "Cordless drill 18V",
+      "category": "tools",
+      "unit": "ea",
+      "unit_cost": 89.0,
+      "reorder_level": 2,
+      "created_at": "2024-03-12T09:00:00Z",
+      "updated_at": "2024-04-02T16:45:00Z"
+    },
+    {
+      "sku": "GLOVE-L",
+      "name": "Nitrile gloves size L",
+      "category": "safety",
+      "unit": "box",
+      "unit_cost": 7.5,
+      "reorder_level": 10,
+      "created_at": "2024-03-01T08:00:00Z",
+      "updated_at": "2024-03-01T08:00:00Z"
+    },
+    {
+      "sku": "LABEL-R",
+      "name": "Thermal labels 100x150",
+      "category": null,
+      "unit": "pack",
+      "unit_cost": 12.4,
+      "reorder_level": 5,
+      "created_at": "2024-04-18T11:20:00Z",
+      "updated_at": "2024-04-18T11:20:00Z"
+    },
+    {
+      "sku": "NUT-M8",
+      "name": "Hex nut M8",
+      "category": "fasteners",
+      "unit": "ea",
+      "unit_cost": 0.04,
+      "reorder_level": 300,
+      "created_at": "2024-03-01T08:00:00Z",
+      "updated_at": "2024-03-01T08:00:00Z"
+    },
+    {
+      "sku": "TAPE-50",
+      "name": "Packing tape 50mm",
+      "category": "packing",
+      "unit": "ea",
+      "unit_cost": 2.35,
+      "reorder_level": 24,
+      "created_at": "2024-03-01T08:00:00Z",
+      "updated_at": "2024-03-01T08:00:00Z"
+    },
+    {
+      "sku": "WASHER-M8",
+      "name": "Flat washer M8",
+      "category": "fasteners",
+      "unit": "ea",
+      "unit_cost": 0.02,
+      "reorder_level": 0,
+      "created_at": "2024-03-01T08:00:00Z",
+      "updated_at": "2024-03-01T08:00:00Z"
+    }
+  ]
+}

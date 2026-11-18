@@ -1,0 +1,21 @@
+%title Release notes <2024> & more
+%draft
+# duplicate titles, explicit ids that collide with slugs, odd characters
+Overview
+  | First "quoted" line.
+  |
+  |   indented body text
+  Overview
+    Overview
+  overview {#overview-2}
+C++ & C# {#langs}
+  !!!
+  ???
+  Ünïcödé títle
+  Résumé
+  Notes
+    Notes
+      Notes
+        Notes
+  Overview
+Overview

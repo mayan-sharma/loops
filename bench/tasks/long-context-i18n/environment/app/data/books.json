@@ -1,0 +1,40 @@
+{
+  "books": [
+    {
+      "isbn": "9780306406157",
+      "title": "The Lantern Keeper's Almanac",
+      "author": "Iris Vandermeer",
+      "copies": 2
+    },
+    {
+      "isbn": "9781843560289",
+      "title": "Salt Roads of the North",
+      "author": "Tomas Okafor",
+      "copies": 1
+    },
+    {
+      "isbn": "9780061120084",
+      "title": "A Field Guide to Quiet Machines",
+      "author": "Priya Raman",
+      "copies": 3
+    },
+    {
+      "isbn": "9781593275990",
+      "title": "Notes from the Floodplain",
+      "author": "Hugo Brandt",
+      "copies": 1
+    },
+    {
+      "isbn": "9780767908184",
+      "title": "Winter Orchard",
+      "author": "Mei Lindqvist",
+      "copies": 2
+    },
+    {
+      "isbn": "9781450284578",
+      "title": "The Unlikely Cartography of Small Islands",
+      "author": "Ada Fernhill",
+      "copies": 1
+    }
+  ]
+}

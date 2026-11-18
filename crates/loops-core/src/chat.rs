@@ -360,6 +360,12 @@ pub struct RequestOptions {
     /// Most tokens the reply may use, thinking included (`max_tokens`); `None`
     /// leaves it to the server.
     pub max_tokens: Option<u64>,
+    /// The reply cap the user (or the harness, for a summary) chose, before
+    /// the room left in the window was taken into account; `None` when nobody
+    /// chose one. `max_tokens` already includes it, so the LM Studio request
+    /// ignores it; a provider that needs a cap of its own when nobody chose
+    /// one (Anthropic) tells the two cases apart with it.
+    pub user_max_tokens: Option<u64>,
     /// How much the model may think (`reasoning_effort`).
     pub thinking: Thinking,
 }
@@ -674,6 +680,8 @@ mod tests {
 
         let options = RequestOptions {
             max_tokens: Some(512),
+            // Already folded into `max_tokens`; never sent on its own.
+            user_max_tokens: Some(9_999),
             thinking: Thinking::Off,
         };
         let body = request_body("m", &messages, &[], &options);

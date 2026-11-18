@@ -6,7 +6,7 @@
 //!
 //! ```text
 //!  terminal ──EventStream──> [reader task] ──mpsc──┐
-//!  LM Studio ─────> [model tasks, agent turn] ──mpsc──┤
+//!  providers ─────> [model tasks, agent turn] ──mpsc──┤
 //!                                                  ├─> select! ─> App::update ─> ui::draw
 //!  100ms interval ────────────────────── Tick ─────┘
 //! ```
@@ -33,7 +33,9 @@ use crossterm::event::{Event, EventStream};
 use futures::StreamExt;
 use loops_core::{
     agent::{Agent, INSTRUCTIONS_FILE, default_system_prompt, environment_with, load_instructions},
-    backend::ModelBackend,
+    anthropic::Anthropic,
+    auth::{self, Credentials},
+    backend::{ModelBackend, Router},
     lmstudio::LmStudio,
     session::SessionStore,
     tools::ToolSet,
@@ -90,8 +92,22 @@ async fn run(mut terminal: DefaultTerminal, resume: Option<print::Resume>) -> Re
     let (tx, mut rx) = mpsc::channel(256);
     let mut reader = tokio::spawn(forward_terminal_events(tx.clone()));
 
+    // LM Studio and Anthropic behind one backend; Anthropic's key comes from
+    // the environment, else from the saved keys.
+    let (credentials, notice) = Credentials::load_report();
+    let anthropic = Arc::new(Anthropic::resolve_from(
+        auth::env_key().as_deref(),
+        &credentials,
+    ));
+    // `$LOOPS_BASE_URL` points at a server elsewhere, e.g. from a container.
+    let lmstudio = LmStudio::from_env(None);
+    let router = Arc::new(Router::new(Arc::new(lmstudio), anthropic));
+    let backend: Arc<dyn ModelBackend> = router.clone();
+    if let Some(notice) = notice {
+        // The receiver is right here, so the send cannot fail.
+        let _ = tx.send(AppEvent::Say(notice)).await;
+    }
     // Start LM Studio in the background so the first frame draws immediately.
-    let backend: Arc<dyn ModelBackend> = Arc::new(LmStudio::default());
     tokio::spawn(start_backend(Arc::clone(&backend), tx.clone()));
 
     let mut tick = tokio::time::interval(TICK);
@@ -128,7 +144,9 @@ async fn run(mut terminal: DefaultTerminal, resume: Option<print::Resume>) -> Re
         Agent::new(backend, tools, Some(default_system_prompt())).with_environment(environment);
 
     let store = SessionStore::for_project(&cwd);
-    let mut app = App::new(Arc::new(agent), tx, cwd).with_sessions(store);
+    let mut app = App::new(Arc::new(agent), tx, cwd)
+        .with_sessions(store)
+        .with_router(router);
     app.instructions =
         instructions.map(|(_, described)| format!("{INSTRUCTIONS_FILE}, {described}"));
     match resume {

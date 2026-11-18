@@ -1,0 +1,13 @@
+{
+  "usage": [
+    {"customer": "c-hartmann", "date": "2024-01-31", "calls": 188000},
+    {"customer": "c-hartmann", "date": "2024-02-14", "calls": 101000},
+    {"customer": "c-hartmann", "date": "2024-02-28", "calls": 102000},
+    {"customer": "c-brightside", "date": "2024-02-10", "calls": 41500},
+    {"customer": "c-brightside", "date": "2024-02-25", "calls": 20000},
+    {"customer": "c-oakridge", "date": "2024-02-20", "calls": 12400},
+    {"customer": "c-lumen", "date": "2024-02-05", "calls": 51200},
+    {"customer": "c-vogel", "date": "2024-02-29", "calls": 180000},
+    {"customer": "c-quill", "date": "2024-02-11", "calls": 49999}
+  ]
+}

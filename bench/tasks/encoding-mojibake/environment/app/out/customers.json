@@ -1,0 +1,130 @@
+[
+  {
+    "id": 1001,
+    "name": "Jos\u00c3\u00a9 \u00c3\u0081lvarez",
+    "email": "jose.alvarez@example.com",
+    "city": "M\u00c3\u00a1laga",
+    "country": "ES",
+    "source": "crm_export_2024-11.csv"
+  },
+  {
+    "id": 1002,
+    "name": "J\u00c3\u00bcrgen M\u00c3\u00bcller",
+    "email": "j.mueller@example.de",
+    "city": "M\u00c3\u00bcnchen",
+    "country": "DE",
+    "source": "crm_export_2024-11.csv"
+  },
+  {
+    "id": 1003,
+    "name": "S\u00c3\u00b8ren Kierkegaard",
+    "email": "soren@example.dk",
+    "city": "K\u00c3\u00b8benhavn",
+    "country": "DK",
+    "source": "crm_export_2024-11.csv"
+  },
+  {
+    "id": 1004,
+    "name": "Nguy\u00e1\u00bb n V\u00c4\u0083n An",
+    "email": "an.nguyen@example.vn",
+    "city": "H\u00c3\u00a0 N\u00e1\u00bb\u0099i",
+    "country": "VN",
+    "source": "crm_export_2024-11.csv"
+  },
+  {
+    "id": 1005,
+    "name": "Zo\u00c3\u00ab Dvo\u00c5\u0099\u00c3\u00a1k",
+    "email": "zoe.dvorak@example.cz",
+    "city": "Brno",
+    "country": "CZ",
+    "source": "crm_export_2024-11.csv"
+  },
+  {
+    "id": 1006,
+    "name": "M\u00c3\u00bcller-L\u00c3\u00bcdenscheidt, Anna",
+    "email": "anna@example.de",
+    "city": "K\u00c3\u00b6ln",
+    "country": "DE",
+    "source": "crm_export_2024-11.csv"
+  },
+  {
+    "id": 1007,
+    "name": "Ana L\u00c3\u00bacia Ribeiro",
+    "email": "ana.ribeiro@example.com.br",
+    "city": "S\u00c3\u00a3o Paulo",
+    "country": "BR",
+    "source": "crm_export_2024-11.csv"
+  },
+  {
+    "id": 1008,
+    "name": "Tom Baker",
+    "email": "tom.baker@example.co.uk",
+    "city": "London",
+    "country": "GB",
+    "source": "crm_export_2024-11.csv"
+  },
+  {
+    "id": 1020,
+    "name": "Beno\u00eet Lef\u00e8vre",
+    "email": "benoit.lefevre@example.fr",
+    "city": "Lyon",
+    "country": "FR",
+    "source": "legacy_branch_lyon.csv"
+  },
+  {
+    "id": 1021,
+    "name": "Ren\u00e9e O\u0092Connor",
+    "email": "renee@example.ie",
+    "city": "D\u00fan Laoghaire",
+    "country": "IE",
+    "source": "legacy_branch_lyon.csv"
+  },
+  {
+    "id": 1022,
+    "name": "Fran\u00e7ois \u008cillet",
+    "email": "f.oeillet@example.fr",
+    "city": "Saint-\u00c9tienne",
+    "country": "FR",
+    "source": "legacy_branch_lyon.csv"
+  },
+  {
+    "id": 1023,
+    "name": "Paul \u0093Popol\u0094 Martin",
+    "email": "paul.martin@example.fr",
+    "city": "Villeurbanne",
+    "country": "FR",
+    "source": "legacy_branch_lyon.csv"
+  },
+  {
+    "id": 1024,
+    "name": "\u00c6tla \u00de\u00f3rsd\u00f3ttir",
+    "email": "aetla@example.is",
+    "city": "Akureyri",
+    "country": "IS",
+    "source": "legacy_branch_lyon.csv"
+  },
+  {
+    "id": 1030,
+    "name": "K\u00e4the Gro\u00df",
+    "email": "kaethe@example.at",
+    "city": "Graz",
+    "country": "AT",
+    "source": "legacy_branch_graz.csv"
+  },
+  {
+    "id": 1031,
+    "name": "\u00c4gidius \u00d6hlinger",
+    "email": "aegidius@example.at",
+    "city": "Leoben",
+    "country": "AT",
+    "source": "legacy_branch_graz.csv"
+  },
+  {
+    "id": 1032,
+    "name": "\u008a\u00e1rka Nov\u00e1k",
+    "email": "sarka@example.cz",
+    "city": "Graz",
+    "country": "AT",
+    "source": "legacy_branch_graz.csv"
+  }
+]

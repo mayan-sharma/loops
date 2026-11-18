@@ -1,0 +1,4 @@
+:root { --clay: #b5651d; --ink: #222; }
+body { font-family: Georgia, serif; color: var(--ink); max-width: 46rem; margin: 2rem auto; }
+h1 { color: var(--clay); }
+a { color: var(--clay); }

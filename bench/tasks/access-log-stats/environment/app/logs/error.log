@@ -1,0 +1,2 @@
+2024/11/01 03:12:44 [error] 812#812: *4411 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 203.0.113.9, request: "GET /api/search?q=tent HTTP/1.1"
+2024/11/02 11:02:09 [warn] 812#812: *9120 an upstream response is buffered to a temporary file

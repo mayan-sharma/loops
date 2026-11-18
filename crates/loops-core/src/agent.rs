@@ -47,7 +47,7 @@ use tokio::sync::mpsc;
 
 use crate::{
     Conversation, Message, Role, ToolCall,
-    backend::ModelBackend,
+    backend::{ModelBackend, Provider},
     chat::{ChatDelta, RequestOptions, Thinking, ToolCallAssembler, to_openai_tools},
     estimate_tokens,
     tools::{ToolSet, ToolSpec},
@@ -80,6 +80,11 @@ pub const COMPACT_INSTRUCTION: &str = "Summarise this conversation for yourself,
 
 /// Most tokens the summary written by [`Agent::compact`] may use.
 pub const COMPACT_MAX_TOKENS: u64 = 1024;
+
+/// [`COMPACT_MAX_TOKENS`] for a Claude model. Claude always thinks a little
+/// (thinking cannot be turned off) and thinking counts against the cap, so a
+/// 1024-token cap could be spent before the summary starts.
+pub const COMPACT_MAX_TOKENS_ANTHROPIC: u64 = 8_192;
 
 /// Fewest tokens the summary must have room for; with less left in the window
 /// [`Agent::compact`] stops before sending.
@@ -325,7 +330,8 @@ impl Agent {
     /// The request carries only the conversation and [`COMPACT_INSTRUCTION`]:
     /// no system prompt, environment or tools, and thinking off. With a known
     /// window the summary is capped to the room left (at most
-    /// [`COMPACT_MAX_TOKENS`]), and nothing is sent when less than
+    /// [`COMPACT_MAX_TOKENS`], or [`COMPACT_MAX_TOKENS_ANTHROPIC`] for a
+    /// `claude-…` model), and nothing is sent when less than
     /// [`COMPACT_MIN_ROOM`] is left. A summary cut off at that cap is kept as
     /// it is, just shorter.
     ///
@@ -347,6 +353,14 @@ impl Agent {
         // With a token mark the estimate holds the system prompt and tools
         // instead of the instruction, which more than covers it.
         let instruction = estimate_tokens(COMPACT_INSTRUCTION.chars().count());
+        let (cap, user_max_tokens) = match Provider::of_model(model) {
+            // Passed as the user's cap too, or Anthropic would apply its own default.
+            Provider::Anthropic => (
+                COMPACT_MAX_TOKENS_ANTHROPIC,
+                Some(COMPACT_MAX_TOKENS_ANTHROPIC),
+            ),
+            Provider::LmStudio => (COMPACT_MAX_TOKENS, None),
+        };
         let max_tokens = match options.context_length {
             Some(window) => {
                 let used = conversation.estimated_tokens(instruction);
@@ -355,12 +369,13 @@ impl Agent {
                         "too full to compact: about {used} of {window} tokens used; /clear to start over"
                     );
                 }
-                COMPACT_MAX_TOKENS.min(window - used)
+                cap.min(window - used)
             }
-            None => COMPACT_MAX_TOKENS,
+            None => cap,
         };
         let request = RequestOptions {
             max_tokens: Some(max_tokens),
+            user_max_tokens,
             thinking: Thinking::Off,
         };
         let mut messages = conversation.messages().to_vec();
@@ -669,6 +684,7 @@ fn request_options(
     };
     Ok(RequestOptions {
         max_tokens,
+        user_max_tokens: options.max_output_tokens,
         thinking: options.thinking,
     })
 }
@@ -1027,10 +1043,13 @@ mod tests {
         let sent = backend.options.lock().unwrap();
         let expected: Vec<RequestOptions> = cases
             .iter()
-            .map(|&(_, _, thinking, max_tokens)| RequestOptions {
-                max_tokens,
-                thinking,
-            })
+            .map(
+                |&(_, user_max_tokens, thinking, max_tokens)| RequestOptions {
+                    max_tokens,
+                    user_max_tokens,
+                    thinking,
+                },
+            )
             .collect();
         assert_eq!(*sent, expected);
     }
@@ -1281,6 +1300,7 @@ mod tests {
             *backend.options.lock().unwrap(),
             [RequestOptions {
                 max_tokens: Some(500),
+                user_max_tokens: None,
                 thinking: Thinking::Off,
             }]
         );
@@ -1321,6 +1341,39 @@ mod tests {
             assert_eq!(
                 backend.options.lock().unwrap()[0].max_tokens,
                 Some(COMPACT_MAX_TOKENS)
+            );
+        }
+    }
+
+    #[tokio::test]
+    async fn a_claude_summary_gets_room_to_think_first() {
+        for (context_length, max_tokens) in [
+            (None, COMPACT_MAX_TOKENS_ANTHROPIC),
+            (Some(1_000_000), COMPACT_MAX_TOKENS_ANTHROPIC),
+            // Still capped to the room left (5,000 - 2,000).
+            (Some(5_000), 3_000),
+        ] {
+            let backend = Arc::new(Scripted {
+                rounds: vec![vec![text("Goal: fix"), done("stop")]],
+                ..Scripted::default()
+            });
+            let options = TurnOptions {
+                context_length,
+                max_output_tokens: Some(50),
+                thinking: Thinking::High,
+            };
+            agent(backend.clone())
+                .compact("claude-opus-5-5", &mut worked_on(), &options)
+                .await
+                .unwrap();
+            assert_eq!(
+                *backend.options.lock().unwrap(),
+                [RequestOptions {
+                    max_tokens: Some(max_tokens),
+                    user_max_tokens: Some(COMPACT_MAX_TOKENS_ANTHROPIC),
+                    thinking: Thinking::Off,
+                }],
+                "{context_length:?}"
             );
         }
     }

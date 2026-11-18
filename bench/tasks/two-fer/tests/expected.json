@@ -1,0 +1,8 @@
+{
+  "fail_to_pass": [
+    "test_hidden_two_fer.py::TwoFerTest::test_a_name_given",
+    "test_hidden_two_fer.py::TwoFerTest::test_another_name_given",
+    "test_hidden_two_fer.py::TwoFerTest::test_no_name_given"
+  ],
+  "pass_to_pass": []
+}

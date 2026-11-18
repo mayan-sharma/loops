@@ -1,0 +1,34 @@
+{
+  "fail_to_pass": [
+    "test_hidden_importer.py::test_hidden_decode_bytes[Caf\\xc3\\xa9-Caf\\xe9]",
+    "test_hidden_importer.py::test_hidden_decode_bytes[Jos\\xc3\\xa9 M\\xc3\\xbcller\\n-Jos\\xe9 M\\xfcller\\n]",
+    "test_hidden_importer.py::test_hidden_decode_bytes[Nguy\\xe1\\xbb\\x85n V\\xc4\\x83n An-Nguy\\u1ec5n V\\u0103n An]",
+    "test_hidden_importer.py::test_hidden_decode_bytes[O\\x92Connor \\x93hi\\x94 \\x80 5 \\x8a\\x9c-O\\u2019Connor \\u201chi\\u201d \\u20ac 5 \\u0160\\u0153]",
+    "test_hidden_importer.py::test_hidden_decode_bytes[\\xef\\xbb\\xbf-]",
+    "test_hidden_importer.py::test_hidden_decode_bytes[\\xef\\xbb\\xbfJos\\xc3\\xa9\\n-Jos\\xe9\\n]",
+    "test_hidden_importer.py::test_hidden_decode_bytes[\\xef\\xbb\\xbfid,name\\n-id,name\\n]",
+    "test_hidden_importer.py::test_hidden_decode_bytes[a\\xef\\xbb\\xbf-a\\ufeff]",
+    "test_hidden_importer.py::test_hidden_importer_cp1252_punctuation",
+    "test_hidden_importer.py::test_hidden_importer_on_mixed_exports",
+    "test_hidden_importer.py::test_hidden_output_exact_bytes",
+    "test_hidden_importer.py::test_hidden_output_has_no_mojibake",
+    "test_hidden_importer.py::test_hidden_output_includes_bom_file_rows",
+    "test_hidden_importer.py::test_hidden_output_records",
+    "test_hidden_importer.py::test_hidden_output_writes_characters_unescaped",
+    "test_hidden_importer.py::test_hidden_read_rows_strips_bom_from_header"
+  ],
+  "pass_to_pass": [
+    "test_hidden_importer.py::test_hidden_decode_bytes[-]",
+    "test_hidden_importer.py::test_hidden_decode_bytes[Jos\\xe9 M\\xfcller\\n-Jos\\xe9 M\\xfcller\\n]",
+    "test_hidden_importer.py::test_hidden_decode_bytes[Zo\\xc3 Ren\\xe9e-Zo\\xc3 Ren\\xe9e]",
+    "test_hidden_importer.py::test_hidden_decode_bytes[plain ascii\\n-plain ascii\\n]",
+    "test_hidden_importer.py::test_hidden_importer_ascii_only_still_works",
+    "test_hidden_importer.py::test_hidden_output_is_valid_utf8_json",
+    "test_hidden_repo_suite.py::test_hidden_header_names_are_normalised",
+    "test_hidden_repo_suite.py::test_hidden_import_dir_sorts_by_id_and_ignores_other_files",
+    "test_hidden_repo_suite.py::test_hidden_main_writes_json",
+    "test_hidden_repo_suite.py::test_hidden_normalize_row",
+    "test_hidden_repo_suite.py::test_hidden_read_rows_ascii",
+    "test_hidden_repo_suite.py::test_hidden_rows_without_id_are_skipped"
+  ]
+}

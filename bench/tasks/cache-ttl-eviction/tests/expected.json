@@ -1,0 +1,34 @@
+{
+  "fail_to_pass": [
+    "test_hidden_ttl.py::test_hidden_all_expired_full_cache",
+    "test_hidden_ttl.py::test_hidden_contains_keys_len_at_boundary",
+    "test_hidden_ttl.py::test_hidden_default_ttl_boundary",
+    "test_hidden_ttl.py::test_hidden_expired_not_lru_does_not_cost_live_entry",
+    "test_hidden_ttl.py::test_hidden_expiry_boundary_frees_capacity",
+    "test_hidden_ttl.py::test_hidden_failed_get_on_expired_is_miss_and_no_recency",
+    "test_hidden_ttl.py::test_hidden_get_at_expiry_boundary",
+    "test_hidden_ttl.py::test_hidden_issue_repro",
+    "test_hidden_ttl.py::test_hidden_len_counts_only_live",
+    "test_hidden_ttl.py::test_hidden_lru_among_live_after_purge",
+    "test_hidden_ttl.py::test_hidden_memoize_keeps_long_lived_results",
+    "test_hidden_ttl.py::test_hidden_memoize_recomputes_at_boundary",
+    "test_hidden_ttl.py::test_hidden_mixed_workload_eviction_count",
+    "test_hidden_ttl.py::test_hidden_overwrite_refreshes_ttl_and_recency",
+    "test_hidden_ttl.py::test_hidden_purge_at_boundary"
+  ],
+  "pass_to_pass": [
+    "test_hidden_existing_cache.py::test_hidden_delete_and_clear",
+    "test_hidden_existing_cache.py::test_hidden_entry_expires",
+    "test_hidden_existing_cache.py::test_hidden_lru_eviction",
+    "test_hidden_existing_cache.py::test_hidden_no_ttl_never_expires",
+    "test_hidden_existing_cache.py::test_hidden_overwrite_keeps_size",
+    "test_hidden_existing_cache.py::test_hidden_purge_expired",
+    "test_hidden_existing_cache.py::test_hidden_set_get",
+    "test_hidden_existing_cache.py::test_hidden_validation",
+    "test_hidden_existing_memo.py::test_hidden_invalidate_and_custom_key",
+    "test_hidden_existing_memo.py::test_hidden_memoize_caches_results",
+    "test_hidden_existing_memo.py::test_hidden_memoize_none_result_is_cached",
+    "test_hidden_existing_memo.py::test_hidden_memoize_ttl",
+    "test_hidden_ttl.py::test_hidden_contains_and_keys_do_not_touch_recency"
+  ]
+}

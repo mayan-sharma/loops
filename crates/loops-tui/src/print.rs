@@ -26,7 +26,9 @@ use loops_core::{
         Agent, AgentEvent, Decision, INSTRUCTIONS_FILE, TurnOptions, default_system_prompt,
         environment_with, load_instructions,
     },
-    backend::ModelBackend,
+    anthropic::Anthropic,
+    auth::{self, Credentials},
+    backend::{ModelBackend, Router},
     chat::Thinking,
     lmstudio::{LmStudio, ModelInfo, ModelState},
     tools::ToolSet,
@@ -60,6 +62,8 @@ Options (with --print):
                            or default (the model's own choice; the default)
       --max-tokens <n>     cap each reply at <n> tokens, thinking included
                            (default: the room left in the context window)
+      --base-url <url>     the LM Studio server (default: $LOOPS_BASE_URL,
+                           else http://localhost:1234)
   -h, --help               print this help
 
 Every tool call is allowed without asking.
@@ -114,6 +118,8 @@ pub struct PrintArgs {
     pub thinking: Thinking,
     /// Most tokens one reply may use; `None` for no cap beyond the window.
     pub max_tokens: Option<u64>,
+    /// The LM Studio server; `None` means `$LOOPS_BASE_URL` or the default.
+    pub base_url: Option<String>,
 }
 
 /// Parses the arguments after the program name. Options other than `--help`
@@ -129,6 +135,7 @@ pub fn parse(args: &[String]) -> Result<Command> {
     let mut model = None;
     let mut thinking = Thinking::Default;
     let mut max_tokens = None;
+    let mut base_url = None;
     let mut resume = None;
     // The first `--print` option seen, for the error if `--print` is missing.
     let mut option = None;
@@ -154,6 +161,7 @@ pub fn parse(args: &[String]) -> Result<Command> {
                 })?;
             }
             "--max-tokens" => max_tokens = Some(positive(arg, value()?)?),
+            "--base-url" => base_url = Some(value()?.to_owned()),
             "--resume" => {
                 resume = Some(match args.next_if(|next| !next.starts_with('-')) {
                     Some(id) => Resume::Id(id.clone()),
@@ -188,6 +196,7 @@ pub fn parse(args: &[String]) -> Result<Command> {
         model,
         thinking,
         max_tokens,
+        base_url,
     }))
 }
 
@@ -360,14 +369,29 @@ pub fn fold_stats(events: &[AgentEvent], elapsed: Duration) -> Stats {
 /// or timed out, 2 setup error (reported on stderr here). An `Err` is a setup
 /// error too, such as a stats file that cannot be written.
 pub async fn run(args: PrintArgs) -> Result<u8> {
-    let backend: Arc<dyn ModelBackend> = Arc::new(LmStudio::default());
-    let info = match pick_model(backend.as_ref(), args.model.as_deref()).await {
+    let (credentials, notice) = Credentials::load_report();
+    if let Some(notice) = notice {
+        eprintln!("loops: {notice}");
+    }
+    let anthropic = Arc::new(Anthropic::resolve_from(
+        auth::env_key().as_deref(),
+        &credentials,
+    ));
+    let lmstudio = LmStudio::from_env(args.base_url.as_deref());
+    let router = Arc::new(Router::new(Arc::new(lmstudio), anthropic));
+    let picked = pick_model(router.as_ref(), args.model.as_deref()).await;
+    // E.g. LM Studio being down while Claude is usable.
+    for notice in router.take_notices() {
+        eprintln!("loops: {notice}");
+    }
+    let info = match picked {
         Ok(info) => info,
         Err(err) => {
             eprintln!("error: {err:#}");
             return Ok(2);
         }
     };
+    let backend: Arc<dyn ModelBackend> = router;
 
     let cwd = std::env::current_dir()?;
     let tools = Arc::new(ToolSet::standard(&cwd));
@@ -626,6 +650,7 @@ mod tests {
                 model: None,
                 thinking: Thinking::Default,
                 max_tokens: None,
+                base_url: None,
             }
         );
         assert_eq!(print_args(&["-p", "fix it"]), args);
@@ -648,6 +673,8 @@ mod tests {
             "Off",
             "--max-tokens",
             "2048",
+            "--base-url",
+            "http://host.docker.internal:1234",
         ]);
         assert_eq!(
             args,
@@ -659,6 +686,7 @@ mod tests {
                 model: Some("google/gemma-4-e4b".into()),
                 thinking: Thinking::Off,
                 max_tokens: Some(2048),
+                base_url: Some("http://host.docker.internal:1234".into()),
             }
         );
     }
@@ -680,6 +708,7 @@ mod tests {
             "--model",
             "--think",
             "--max-tokens",
+            "--base-url",
         ] {
             assert_eq!(
                 parse_error(&["-p", "x", option]),
@@ -706,6 +735,10 @@ mod tests {
             r#"--think needs off, low, medium, high or default, got "max""#
         );
         assert_eq!(parse_error(&["--think", "low"]), "--think needs --print");
+        assert_eq!(
+            parse_error(&["--base-url", "http://h:1"]),
+            "--base-url needs --print"
+        );
     }
 
     fn usage(prompt_tokens: u64, completion_tokens: u64) -> AgentEvent {

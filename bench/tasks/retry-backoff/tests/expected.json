@@ -1,0 +1,43 @@
+{
+  "fail_to_pass": [
+    "test_hidden_backoff.py::test_hidden_arguments_passed_on_every_attempt",
+    "test_hidden_backoff.py::test_hidden_default_delays",
+    "test_hidden_backoff.py::test_hidden_exponential_with_cap",
+    "test_hidden_backoff.py::test_hidden_full_jitter_uses_rng_in_order",
+    "test_hidden_backoff.py::test_hidden_gives_up_and_raises_last_exception",
+    "test_hidden_backoff.py::test_hidden_invalid_arguments[kwargs0]",
+    "test_hidden_backoff.py::test_hidden_invalid_arguments[kwargs1]",
+    "test_hidden_backoff.py::test_hidden_invalid_arguments[kwargs2]",
+    "test_hidden_backoff.py::test_hidden_invalid_arguments[kwargs3]",
+    "test_hidden_backoff.py::test_hidden_invalid_arguments[kwargs4]",
+    "test_hidden_backoff.py::test_hidden_jitter_default_rng_within_bounds",
+    "test_hidden_backoff.py::test_hidden_jitter_rng_shared_across_calls",
+    "test_hidden_backoff.py::test_hidden_non_retryable_propagates_immediately",
+    "test_hidden_backoff.py::test_hidden_retry_on_includes_subclasses_and_multiple_types",
+    "test_hidden_backoff.py::test_hidden_return_value_passed_through",
+    "test_hidden_backoff.py::test_hidden_single_attempt_never_sleeps",
+    "test_hidden_backoff.py::test_hidden_success_first_try_no_sleep",
+    "test_hidden_backoff.py::test_hidden_wraps_metadata",
+    "test_hidden_backoff.py::test_hidden_zero_delay_still_sleeps",
+    "test_hidden_track_retry.py::test_hidden_client_default_rng_and_positional_transport",
+    "test_hidden_track_retry.py::test_hidden_client_rng_shared_across_track_calls",
+    "test_hidden_track_retry.py::test_hidden_create_shipment_never_retried",
+    "test_hidden_track_retry.py::test_hidden_get_shipment_never_retried",
+    "test_hidden_track_retry.py::test_hidden_track_gives_up_after_four_attempts",
+    "test_hidden_track_retry.py::test_hidden_track_last_connection_failure_raised",
+    "test_hidden_track_retry.py::test_hidden_track_not_found_not_retried",
+    "test_hidden_track_retry.py::test_hidden_track_other_api_error_not_retried",
+    "test_hidden_track_retry.py::test_hidden_track_retries_transient_then_succeeds",
+    "test_hidden_track_retry.py::test_hidden_track_success_first_try_no_sleep"
+  ],
+  "pass_to_pass": [
+    "test_hidden_existing_client.py::test_hidden_create_shipment_posts_body",
+    "test_hidden_existing_client.py::test_hidden_error_statuses[400-ApiError]",
+    "test_hidden_existing_client.py::test_hidden_error_statuses[404-NotFoundError]",
+    "test_hidden_existing_client.py::test_hidden_error_statuses[429-TransientError]",
+    "test_hidden_existing_client.py::test_hidden_error_statuses[503-TransientError]",
+    "test_hidden_existing_client.py::test_hidden_get_shipment",
+    "test_hidden_existing_client.py::test_hidden_track_parses_events",
+    "test_hidden_existing_client.py::test_hidden_tracking_number_is_quoted"
+  ]
+}

@@ -1,0 +1,43 @@
+"""A small client for the carrier's parcel API."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Any
+from urllib.parse import quote
+
+from .errors import error_for
+from .transport import Response, Transport
+
+
+@dataclass
+class TrackingEvent:
+    timestamp: str
+    status: str
+    location: str
+
+
+class ParcelClient:
+    def __init__(self, transport: Transport) -> None:
+        self.transport = transport
+
+    def _call(self, method: str, path: str, body: Any = None) -> Any:
+        response: Response = self.transport.request(method, path, body)
+        if response.status >= 400:
+            message = ""
+            if isinstance(response.body, dict):
+                message = str(response.body.get("error", ""))
+            raise error_for(response.status, message)
+        return response.body
+
+    def get_shipment(self, shipment_id: str) -> dict:
+        return self._call("GET", f"/shipments/{quote(shipment_id)}")
+
+    def create_shipment(self, recipient: dict, parcels: list[dict]) -> dict:
+        """Book a shipment. Not idempotent: every successful call books a new one."""
+        return self._call("POST", "/shipments", {"recipient": recipient, "parcels": parcels})
+
+    def track(self, tracking_number: str) -> list[TrackingEvent]:
+        """Tracking events for a parcel, oldest first."""
+        body = self._call("GET", f"/tracking/{quote(tracking_number)}")
+        return [TrackingEvent(e["timestamp"], e["status"], e["location"]) for e in body["events"]]

@@ -1,0 +1,8 @@
+{
+  "payments": [
+    {"customer": "c-hartmann", "date": "2024-02-08", "amount_cents": 30159, "reference": "SEPA 2024-0208-17"},
+    {"customer": "c-brightside", "date": "2024-02-02", "amount_cents": 14700, "reference": "ACH 88123"},
+    {"customer": "c-vogel", "date": "2024-02-27", "amount_cents": 100000, "reference": "partial"},
+    {"customer": "c-openfields", "date": "2024-02-01", "amount_cents": 4750, "reference": "transfer"}
+  ]
+}

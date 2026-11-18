@@ -1,0 +1,303 @@
+2024-11-02T03:50:09.218Z INFO  [api] connection pool stats active=145 idle=4
+2024-11-02T03:50:37.154Z INFO  [auth] job finished job=invoice-sync processed=480
+2024-11-02T03:51:09.512Z INFO  [billing] cache hit ratio=0.770
+2024-11-02T03:51:24.230Z INFO  [scheduler] request completed method=GET path=/v1/customers/280 status=200 duration_ms=12
+2024-11-02T03:51:35.651Z WARN  [api] W2001 slow query took 781ms table=invoices
+2024-11-02T03:51:39.528Z DEBUG [api] acquired lock key=order:625
+2024-11-02T03:52:02.829Z INFO  [scheduler] scheduled task started task=cleanup-sessions
+2024-11-02T03:52:26.783Z ERROR [worker] E1042 connection pool exhausted (active=50, waiting=343)
+2024-11-02T03:52:49.340Z INFO  [cache] user login ok user_id=775
+2024-11-02T03:53:22.564Z INFO  [auth] job finished job=invoice-sync processed=832
+2024-11-02T03:53:37.806Z INFO  [db] user login ok user_id=188
+2024-11-02T03:53:55.595Z INFO  [scheduler] job finished job=invoice-sync processed=651
+2024-11-02T03:54:32.710Z WARN  [worker] W2001 slow query took 987ms table=orders
+2024-11-02T03:54:37.328Z INFO  [db] user login ok user_id=702
+2024-11-02T03:55:17.487Z INFO  [auth] scheduled task started task=cleanup-sessions
+2024-11-02T03:55:23.220Z ERROR [api] E1042 connection pool exhausted (active=50, waiting=772)
+Traceback (most recent call last):
+  File "/srv/app/db/pool.py", line 88, in acquire
+    conn = self._queue.get(timeout=self.timeout)
+queue.Empty
+2024-11-02T03:55:35.725Z INFO  [api] job finished job=invoice-sync processed=705
+2024-11-02T03:56:03.275Z INFO  [worker] request completed method=GET path=/v1/customers/513 status=200 duration_ms=12
+2024-11-02T03:56:21.304Z INFO  [db] request completed method=GET path=/v1/customers/662 status=200 duration_ms=12
+2024-11-02T03:56:54.911Z DEBUG [cache] cache miss key=customer:149
+2024-11-02T03:57:08.637Z INFO  [scheduler] user login ok user_id=352
+2024-11-02T03:57:34.121Z INFO  [cache] request completed method=POST path=/v1/orders status=201 duration_ms=875
+2024-11-02T03:57:34.321Z ERROR [auth] E3001 invoice 673 rejected by ledger: duplicate reference
+2024-11-02T03:57:50.274Z WARN  [db] W2004 retrying request attempt=2 upstream=payments
+2024-11-02T03:58:30.480Z INFO  [cache] job finished job=invoice-sync processed=55
+2024-11-02T03:58:37.126Z INFO  [cache] cache hit ratio=0.261
+2024-11-02T03:58:46.861Z INFO  [scheduler] request completed method=GET path=/v1/orders status=200 duration_ms=780
+2024-11-02T03:59:11.547Z WARN  [auth] W2001 slow query took 487ms table=orders
+2024-11-02T03:59:37.784Z INFO  [billing] job finished job=invoice-sync processed=79
+2024-11-02T03:59:43.269Z INFO  [auth] scheduled task started task=cleanup-sessions
+2024-11-02T04:00:00.901Z INFO  [db] user login ok user_id=424
+2024-11-02T04:00:28.835Z ERROR [billing] E3001 invoice 954 rejected by ledger: duplicate reference
+2024-11-02T04:00:46.131Z INFO  [db] user login ok user_id=485
+2024-11-02T04:01:28.250Z INFO  [billing] cache hit ratio=0.968
+2024-11-02T04:02:03.143Z INFO  [scheduler] user login ok user_id=169
+2024-11-02T04:02:16.416Z ERROR [billing] E2210 failed to decode JWT: signature mismatch
+2024-11-02T04:02:40.583Z INFO  [db] job finished job=invoice-sync processed=653
+2024-11-02T04:03:02.637Z INFO  [auth] scheduled task started task=cleanup-sessions
+2024-11-02T04:03:39.965Z INFO  [api] scheduled task started task=cleanup-sessions
+2024-11-02T04:04:22.493Z INFO  [auth] cache hit ratio=0.701
+2024-11-02T04:04:30.581Z DEBUG [cache] cache miss key=customer:917
+2024-11-02T04:04:50.077Z INFO  [cache] request completed method=POST path=/v1/orders status=201 duration_ms=214
+2024-11-02T04:05:19.198Z INFO  [api] connection pool stats active=391 idle=4
+2024-11-02T04:05:58.614Z INFO  [cache] user login ok user_id=619
+2024-11-02T04:06:22.521Z INFO  [billing] request completed method=GET path=/v1/orders status=200 duration_ms=493
+2024-11-02T04:07:02.040Z INFO  [api] request completed method=GET path=/v1/customers/132 status=200 duration_ms=12
+2024-11-02T04:07:18.993Z INFO  [scheduler] user login ok user_id=588
+2024-11-02T04:07:28.559Z WARN  [worker] disk usage at 8323% on /var/lib/app
+2024-11-02T04:07:35.454Z INFO  [auth] request completed method=GET path=/v1/customers/301 status=200 duration_ms=12
+2024-11-02T04:07:52.738Z ERROR [worker] E4040 cache node cache-2 unreachable
+2024-11-02T04:08:35.865Z INFO  [api] connection pool stats active=990 idle=4
+2024-11-02T04:09:11.047Z INFO  [scheduler] request completed method=GET path=/v1/customers/121 status=200 duration_ms=12
+2024-11-02T04:09:24.646Z INFO  [billing] connection pool stats active=292 idle=4
+2024-11-02T04:09:59.964Z INFO  [api] request completed method=GET path=/v1/orders status=200 duration_ms=653
+2024-11-02T04:10:32.674Z INFO  [api] request completed method=GET path=/v1/orders status=200 duration_ms=17
+2024-11-02T04:10:48.376Z WARN  [scheduler] W2001 slow query took 978ms table=orders
+2024-11-02T04:11:18.475Z INFO  [scheduler] request completed method=GET path=/v1/orders status=200 duration_ms=988
+2024-11-02T04:11:21.009Z INFO  [db] connection pool stats active=342 idle=4
+2024-11-02T04:11:30.087Z INFO  [cache] user login ok user_id=661
+2024-11-02T04:12:01.065Z INFO  [scheduler] request completed method=GET path=/v1/orders status=200 duration_ms=960
+2024-11-02T04:12:05.971Z INFO  [worker] scheduled task started task=cleanup-sessions
+2024-11-02T04:12:21.790Z INFO  [billing] cache hit ratio=0.526
+2024-11-02T04:13:06.423Z ERROR [scheduler] E1042 connection pool exhausted (active=50, waiting=817)
+Traceback (most recent call last):
+  File "/srv/app/db/pool.py", line 88, in acquire
+    conn = self._queue.get(timeout=self.timeout)
+queue.Empty
+2024-11-02T04:13:19.669Z WARN  [scheduler] W2004 retrying request attempt=2 upstream=payments
+2024-11-02T04:13:22.057Z INFO  [scheduler] job finished job=invoice-sync processed=411
+2024-11-02T04:13:29.764Z WARN  [auth] W2004 retrying request attempt=2 upstream=payments
+2024-11-02T04:13:50.233Z INFO  [cache] request completed method=GET path=/v1/customers/799 status=200 duration_ms=12
+2024-11-02T04:14:15.714Z INFO  [api] user login ok user_id=465
+2024-11-02T04:14:40.931Z INFO  [cache] connection pool stats active=452 idle=4
+2024-11-02T04:14:49.898Z INFO  [auth] request completed method=GET path=/v1/customers/452 status=200 duration_ms=12
+2024-11-02T04:14:59.812Z INFO  [cache] user login ok user_id=931
+2024-11-02T04:15:39.297Z WARN  [auth] disk usage at 8916% on /var/lib/app
+2024-11-02T04:16:24.207Z INFO  [scheduler] job finished job=invoice-sync processed=87
+2024-11-02T04:16:38.576Z INFO  [db] request completed method=GET path=/v1/orders status=200 duration_ms=722
+2024-11-02T04:17:19.749Z INFO  [billing] scheduled task started task=cleanup-sessions
+2024-11-02T04:17:58.890Z INFO  [db] scheduled task started task=cleanup-sessions
+2024-11-02T04:18:19.024Z WARN  [db] W2010 token close to expiry user_id=380
+2024-11-02T04:18:44.307Z ERROR [worker] E1042 connection pool exhausted (active=50, waiting=221)
+2024-11-02T04:18:53.648Z DEBUG [auth] cache miss key=customer:7
+2024-11-02T04:19:07.398Z ERROR [cache] E1042 connection pool exhausted (active=50, waiting=409)
+Traceback (most recent call last):
+  File "/srv/app/db/pool.py", line 88, in acquire
+    conn = self._queue.get(timeout=self.timeout)
+queue.Empty
+2024-11-02T04:19:25.659Z INFO  [auth] job finished job=invoice-sync processed=776
+2024-11-02T04:20:04.959Z WARN  [cache] W2001 slow query took 269ms table=invoices
+2024-11-02T04:20:07.849Z ERROR [db] E3001 invoice 44 rejected by ledger: duplicate reference
+2024-11-02T04:20:46.358Z DEBUG [cache] acquired lock key=order:436
+2024-11-02T04:20:57.270Z WARN  [auth] W2010 token close to expiry user_id=285
+2024-11-02T04:21:13.609Z INFO  [scheduler] request completed method=GET path=/v1/orders status=200 duration_ms=315
+2024-11-02T04:21:52.914Z INFO  [scheduler] request completed method=POST path=/v1/orders status=201 duration_ms=681
+2024-11-02T04:21:57.020Z INFO  [worker] request completed method=GET path=/v1/orders status=200 duration_ms=701
+2024-11-02T04:22:34.746Z WARN  [scheduler] W2010 token close to expiry user_id=764
+2024-11-02T04:22:49.453Z INFO  [worker] request completed method=POST path=/v1/orders status=201 duration_ms=219
+2024-11-02T04:23:02.904Z INFO  [worker] cache hit ratio=0.808
+2024-11-02T04:23:39.824Z INFO  [api] scheduled task started task=cleanup-sessions
+2024-11-02T04:23:58.350Z INFO  [worker] request completed method=POST path=/v1/orders status=201 duration_ms=406
+2024-11-02T04:24:14.509Z INFO  [db] request completed method=POST path=/v1/orders status=201 duration_ms=752
+2024-11-02T04:24:30.769Z INFO  [db] request completed method=POST path=/v1/orders status=201 duration_ms=89
+2024-11-02T04:25:04.812Z INFO  [api] request completed method=POST path=/v1/orders status=201 duration_ms=683
+2024-11-02T04:25:10.937Z INFO  [billing] request completed method=GET path=/v1/customers/423 status=200 duration_ms=12
+2024-11-02T04:25:41.281Z INFO  [db] user login ok user_id=461
+2024-11-02T04:26:05.769Z INFO  [cache] user login ok user_id=662
+2024-11-02T04:26:19.885Z WARN  [api] W2004 retrying request attempt=2 upstream=payments
+2024-11-02T04:26:41.335Z INFO  [cache] scheduled task started task=cleanup-sessions
+2024-11-02T04:27:13.848Z INFO  [db] request completed method=GET path=/v1/orders status=200 duration_ms=284
+2024-11-02T04:27:30.808Z WARN  [auth] W2004 retrying request attempt=2 upstream=payments
+2024-11-02T04:27:34.448Z INFO  [cache] request completed method=GET path=/v1/customers/705 status=200 duration_ms=12
+2024-11-02T04:28:05.213Z INFO  [auth] request completed method=GET path=/v1/orders status=200 duration_ms=785
+2024-11-02T04:28:32.795Z INFO  [cache] scheduled task started task=cleanup-sessions
+2024-11-02T04:28:57.876Z INFO  [api] user login ok user_id=700
+2024-11-02T04:29:40.736Z WARN  [auth] W2001 slow query took 621ms table=invoices
+2024-11-02T04:29:57.868Z ERROR [auth] E1107 upstream payments timed out after 30000ms
+2024-11-02T15:20:00.000Z ERROR [billing]
+2024-11-02T04:30:35.040Z INFO  [cache] request completed method=GET path=/v1/customers/256 status=200 duration_ms=12
+2024-11-02T04:30:45.813Z INFO  [scheduler] user login ok user_id=710
+2024-11-02T04:31:21.151Z DEBUG [worker] retry budget remaining=551
+2024-11-02T04:32:02.647Z INFO  [auth] request completed method=GET path=/v1/customers/794 status=200 duration_ms=12
+2024-11-02T04:32:32.243Z INFO  [cache] scheduled task started task=cleanup-sessions
+2024-11-02T04:32:56.488Z DEBUG [worker] acquired lock key=order:669
+2024-11-02T04:33:41.126Z INFO  [billing] request completed method=GET path=/v1/orders status=200 duration_ms=409
+2024-11-02T04:33:45.168Z WARN  [worker] W2010 token close to expiry user_id=314
+2024-11-02T04:33:47.589Z INFO  [scheduler] cache hit ratio=0.497
+2024-11-02T04:34:06.455Z ERROR [worker] E4040 cache node cache-2 unreachable
+2024-11-02T04:34:33.579Z INFO  [billing] user login ok user_id=39
+2024-11-02T04:34:35.067Z INFO  [auth] user login ok user_id=990
+2024-11-02T04:35:07.628Z INFO  [billing] user login ok user_id=184
+2024-11-02T04:35:26.216Z INFO  [worker] request completed method=GET path=/v1/orders status=200 duration_ms=580
+2024-11-02T04:35:48.683Z INFO  [worker] request completed method=POST path=/v1/orders status=201 duration_ms=231
+2024-11-02T04:36:11.920Z WARN  [worker] disk usage at 8729% on /var/lib/app
+2024-11-02T04:36:43.910Z INFO  [db] connection pool stats active=694 idle=4
+2024-11-02T04:37:10.600Z INFO  [worker] connection pool stats active=737 idle=4
+2024-11-02T04:37:23.266Z INFO  [api] request completed method=POST path=/v1/orders status=201 duration_ms=21
+2024-11-02T04:37:43.873Z DEBUG [cache] retry budget remaining=213
+2024-11-02T04:37:59.590Z ERROR [scheduler] E3001 invoice 618 rejected by ledger: duplicate reference
+2024-11-02T04:38:00.421Z INFO  [db] request completed method=GET path=/v1/orders status=200 duration_ms=596
+2024-11-02T04:38:04.141Z INFO  [api] job finished job=invoice-sync processed=378
+2024-11-02T04:38:21.457Z WARN  [worker] W2010 token close to expiry user_id=309
+2024-11-02T04:38:23.069Z INFO  [api] request completed method=POST path=/v1/orders status=201 duration_ms=477
+2024-11-02T04:38:54.486Z INFO  [worker] request completed method=GET path=/v1/customers/587 status=200 duration_ms=12
+2024-11-02T04:39:25.225Z INFO  [cache] cache hit ratio=0.788
+2024-11-02T04:39:30.546Z INFO  [api] request completed method=GET path=/v1/customers/370 status=200 duration_ms=12
+2024-11-02T04:39:33.219Z INFO  [auth] request completed method=GET path=/v1/orders status=200 duration_ms=805
+2024-11-02T04:39:46.405Z WARN  [scheduler] W2001 slow query took 339ms table=orders
+2024-11-02T04:40:12.445Z INFO  [cache] scheduled task started task=cleanup-sessions
+2024-11-02T04:40:47.936Z INFO  [billing] user login ok user_id=54
+2024-11-02T04:41:06.621Z ERROR [scheduler] E4040 cache node cache-2 unreachable
+2024-11-02T04:41:47.791Z INFO  [worker] scheduled task started task=cleanup-sessions
+2024-11-02T04:42:18.899Z INFO  [db] request completed method=GET path=/v1/orders status=200 duration_ms=253
+2024-11-02T04:42:35.165Z INFO  [cache] request completed method=POST path=/v1/orders status=201 duration_ms=79
+2024-11-02T04:43:08.391Z INFO  [scheduler] request completed method=POST path=/v1/orders status=201 duration_ms=746
+2024-11-02T04:43:24.247Z INFO  [billing] job finished job=invoice-sync processed=251
+2024-11-02T04:43:59.226Z WARN  [billing] disk usage at 8820% on /var/lib/app
+2024-11-02T04:44:12.545Z INFO  [billing] request completed method=POST path=/v1/orders status=201 duration_ms=614
+2024-11-02T04:44:55.151Z INFO  [cache] request completed method=GET path=/v1/customers/282 status=200 duration_ms=12
+2024-11-02T04:45:02.705Z INFO  [billing] user login ok user_id=473
+2024-11-02T04:45:07.348Z ERROR [cache] E3015 worker crashed while processing job=439
+2024-11-02T15:00:00.000Z ERROR [billing] E99999 overlong code
+2024-11-02T04:45:11.946Z ERROR [api] E1042 connection pool exhausted (active=50, waiting=437)
+2024-11-02T04:45:52.871Z INFO  [cache] request completed method=POST path=/v1/orders status=201 duration_ms=960
+2024-11-02T04:46:12.823Z INFO  [cache] job finished job=invoice-sync processed=552
+2024-11-02T04:46:18.353Z WARN  [auth] disk usage at 8456% on /var/lib/app
+2024-11-02T04:46:53.194Z DEBUG [billing] acquired lock key=order:129
+2024-11-02T04:47:37.969Z WARN  [db] W2001 slow query took 438ms table=orders
+2024-11-02T04:48:11.931Z INFO  [worker] cache hit ratio=0.866
+2024-11-02T04:48:54.865Z INFO  [billing] job finished job=invoice-sync processed=191
+2024-11-02T04:48:59.936Z INFO  [cache] request completed method=POST path=/v1/orders status=201 duration_ms=517
+2024-11-02T04:49:25.657Z INFO  [auth] user login ok user_id=18
+2024-11-02T04:49:41.039Z INFO  [billing] user login ok user_id=72
+2024-11-02T04:50:17.137Z ERROR [auth] E1107 upstream payments timed out after 30000ms
+2024-11-02T04:50:44.486Z WARN  [db] W2001 slow query took 313ms table=orders
+2024-11-02T04:50:48.697Z INFO  [worker] scheduled task started task=cleanup-sessions
+2024-11-02T04:51:02.923Z INFO  [auth] request completed method=GET path=/v1/orders status=200 duration_ms=126
+2024-11-02T04:51:25.222Z INFO  [worker] request completed method=GET path=/v1/customers/571 status=200 duration_ms=12
+2024-11-02T04:51:56.443Z INFO  [cache] request completed method=GET path=/v1/orders status=200 duration_ms=121
+2024-11-02T04:52:30.017Z INFO  [auth] connection pool stats active=835 idle=4
+2024-11-02T04:52:39.702Z WARN  [db] W2004 retrying request attempt=2 upstream=payments
+2024-11-02T04:52:45.186Z INFO  [db] scheduled task started task=cleanup-sessions
+2024-11-02T04:53:08.336Z INFO  [auth] scheduled task started task=cleanup-sessions
+2024-11-02T04:53:31.759Z INFO  [scheduler] request completed method=GET path=/v1/customers/851 status=200 duration_ms=12
+2024-11-02T04:53:42.317Z INFO  [billing] cache hit ratio=0.176
+2024-11-02T04:54:02.350Z INFO  [auth] request completed method=GET path=/v1/customers/633 status=200 duration_ms=12
+2024-11-02T04:54:12.815Z INFO  [scheduler] request completed method=GET path=/v1/orders status=200 duration_ms=418
+2024-11-02T04:54:14.561Z INFO  [worker] job finished job=invoice-sync processed=53
+2024-11-02T04:54:40.020Z DEBUG [db] cache miss key=customer:589
+2024-11-02T04:54:53.857Z ERROR [db] E2210 failed to decode JWT: signature mismatch
+2024-11-02T04:54:56.520Z ERROR [db] E1042 connection pool exhausted (active=50, waiting=840)
+2024-11-02T04:54:56.693Z INFO  [api] request completed method=GET path=/v1/customers/425 status=200 duration_ms=12
+2024-11-02T04:55:13.189Z INFO  [billing] job finished job=invoice-sync processed=336
+2024-11-02T04:55:42.318Z INFO  [db] scheduled task started task=cleanup-sessions
+2024-11-02T04:56:26.387Z INFO  [billing] job finished job=invoice-sync processed=912
+2024-11-02T04:56:47.972Z INFO  [api] request completed method=GET path=/v1/customers/401 status=200 duration_ms=12
+2024-11-02T04:56:53.768Z INFO  [db] connection pool stats active=878 idle=4
+2024-11-02T04:57:34.130Z INFO  [auth] cache hit ratio=0.211
+2024-11-02T04:58:00.178Z WARN  [worker] W2004 retrying request attempt=2 upstream=payments
+2024-11-02T04:58:42.843Z INFO  [auth] request completed method=GET path=/v1/customers/615 status=200 duration_ms=12
+2024-11-02T04:59:19.723Z WARN  [worker] W2010 token close to expiry user_id=430
+2024-11-02T04:59:46.006Z INFO  [billing] user login ok user_id=94
+2024-11-02T04:59:55.846Z WARN  [api] W2001 slow query took 944ms table=orders
+2024-11-02T05:00:21.319Z INFO  [db] job finished job=invoice-sync processed=729
+2024-11-02T05:00:32.198Z INFO  [worker] cache hit ratio=0.325
+2024-11-02T05:00:46.044Z WARN  [cache] W2010 token close to expiry user_id=50
+2024-11-02T05:01:06.622Z INFO  [worker] cache hit ratio=0.153
+2024-11-02T05:01:17.784Z INFO  [db] request completed method=GET path=/v1/customers/109 status=200 duration_ms=12
+2024-11-02T05:01:26.297Z INFO  [db] request completed method=GET path=/v1/orders status=200 duration_ms=85
+2024-11-02T05:02:09.809Z ERROR [auth] E2210 failed to decode JWT: signature mismatch
+2024-11-02T05:02:30.683Z INFO  [api] request completed method=GET path=/v1/orders status=200 duration_ms=295
+2024-11-02T05:02:42.112Z INFO  [api] connection pool stats active=247 idle=4
+2024-11-02T05:02:53.898Z INFO  [auth] request completed method=GET path=/v1/customers/427 status=200 duration_ms=12
+2024-11-02T05:03:29.885Z INFO  [cache] connection pool stats active=299 idle=4
+2024-11-02T05:03:46.581Z ERROR [cache] E2210 failed to decode JWT: signature mismatch
+2024-11-02T05:03:51.176Z WARN  [cache] W2010 token close to expiry user_id=648
+2024-11-02T05:04:10.299Z INFO  [billing] user login ok user_id=648
+2024-11-02T05:04:28.145Z INFO  [cache] job finished job=invoice-sync processed=914
+2024-11-02T05:04:58.692Z INFO  [scheduler] request completed method=POST path=/v1/orders status=201 duration_ms=623
+2024-11-02T05:04:59.366Z INFO  [scheduler] user login ok user_id=245
+2024-11-02T05:05:31.523Z INFO  [auth] connection pool stats active=457 idle=4
+2024-11-02T05:05:31.595Z ERROR [db] E1042 connection pool exhausted (active=50, waiting=599)
+Traceback (most recent call last):
+  File "/srv/app/db/pool.py", line 88, in acquire
+    conn = self._queue.get(timeout=self.timeout)
+queue.Empty
+2024-11-02T05:06:06.559Z WARN  [worker] disk usage at 8190% on /var/lib/app
+2024-11-02T05:06:25.729Z INFO  [db] request completed method=GET path=/v1/orders status=200 duration_ms=616
+2024-11-02T05:06:35.643Z INFO  [worker] connection pool stats active=517 idle=4
+2024-11-02T05:06:53.990Z INFO  [cache] job finished job=invoice-sync processed=67
+2024-11-02T05:07:09.826Z INFO  [worker] cache hit ratio=0.648
+2024-11-02T05:07:37.259Z WARN  [cache] disk usage at 8829% on /var/lib/app
+2024-11-02T05:08:04.028Z INFO  [api] job finished job=invoice-sync processed=614
+2024-11-02T05:08:25.753Z INFO  [db] job finished job=invoice-sync processed=347
+2024-11-02T05:08:34.413Z DEBUG [scheduler] acquired lock key=order:259
+2024-11-02T05:09:10.297Z WARN  [auth] W2010 token close to expiry user_id=376
+2024-11-02T05:09:13.184Z INFO  [billing] scheduled task started task=cleanup-sessions
+2024-11-02T05:09:27.206Z WARN  [billing] W2001 slow query took 419ms table=invoices
+2024-11-02T05:09:53.235Z INFO  [auth] cache hit ratio=0.101
+2024-11-02T05:10:35.579Z INFO  [api] cache hit ratio=0.713
+2024-11-02T05:10:38.646Z WARN  [cache] W2010 token close to expiry user_id=592
+2024-11-02T05:11:08.153Z INFO  [worker] request completed method=GET path=/v1/orders status=200 duration_ms=272
+2024-11-02T05:11:42.791Z INFO  [db] user login ok user_id=592
+2024-11-02T05:11:50.838Z INFO  [api] scheduled task started task=cleanup-sessions
+2024-11-02T05:12:08.938Z WARN  [scheduler] W2001 slow query took 258ms table=orders
+2024-11-02T05:12:37.050Z INFO  [auth] job finished job=invoice-sync processed=28
+2024-11-02T05:13:14.462Z WARN  [auth] W2001 slow query took 994ms table=invoices
+2024-11-02T05:13:37.079Z WARN  [cache] W2001 slow query took 536ms table=invoices
+2024-11-02T05:13:44.680Z DEBUG [db] cache miss key=customer:734
+2024-11-02T05:14:08.224Z INFO  [billing] request completed method=GET path=/v1/customers/678 status=200 duration_ms=12
+2024-11-02T05:14:45.019Z DEBUG [worker] retry budget remaining=64
+2024-11-02T05:15:11.214Z INFO  [cache] request completed method=GET path=/v1/customers/262 status=200 duration_ms=12
+2024-11-02T05:15:20.432Z INFO  [cache] request completed method=GET path=/v1/orders status=200 duration_ms=2
+2024-11-02T05:15:30.077Z WARN  [cache] disk usage at 8282% on /var/lib/app
+2024-11-02T05:16:03.358Z INFO  [scheduler] request completed method=GET path=/v1/orders status=200 duration_ms=960
+2024-11-02T05:16:21.330Z INFO  [scheduler] connection pool stats active=63 idle=4
+2024-11-02T05:16:54.575Z INFO  [billing] user login ok user_id=501
+2024-11-02T05:17:28.398Z INFO  [scheduler] cache hit ratio=0.639
+2024-11-02T05:18:04.182Z ERROR [cache] E2210 failed to decode JWT: signature mismatch
+2024-11-02T05:18:05.477Z INFO  [worker] connection pool stats active=521 idle=4
+2024-11-02T05:18:35.285Z INFO  [billing] request completed method=GET path=/v1/customers/52 status=200 duration_ms=12
+2024-11-02T05:19:05.643Z ERROR [billing] E3001 invoice 601 rejected by ledger: duplicate reference
+2024-11-02T05:19:34.697Z INFO  [cache] request completed method=GET path=/v1/customers/35 status=200 duration_ms=12
+2024-11-02T05:20:13.405Z DEBUG [api] retry budget remaining=840
+2024-11-02T05:20:30.431Z INFO  [api] request completed method=GET path=/v1/customers/713 status=200 duration_ms=12
+2024-11-02T05:21:09.687Z INFO  [api] scheduled task started task=cleanup-sessions
+2024-11-02T05:21:44.530Z DEBUG [api] acquired lock key=order:428
+2024-11-02T05:22:15.718Z INFO  [worker] request completed method=POST path=/v1/orders status=201 duration_ms=843
+2024-11-02T05:23:00.677Z INFO  [cache] connection pool stats active=55 idle=4
+2024-11-02T05:23:35.376Z INFO  [worker] job finished job=invoice-sync processed=997
+2024-11-02T05:23:41.027Z WARN  [cache] disk usage at 8798% on /var/lib/app
+2024-11-02T05:24:25.093Z INFO  [db] user login ok user_id=344
+2024-11-02T05:24:43.663Z ERROR [db] E1042 connection pool exhausted (active=50, waiting=706)
+Traceback (most recent call last):
+  File "/srv/app/db/pool.py", line 88, in acquire
+    conn = self._queue.get(timeout=self.timeout)
+queue.Empty
+2024-11-02T05:24:44.320Z INFO  [billing] job finished job=invoice-sync processed=472
+2024-11-02T05:25:25.067Z DEBUG [worker] acquired lock key=order:610
+2024-11-02T05:26:04.630Z ERROR [worker] E1107 upstream payments timed out after 30000ms
+2024-11-02T05:26:34.815Z INFO  [api] scheduled task started task=cleanup-sessions
+2024-11-02T05:27:11.776Z ERROR [scheduler] E1107 upstream payments timed out after 30000ms
+2024-11-02T05:27:34.430Z INFO  [db] cache hit ratio=0.523
+2024-11-02T05:27:48.184Z INFO  [db] request completed method=GET path=/v1/customers/120 status=200 duration_ms=12
+2024-11-02T05:28:23.764Z ERROR [api] E3001 invoice 384 rejected by ledger: duplicate reference
+2024-11-02T15:33:41.5Z ERROR [api] E1107 short millis
+2024-11-02T05:28:26.369Z INFO  [api] cache hit ratio=0.654
+2024-11-02T05:28:43.312Z WARN  [billing] W2001 slow query took 134ms table=invoices
+2024-11-02T05:29:23.228Z INFO  [scheduler] connection pool stats active=815 idle=4
+2024-11-02T05:29:37.879Z INFO  [scheduler] job finished job=invoice-sync processed=466
+2024-11-02T05:29:51.605Z DEBUG [db] cache miss key=customer:959
+2024-11-02T05:30:31.827Z INFO  [api] request completed method=GET path=/v1/customers/122 status=200 duration_ms=12
+2024-11-02T05:30:47.412Z INFO  [worker] user login ok user_id=530
+2024-11-02T05:30:47.605Z DEBUG [cache] cache miss key=customer:23
+2024-11-02T05:31:31.858Z INFO  [db] request completed method=POST path=/v1/orders status=201 duration_ms=925
+2024-11-02T05:32:12.275Z INFO  [scheduler] request completed method=POST path=/v1/orders status=201 duration_ms=754
+2024-11-02T05:32:46.880Z INFO  [scheduler] scheduled task started task=cleanup-sessions
+2024-11-02T05:32:47.575Z INFO  [api] request completed method=POST path=/v1/orders status=201 duration_ms=950
+2024-11-02T05:33:00.386Z INFO  [db] request completed method=GET path=/v1/customers/946 status=200 duration_ms=12

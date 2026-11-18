@@ -1,0 +1,22 @@
+{
+  "fail_to_pass": [
+    "test_hidden_word_count.py::WordCountTest::test_alternating_word_separators_not_detected_as_a_word",
+    "test_hidden_word_count.py::WordCountTest::test_count_one_of_each_word",
+    "test_hidden_word_count.py::WordCountTest::test_count_one_word",
+    "test_hidden_word_count.py::WordCountTest::test_handles_cramped_lists",
+    "test_hidden_word_count.py::WordCountTest::test_handles_expanded_lists",
+    "test_hidden_word_count.py::WordCountTest::test_ignore_punctuation",
+    "test_hidden_word_count.py::WordCountTest::test_include_numbers",
+    "test_hidden_word_count.py::WordCountTest::test_multiple_apostrophes_ignored",
+    "test_hidden_word_count.py::WordCountTest::test_multiple_occurrences_of_a_word",
+    "test_hidden_word_count.py::WordCountTest::test_multiple_spaces_not_detected_as_a_word",
+    "test_hidden_word_count.py::WordCountTest::test_non_alphanumeric",
+    "test_hidden_word_count.py::WordCountTest::test_normalize_case",
+    "test_hidden_word_count.py::WordCountTest::test_quotation_for_word_with_apostrophe",
+    "test_hidden_word_count.py::WordCountTest::test_substrings_from_the_beginning",
+    "test_hidden_word_count.py::WordCountTest::test_tabs",
+    "test_hidden_word_count.py::WordCountTest::test_with_apostrophes",
+    "test_hidden_word_count.py::WordCountTest::test_with_quotations"
+  ],
+  "pass_to_pass": []
+}

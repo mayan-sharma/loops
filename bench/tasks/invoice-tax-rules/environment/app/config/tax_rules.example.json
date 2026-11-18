@@ -1,0 +1,8 @@
+{
+  "regions": {
+    "DE": {"rate": "19", "reduced_rate": "7", "reduced": ["books", "food"], "exempt": ["medical"]},
+    "FR": {"rate": "20", "reduced_rate": "5.5", "reduced": ["books", "food"]},
+    "IE": {"rate": "23", "reduced_rate": "13.5", "reduced": ["fuel"], "exempt": ["books", "food"]},
+    "US-OR": {"rate": "0"}
+  }
+}

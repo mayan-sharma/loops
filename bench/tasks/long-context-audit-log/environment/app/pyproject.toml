@@ -1,0 +1,11 @@
+[project]
+name = "stockroom"
+version = "1.4.0"
+description = "Inventory for a small warehouse: items, locations and stock, in JSON files"
+requires-python = ">=3.12"
+
+[project.scripts]
+stockroom = "stockroom.cli.main:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,7 @@
+# Task files must be byte-identical on every OS so container images match.
+tasks/** text eol=lf
+*.sh text eol=lf
+*.gz binary
+*.png binary
+*.db binary
+*.sqlite binary

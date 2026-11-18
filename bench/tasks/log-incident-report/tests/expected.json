@@ -1,0 +1,28 @@
+{
+  "fail_to_pass": [
+    "test_hidden_report.py::test_hidden_code_only_in_compressed_rotation",
+    "test_hidden_report.py::test_hidden_counts[E1042-24-2024-11-01T22:48:10.713Z]",
+    "test_hidden_report.py::test_hidden_counts[E1107-12-2024-11-01T23:31:00.962Z]",
+    "test_hidden_report.py::test_hidden_counts[E2210-18-2024-11-01T22:05:52.079Z]",
+    "test_hidden_report.py::test_hidden_counts[E3001-20-2024-11-01T22:47:29.258Z]",
+    "test_hidden_report.py::test_hidden_counts[E3015-6-2024-11-02T00:59:43.174Z]",
+    "test_hidden_report.py::test_hidden_counts[E4040-11-2024-11-01T22:03:17.250Z]",
+    "test_hidden_report.py::test_hidden_counts[E5003-2-2024-11-01T23:40:35.818Z]",
+    "test_hidden_report.py::test_hidden_exact_set_of_codes",
+    "test_hidden_report.py::test_hidden_first_seen[E1042-24-2024-11-01T22:48:10.713Z]",
+    "test_hidden_report.py::test_hidden_first_seen[E1107-12-2024-11-01T23:31:00.962Z]",
+    "test_hidden_report.py::test_hidden_first_seen[E2210-18-2024-11-01T22:05:52.079Z]",
+    "test_hidden_report.py::test_hidden_first_seen[E3001-20-2024-11-01T22:47:29.258Z]",
+    "test_hidden_report.py::test_hidden_first_seen[E3015-6-2024-11-02T00:59:43.174Z]",
+    "test_hidden_report.py::test_hidden_first_seen[E4040-11-2024-11-01T22:03:17.250Z]",
+    "test_hidden_report.py::test_hidden_first_seen[E5003-2-2024-11-01T23:40:35.818Z]",
+    "test_hidden_report.py::test_hidden_out_of_order_line_is_earliest",
+    "test_hidden_report.py::test_hidden_report_exists",
+    "test_hidden_report.py::test_hidden_report_matches_exactly",
+    "test_hidden_report.py::test_hidden_total_errors"
+  ],
+  "pass_to_pass": [
+    "test_hidden_report.py::test_hidden_shape",
+    "test_hidden_report.py::test_hidden_sorted_by_code"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "plans": [
+    {"code": "starter", "name": "Starter", "price_cents": 1900, "included_calls": 10000, "overage_per_1000_cents": 50},
+    {"code": "pro", "name": "Pro", "price_cents": 4900, "included_calls": 50000, "overage_per_1000_cents": 40},
+    {"code": "business", "name": "Business", "price_cents": 9900, "included_calls": 200000, "overage_per_1000_cents": 30}
+  ]
+}

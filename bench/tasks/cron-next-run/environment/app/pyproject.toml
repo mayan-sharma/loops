@@ -1,0 +1,8 @@
+[project]
+name = "cronsched"
+version = "0.3.1"
+description = "Cron expressions and a small job scheduler"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
