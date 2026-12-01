@@ -2,6 +2,8 @@
 name = "loops-core"
 version.workspace = true
 edition.workspace = true
+license.workspace = true
+description = "The engine of loops: model providers, the agent loop, tools and sessions."
 
 [dependencies]
 anyhow.workspace = true

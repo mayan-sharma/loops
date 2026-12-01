@@ -56,7 +56,7 @@ schema_version = "1.4"
 [metadata]
 category = "swe"          # smoke | swe | terminal | debug | long-context
 difficulty = "medium"     # easy | medium | hard
-tier = "full"             # quick (after every section) | full (milestones)
+tier = "full"             # quick (a fast check) | full (the whole set)
 held_out = false          # true: excluded from normal runs, never used while tuning
 source = "authored"       # authored | "exercism/python (MIT)"
 

@@ -5,6 +5,7 @@ resolver = "3"
 [workspace.package]
 edition = "2024"
 version = "0.1.0"
+license = "MIT"
 
 # Shared dependency versions. Crates opt in with `name.workspace = true`.
 [workspace.dependencies]

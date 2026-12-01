@@ -22,8 +22,8 @@ tasks (the Terminal-Bench 2.0 format), so any Harbor agent can run them too.
   compared per task (paired), which removes task difficulty from the comparison.
 - **Held-out set.** Tasks with `held_out = true` are never run while tuning loops, so a
   final score on them is not the result of fitting the harness to the tasks.
-- **Tiers.** `tier = "quick"` tasks (the Exercism smoke set) run after every section;
-  `full` runs everything that is not held out, at milestones.
+- **Tiers.** `tier = "quick"` tasks (the Exercism smoke set) are a fast check after a
+  change; `full` runs everything that is not held out.
 
 ## Tasks
 

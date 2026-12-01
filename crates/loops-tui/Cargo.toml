@@ -2,6 +2,8 @@
 name = "loops-tui"
 version.workspace = true
 edition.workspace = true
+license.workspace = true
+description = "loops: a coding agent for the terminal."
 
 [[bin]]
 name = "loops"
