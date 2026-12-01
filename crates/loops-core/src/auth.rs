@@ -5,7 +5,8 @@
 //! ```
 //!
 //! The file is a flat map from provider name to API key. A key in the
-//! environment ([`ENV_KEY`]) always wins over the file. On Unix the file is
+//! environment ([`ENV_KEY`]) always wins over the file. The one entry that
+//! is not a key is [`REMOTE`], the address of the server `/connect` added. On Unix the file is
 //! created readable by its owner only (mode `0600`); on Windows it inherits
 //! the user profile's permissions. Nothing here ever prints a key: errors and
 //! notices name the file, never what is in it.
@@ -23,6 +24,20 @@ pub const ENV_KEY: &str = "ANTHROPIC_API_KEY";
 
 /// The provider name Anthropic's key is saved under.
 pub const ANTHROPIC: &str = "anthropic";
+
+/// The name the `/connect` server's root URL is saved under.
+pub const REMOTE: &str = "remote";
+
+/// The name the servers found at [`REMOTE`] are saved under: their root URLs,
+/// joined with commas.
+pub const REMOTE_SERVERS: &str = "remote_servers";
+
+/// The name the user's own name for [`REMOTE`] is saved under, if they gave one.
+pub const REMOTE_NAME: &str = "remote_name";
+
+/// The name the id of the model last in use is saved under, to pick it up
+/// again at the next start.
+pub const LAST_MODEL: &str = "last_model";
 
 /// Whether [`ENV_KEY`] holds a key (set and not blank).
 pub fn env_key_set() -> bool {

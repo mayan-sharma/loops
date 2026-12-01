@@ -6,6 +6,10 @@
 //! server's REST API (`GET /api/v0/models`) reports state, because it is
 //! structured and cheap to poll. Chat goes through the OpenAI-compatible
 //! `POST /v1/chat/completions` (see [`crate::chat`]).
+//!
+//! A server at `$LOOPS_BASE_URL` need not be LM Studio. One that speaks only
+//! the OpenAI-compatible API (vLLM, for instance) has no `/api/v0/models`, so
+//! its models are listed from `GET /v1/models` instead and all count as loaded.
 
 use std::{
     process::Stdio,
@@ -49,6 +53,31 @@ const START_TIMEOUT: Duration = Duration::from_secs(15);
 pub const HTTP_TIMEOUT: Duration = Duration::from_secs(10);
 /// How much `lms` output to keep in an error message.
 const ERROR_TAIL_LINES: usize = 20;
+
+/// What kind of server a listing came from, as far as it can be told.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ServerKind {
+    /// Answers LM Studio's own `GET /api/v0/models`.
+    LmStudio,
+    /// An OpenAI-compatible server that also answers Ollama's `GET /api/ps`
+    /// (found out by [`crate::remote`], not here).
+    Ollama,
+    /// An OpenAI-compatible server whose models are `owned_by` vLLM.
+    Vllm,
+    /// Any other OpenAI-compatible server.
+    OpenAi,
+}
+
+impl std::fmt::Display for ServerKind {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(match self {
+            ServerKind::LmStudio => "LM Studio",
+            ServerKind::Ollama => "Ollama",
+            ServerKind::Vllm => "vLLM",
+            ServerKind::OpenAi => "OpenAI-compatible",
+        })
+    }
+}
 
 /// Whether a model is in memory and ready to answer.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize)]
@@ -123,6 +152,58 @@ impl ModelList {
     }
 }
 
+/// Body of `GET /v1/models`, the listing every OpenAI-compatible server has.
+#[derive(Debug, Deserialize)]
+struct OpenAiModelList {
+    data: Vec<OpenAiModel>,
+}
+
+/// One entry of `GET /v1/models`. Only the id is standard.
+#[derive(Debug, Deserialize)]
+struct OpenAiModel {
+    id: String,
+    /// The context window in tokens. A vLLM extension; other servers omit it.
+    max_model_len: Option<u64>,
+    /// Who serves it: `vllm` on vLLM.
+    owned_by: Option<String>,
+}
+
+impl OpenAiModelList {
+    /// vLLM if any entry says so, else some OpenAI-compatible server.
+    fn kind(&self) -> ServerKind {
+        let vllm = |model: &OpenAiModel| model.owned_by.as_deref() == Some("vllm");
+        if self.data.iter().any(vllm) {
+            ServerKind::Vllm
+        } else {
+            ServerKind::OpenAi
+        }
+    }
+}
+
+impl From<OpenAiModelList> for ModelList {
+    /// A server with only this listing serves what it lists, so every entry
+    /// is loaded, and its window is the one it runs with.
+    fn from(list: OpenAiModelList) -> Self {
+        let data = list
+            .data
+            .into_iter()
+            .map(|model| ModelInfo {
+                id: model.id,
+                kind: "llm".to_owned(),
+                arch: None,
+                quantization: None,
+                state: ModelState::Loaded,
+                max_context_length: model.max_model_len,
+                loaded_context_length: model.max_model_len,
+                capabilities: Vec::new(),
+                provider: Provider::default(),
+                max_output_tokens: None,
+            })
+            .collect();
+        Self { data }
+    }
+}
+
 /// Client for one LM Studio server plus the `lms` CLI on PATH.
 #[derive(Debug, Clone)]
 pub struct LmStudio {
@@ -144,6 +225,11 @@ impl LmStudio {
             base_url,
             http: reqwest::Client::new(),
         }
+    }
+
+    /// The server's root URL, without a trailing slash.
+    pub fn base_url(&self) -> &str {
+        &self.base_url
     }
 
     /// Creates a client for `flag`, else `$LOOPS_BASE_URL`, else the default
@@ -200,7 +286,13 @@ impl LmStudio {
 
     /// Chat-capable models (embedding models removed), in the order the API returns.
     pub async fn list_models(&self) -> Result<Vec<ModelInfo>> {
-        Ok(self.fetch_models().await?.into_chat_models())
+        Ok(self.list_models_with_kind().await?.1)
+    }
+
+    /// [`Self::list_models`], plus what kind of server answered.
+    pub async fn list_models_with_kind(&self) -> Result<(ServerKind, Vec<ModelInfo>)> {
+        let (kind, list) = self.fetch_models().await?;
+        Ok((kind, list.into_chat_models()))
     }
 
     /// The first chat model reported as loaded, if any.
@@ -313,19 +405,44 @@ impl LmStudio {
         Ok(())
     }
 
-    /// One call to the models endpoint, all entries included.
-    async fn fetch_models(&self) -> Result<ModelList> {
+    /// One call to the models endpoint, all entries included. A server
+    /// without LM Studio's endpoint (404) is asked for `GET /v1/models`.
+    async fn fetch_models(&self) -> Result<(ServerKind, ModelList)> {
         let url = format!("{}/api/v0/models", self.base_url);
-        self.http
+        let response = self
+            .http
+            .get(&url)
+            .timeout(HTTP_TIMEOUT)
+            .send()
+            .await
+            .with_context(|| format!("GET {url}"))?;
+        if response.status() == reqwest::StatusCode::NOT_FOUND {
+            return self.fetch_openai_models().await;
+        }
+        let list = response
+            .error_for_status()
+            .with_context(|| format!("GET {url}"))?
+            .json::<ModelList>()
+            .await
+            .with_context(|| format!("unexpected response from {url}"))?;
+        Ok((ServerKind::LmStudio, list))
+    }
+
+    /// The models of a server that has only the OpenAI-compatible listing.
+    async fn fetch_openai_models(&self) -> Result<(ServerKind, ModelList)> {
+        let url = format!("{}/v1/models", self.base_url);
+        let list = self
+            .http
             .get(&url)
             .timeout(HTTP_TIMEOUT)
             .send()
             .await
             .and_then(reqwest::Response::error_for_status)
             .with_context(|| format!("GET {url}"))?
-            .json::<ModelList>()
+            .json::<OpenAiModelList>()
             .await
-            .with_context(|| format!("unexpected response from {url}"))
+            .with_context(|| format!("unexpected response from {url}"))?;
+        Ok((list.kind(), list.into()))
     }
 }
 

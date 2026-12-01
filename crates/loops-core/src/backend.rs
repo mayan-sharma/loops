@@ -1,8 +1,9 @@
 //! The seam between a front end and whatever serves models.
 //!
-//! LM Studio ([`crate::lmstudio::LmStudio`]) serves local models and
-//! [`crate::anthropic::Anthropic`] serves Claude; a [`Router`] puts the two
-//! behind one [`ModelBackend`] and sends each call to the provider of the model
+//! LM Studio ([`crate::lmstudio::LmStudio`]) serves local models,
+//! [`crate::anthropic::Anthropic`] serves Claude, and a server added with
+//! `/connect` ([`crate::remote::Remote`]) serves its own; a [`Router`] puts
+//! them behind one [`ModelBackend`] and sends each call to the provider of the model
 //! it names. Front ends hold an `Arc<dyn ModelBackend>`, so tests can swap in a
 //! fake that needs no running server.
 
@@ -23,6 +24,7 @@ use crate::{
     anthropic::Anthropic,
     chat::{ChatDelta, RequestOptions},
     lmstudio::ModelInfo,
+    remote::Remote,
     tools::ToolSpec,
 };
 
@@ -67,11 +69,14 @@ pub enum Provider {
     LmStudio,
     /// The Anthropic Messages API.
     Anthropic,
+    /// The server added with `/connect`.
+    Remote,
 }
 
 impl Provider {
     /// The provider a model id belongs to, judged by its name alone: `claude-…`
-    /// is Anthropic's, anything else LM Studio's. Only a fallback for ids no
+    /// is Anthropic's, anything else LM Studio's (never the `/connect`
+    /// server's, whose models are always listed first). Only a fallback for ids no
     /// listing has reported; a listed [`ModelInfo::provider`] is authoritative.
     pub fn of_model(id: &str) -> Provider {
         if id.starts_with("claude-") {
@@ -87,15 +92,16 @@ impl fmt::Display for Provider {
         f.write_str(match self {
             Provider::LmStudio => "LM Studio",
             Provider::Anthropic => "Anthropic",
+            Provider::Remote => "Remote server",
         })
     }
 }
 
-/// LM Studio and Anthropic behind one [`ModelBackend`].
+/// LM Studio, the `/connect` server and Anthropic behind one [`ModelBackend`].
 ///
-/// Listings are both providers' models, LM Studio's first. Every other call
+/// Listings are every provider's models, in that order. Every other call
 /// goes to the provider of the model it names: the one a listing reported,
-/// else [`Provider::of_model`]. A provider that fails while the other one is
+/// else [`Provider::of_model`]. A provider that fails while another one is
 /// usable does not fail the call; its error is kept as a notice instead, for
 /// the front end to show (see [`Router::take_notices`]).
 pub struct Router {
@@ -103,6 +109,8 @@ pub struct Router {
     anthropic: Arc<Anthropic>,
     /// Where Anthropic's calls go: `anthropic` itself, or a fake in tests.
     remote: Arc<dyn ModelBackend>,
+    /// The `/connect` server; asked, and counted, only while connected.
+    connection: Arc<Remote>,
     /// The provider of every model a listing, start or load reported.
     providers: Mutex<HashMap<String, Provider>>,
     /// Errors of one provider that did not fail the call, oldest first.
@@ -135,6 +143,7 @@ impl Router {
             lmstudio,
             anthropic,
             remote,
+            connection: Arc::default(),
             providers: Mutex::default(),
             notices: Mutex::default(),
         }
@@ -143,6 +152,23 @@ impl Router {
     /// The Anthropic client, for signing in and out.
     pub fn anthropic(&self) -> &Arc<Anthropic> {
         &self.anthropic
+    }
+
+    /// The `/connect` server, for connecting and disconnecting.
+    pub fn connection(&self) -> &Arc<Remote> {
+        &self.connection
+    }
+
+    /// The providers that can serve models without LM Studio right now.
+    fn others_usable(&self) -> Vec<Provider> {
+        let mut usable = Vec::new();
+        if self.connection.connected() {
+            usable.push(Provider::Remote);
+        }
+        if self.anthropic.signed_in() {
+            usable.push(Provider::Anthropic);
+        }
+        usable
     }
 
     /// The notices gathered since the last call, oldest first, e.g.
@@ -175,19 +201,20 @@ impl Router {
         match self.provider_of(id) {
             Provider::LmStudio => self.lmstudio.as_ref(),
             Provider::Anthropic => self.remote.as_ref(),
+            Provider::Remote => self.connection.as_ref(),
         }
     }
 }
 
 /// Locks `mutex`, ignoring poisoning: what it guards is never left half-written.
-fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
+pub(crate) fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
     mutex.lock().unwrap_or_else(PoisonError::into_inner)
 }
 
 impl ModelBackend for Router {
-    /// Starts LM Studio. When that fails while Anthropic is signed in, the
-    /// error becomes a notice and nothing is loaded; it fails only when no
-    /// provider is usable.
+    /// Starts LM Studio. When that fails while another provider is usable
+    /// (Anthropic signed in, or a server connected), the error becomes a
+    /// notice and nothing is loaded; it fails only when no provider is usable.
     fn start(&self) -> BoxFuture<'_, Result<Option<ModelInfo>>> {
         Box::pin(async move {
             match self.lmstudio.start().await {
@@ -195,54 +222,83 @@ impl ModelBackend for Router {
                     self.remember(model.iter());
                     Ok(model)
                 }
-                Err(err) if self.anthropic.signed_in() => {
+                Err(err) => {
+                    let others: Vec<String> = self
+                        .others_usable()
+                        .iter()
+                        .map(Provider::to_string)
+                        .collect();
+                    if others.is_empty() {
+                        return Err(err);
+                    }
                     self.notice(format!(
                         "{}: {err:#}; {} models are available",
                         Provider::LmStudio,
-                        Provider::Anthropic
+                        others.join(" and ")
                     ));
                     Ok(None)
                 }
-                Err(err) => Err(err),
             }
         })
     }
 
-    /// Both providers' models, LM Studio's first. A provider that fails
-    /// leaves a notice; the call fails only when no usable provider answered.
-    /// Anthropic is asked, and counts, only while signed in.
+    /// Every provider's models: LM Studio's, the connected server's, then
+    /// Anthropic's. A provider that fails leaves a notice; the call fails
+    /// only when no provider answered. The server is asked, and counts, only
+    /// while connected, and Anthropic only while signed in.
     fn list_models(&self) -> BoxFuture<'_, Result<Vec<ModelInfo>>> {
         Box::pin(async move {
-            let signed_in = self.anthropic.signed_in();
-            let (local, remote) = tokio::join!(self.lmstudio.list_models(), async {
-                if signed_in {
-                    self.remote.list_models().await
-                } else {
-                    Ok(Vec::new())
+            let (local, connected, remote) = tokio::join!(
+                self.lmstudio.list_models(),
+                async {
+                    match self.connection.connected() {
+                        true => Some(self.connection.list_models().await),
+                        false => None,
+                    }
+                },
+                async {
+                    match self.anthropic.signed_in() {
+                        true => Some(self.remote.list_models().await),
+                        false => None,
+                    }
                 }
-            });
-            let models = match (local, remote) {
-                (Ok(mut local), Ok(remote)) => {
-                    local.extend(remote);
-                    local
+            );
+            let answers = [
+                (Provider::LmStudio, Some(local)),
+                (Provider::Remote, connected),
+                (Provider::Anthropic, remote),
+            ];
+            let asked = answers
+                .iter()
+                .filter(|(_, answer)| answer.is_some())
+                .count();
+            let mut models = Vec::new();
+            let mut errors = Vec::new();
+            for (provider, answer) in answers {
+                match answer {
+                    Some(Ok(listed)) => models.extend(listed),
+                    Some(Err(err)) => errors.push((provider, err)),
+                    None => {}
                 }
-                (Ok(local), Err(err)) => {
-                    self.notice(format!("{}: {err:#}", Provider::Anthropic));
-                    local
+            }
+            if errors.len() == asked {
+                // LM Studio alone keeps its error as it is.
+                if asked == 1 {
+                    return Err(errors.remove(0).1);
                 }
-                (Err(err), Ok(remote)) if signed_in => {
-                    self.notice(format!("{}: {err:#}", Provider::LmStudio));
-                    remote
-                }
-                (Err(err), Ok(_)) => return Err(err),
-                (Err(local), Err(remote)) => {
-                    return Err(anyhow!(
-                        "{}: {local:#}; {}: {remote:#}",
-                        Provider::LmStudio,
-                        Provider::Anthropic
-                    ));
-                }
-            };
+                let all: Vec<String> = errors
+                    .iter()
+                    .map(|(provider, err)| format!("{provider}: {err:#}"))
+                    .collect();
+                return Err(anyhow!(all.join("; ")));
+            }
+            for (provider, err) in errors {
+                self.notice(match provider {
+                    // Its error already names the machine.
+                    Provider::Remote => format!("{err:#}"),
+                    _ => format!("{provider}: {err:#}"),
+                });
+            }
             self.remember(&models);
             Ok(models)
         })

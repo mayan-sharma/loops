@@ -15,6 +15,7 @@ pub mod auth;
 pub mod backend;
 pub mod chat;
 pub mod lmstudio;
+pub mod remote;
 pub mod session;
 pub mod tools;
 

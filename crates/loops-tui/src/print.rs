@@ -40,7 +40,8 @@ use crate::app::describe_instructions;
 
 /// What `--help` prints.
 pub const USAGE: &str = "\
-loops: a coding agent for models served by LM Studio.
+loops: a coding agent for the terminal, on local models, models served on
+another machine, or Claude.
 
 Usage:
   loops [--resume [id]]          start the interactive TUI
@@ -379,6 +380,16 @@ pub async fn run(args: PrintArgs) -> Result<u8> {
     ));
     let lmstudio = LmStudio::from_env(args.base_url.as_deref());
     let router = Arc::new(Router::new(Arc::new(lmstudio), anthropic));
+    // The machine `/connect` saved, if any.
+    if let Some(url) = credentials.get(auth::REMOTE)
+        && let Err(err) = router.connection().connect(
+            url,
+            credentials.get(auth::REMOTE_SERVERS).unwrap_or(""),
+            credentials.get(auth::REMOTE_NAME),
+        )
+    {
+        eprintln!("loops: saved server ignored: {err}");
+    }
     let picked = pick_model(router.as_ref(), args.model.as_deref()).await;
     // E.g. LM Studio being down while Claude is usable.
     for notice in router.take_notices() {

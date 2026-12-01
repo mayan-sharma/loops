@@ -123,6 +123,8 @@ struct Choice {
 struct Delta {
     content: Option<String>,
     reasoning_content: Option<String>,
+    /// The same thinking under the name newer vLLM servers use.
+    reasoning: Option<String>,
     #[serde(default)]
     tool_calls: Vec<ToolCallFragment>,
 }
@@ -166,7 +168,8 @@ pub fn parse_chunk(payload: &str) -> Result<Vec<ChatDelta>> {
     let mut deltas = Vec::new();
     for choice in chunk.choices {
         let non_empty = |s: &String| !s.is_empty();
-        if let Some(text) = choice.delta.reasoning_content.filter(non_empty) {
+        let reasoning = choice.delta.reasoning_content.filter(non_empty);
+        if let Some(text) = reasoning.or(choice.delta.reasoning.filter(non_empty)) {
             deltas.push(ChatDelta::Reasoning(text));
         }
         if let Some(text) = choice.delta.content.filter(non_empty) {

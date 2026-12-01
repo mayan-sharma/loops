@@ -56,8 +56,8 @@
 //! included) as soon as it is submitted. `/logout` removes the saved key. A key in the
 //! environment takes precedence, so both refuse while one is set.
 //!
-//! Because `update` takes plain values and touches no terminal, it can be unit
-//! tested by feeding it synthetic key events (see the tests at the bottom).
+//! `update` takes plain values and touches no terminal, so it can be driven
+//! by synthetic key events.
 
 use std::{
     collections::{HashMap, HashSet},
@@ -75,10 +75,11 @@ use loops_core::{
         Agent, AgentEvent, CompactReport, Decision, INSTRUCTIONS_FILE, Instructions, TurnOptions,
     },
     anthropic::HTTP_TIMEOUT,
-    auth::{self, ANTHROPIC, Credentials},
+    auth::{self, ANTHROPIC, Credentials, LAST_MODEL, REMOTE, REMOTE_NAME, REMOTE_SERVERS},
     backend::{Provider, Router},
     chat::Thinking,
     lmstudio::{ModelInfo, ModelState},
+    remote::{self, Address, Remote},
     session::{Session, SessionStore, SessionSummary, title_from, unix_now},
 };
 use ratatui::style::{Modifier, Style};
@@ -128,6 +129,17 @@ pub enum AppEvent {
         /// The key's last four characters once it worked and was saved, or
         /// the error formatted for display.
         result: Result<String, String>,
+    },
+    /// A `/connect` address check finished. `id` matches
+    /// [`LoginStep::Address`]'s, so the result of a check abandoned with Esc
+    /// can be told apart and dropped.
+    ConnectResult {
+        /// Which check this is.
+        id: u64,
+        /// The address and what was found there (see
+        /// [`remote::Discovery::summary`]), once a server answered and the
+        /// address was saved, or the error formatted for display.
+        result: Result<(String, String), String>,
     },
 }
 
@@ -187,6 +199,9 @@ pub enum ModelEvent {
     Unloaded(String),
     /// `/unload` failed; the model is presumably still loaded.
     UnloadFailed(String),
+    /// The model last in use was looked for (see [`App::spawn_restore`]):
+    /// its entry if it can be used again without loading anything here.
+    Restored(Option<ModelInfo>),
 }
 
 /// What the status bar reports about the model.
@@ -246,11 +261,13 @@ pub enum Mode {
         /// Highlighted row, an index into [`PermissionOption::ALL`].
         selected: usize,
     },
-    /// `/login`: choosing a provider, then typing its key.
+    /// `/login`: choosing a provider, then typing its key. Also `/connect`:
+    /// typing the server's address.
     Login(LoginStep),
 }
 
-/// Where `/login` is. The key being typed lives only in the input box (masked).
+/// Where `/login` or `/connect` is. The key being typed lives only in the
+/// input box (masked); an address is typed in the open.
 #[derive(Debug, Clone)]
 pub enum LoginStep {
     /// The provider list is open; `selected` indexes [`LOGIN_PROVIDERS`].
@@ -265,6 +282,14 @@ pub enum LoginStep {
         /// Stops the check in flight, if one is.
         abort: Option<AbortHandle>,
     },
+    /// `/connect`: the input box takes the server's address. `id` numbers
+    /// the next or running check.
+    Address {
+        /// Matches [`AppEvent::ConnectResult`]'s `id`; other results are stale.
+        id: u64,
+        /// Stops the check in flight, if one is.
+        abort: Option<AbortHandle>,
+    },
 }
 
 /// Steps are equal when they show the same thing: the same row, or the same
@@ -273,7 +298,8 @@ impl PartialEq for LoginStep {
     fn eq(&self, other: &Self) -> bool {
         match (self, other) {
             (Self::Provider { selected: a }, Self::Provider { selected: b }) => a == b,
-            (Self::Key { id: a, abort: x }, Self::Key { id: b, abort: y }) => {
+            (Self::Key { id: a, abort: x }, Self::Key { id: b, abort: y })
+            | (Self::Address { id: a, abort: x }, Self::Address { id: b, abort: y }) => {
                 a == b && x.is_some() == y.is_some()
             }
             _ => false,
@@ -313,7 +339,7 @@ impl PermissionOption {
 }
 
 /// Text pushed into the transcript by `/help`.
-const HELP_TEXT: &str = "commands:\n  /help             show this list\n  /model            pick a model (LM Studio, or Claude after /login)\n  /unload           unload the current model\n  /login            sign in to a provider (Anthropic)\n  /logout           remove the saved Anthropic key\n  /clear            start a new session; the old one stays saved\n  /new              start a new session (same as /clear)\n  /sessions         list this directory's sessions and resume one\n  /context          tokens used and left in the model's window\n  /compact          summarise the chat so far to free the window\n  /think [level]    how much the model thinks: off, low, medium, high, default\n  /max-tokens [n]   cap each reply at n tokens (off for no cap)\n  /quit (or /exit)  exit (also Ctrl+C or Ctrl+D)\nkeys:\n  Esc               cancel the running turn\n  Ctrl+O            show full command output (toggle)\n  PageUp/PageDown/End  scroll the transcript\n  ↑/↓ + Enter       answer a permission prompt (1/2/3 also work)\ntools the model can use (inside this directory):\n  read_file, list_files         read only; never ask\n  edit_file, write_file, bash   change things; ask first\n  \"don't ask again\" for bash is per exact command\n  AGENTS.md in the working directory is read at start and sent to the model";
+const HELP_TEXT: &str = "commands:\n  /help             show this list\n  /model            pick a model: local, on a connected machine, or Claude\n  /unload           unload the current model\n  /login            sign in to a provider (Anthropic)\n  /logout           remove the saved Anthropic key\n  /connect [ip]     use models on another machine (vLLM, Ollama, LM Studio)\n                    add a name to label it: /connect 10.0.0.5 spark\n  /disconnect       forget that machine\n  /clear            start a new session; the old one stays saved\n  /new              start a new session (same as /clear)\n  /sessions         list this directory's sessions and resume one\n  /context          tokens used and left in the model's window\n  /compact          summarise the chat so far to free the window\n  /think [level]    how much the model thinks: off, low, medium, high, default\n  /max-tokens [n]   cap each reply at n tokens (off for no cap)\n  /quit (or /exit)  exit (also Ctrl+C or Ctrl+D)\nkeys:\n  Esc               cancel the running turn\n  Ctrl+O            show full command output (toggle)\n  PageUp/PageDown/End  scroll the transcript\n  ↑/↓ + Enter       answer a permission prompt (1/2/3 also work)\ntools the model can use (inside this directory):\n  read_file, list_files         read only; never ask\n  edit_file, write_file, bash   change things; ask first\n  \"don't ask again\" for bash is per exact command\n  AGENTS.md in the working directory is read at start and sent to the model";
 
 /// Said when something must wait for the current turn (or `/compact`).
 const BUSY_TEXT: &str = "a turn is running; wait for it or press Esc to cancel";
@@ -333,6 +359,14 @@ const NO_PROVIDERS_TEXT: &str = "no providers configured";
 
 /// Said instead of sending a message that is an API key.
 const KEY_IN_CHAT_TEXT: &str = "that looks like an API key; use /login";
+
+/// The input box's placeholder while it takes an address and no server is
+/// connected.
+const ADDRESS_PLACEHOLDER: &str =
+    "IP or hostname, then an optional name (10.0.0.5 spark) · Esc to cancel";
+
+/// Said by `/disconnect` when there is nothing to forget.
+const NOT_CONNECTED_TEXT: &str = "no server connected; use /connect";
 
 /// The input box's placeholder while it takes a key and none is set.
 const KEY_PLACEHOLDER: &str = "paste your key · Enter to check · Esc to cancel";
@@ -577,6 +611,7 @@ impl App {
             AppEvent::Compacted { turn, result } => self.on_compacted(turn, result),
             AppEvent::Say(text) => self.say(text),
             AppEvent::LoginResult { id, result } => self.on_login_result(id, result),
+            AppEvent::ConnectResult { id, result } => self.on_connect_result(id, result),
             // Nothing to change: the main loop redraws after every event.
             AppEvent::Resize => {}
         }
@@ -601,7 +636,9 @@ impl App {
             Mode::Confirm { .. } => self.on_confirm_key(key.code),
             Mode::Permission { .. } => self.on_permission_key(key.code),
             Mode::Login(LoginStep::Provider { .. }) => self.on_login_provider_key(key.code),
-            Mode::Login(LoginStep::Key { .. }) => self.on_login_key(key),
+            Mode::Login(LoginStep::Key { .. } | LoginStep::Address { .. }) => {
+                self.on_login_key(key);
+            }
         }
     }
 
@@ -663,7 +700,9 @@ impl App {
         drawn * 2
     }
 
-    /// Keys while the model list is open.
+    /// Keys while the model list is open. Enter uses the highlighted model
+    /// straight away, unless that means loading a local model into memory,
+    /// which is asked about first.
     fn on_picker_key(&mut self, code: KeyCode) {
         let Mode::Picker { models, selected } = &mut self.mode else {
             return;
@@ -676,13 +715,50 @@ impl App {
                 }
             }
             KeyCode::Enter => {
-                let models = std::mem::take(models);
+                let mut models = std::mem::take(models);
                 let selected = *selected;
-                self.mode = Mode::Confirm { models, selected };
+                let chosen = &models[selected];
+                // A remote model runs where it is served; nothing loads here.
+                let loads_here =
+                    chosen.provider == Provider::LmStudio && chosen.state != ModelState::Loaded;
+                if loads_here {
+                    self.mode = Mode::Confirm { models, selected };
+                } else {
+                    self.mode = Mode::Normal;
+                    self.use_model(models.swap_remove(selected));
+                }
             }
             KeyCode::Esc => self.mode = Mode::Normal,
             _ => {}
         }
+    }
+
+    /// Makes `model`, which needs no loading, the one turns are sent to, and
+    /// says so (or that it already was).
+    fn use_model(&mut self, model: ModelInfo) {
+        let in_use = matches!(&self.model_status, ModelStatus::Ready(id) if *id == model.id);
+        let place = match model.provider {
+            Provider::Remote => self.server_of(&model.id),
+            _ => None,
+        };
+        self.say(match (in_use, place) {
+            (true, _) => format!("already using {}", model.id),
+            (false, Some(place)) => format!("using {} on {place}", model.id),
+            (false, None) => format!("using {}", model.id),
+        });
+        let chat_only = self
+            .router
+            .as_ref()
+            .is_some_and(|router| router.connection().lacks_tools(&model.id));
+        if model.provider == Provider::Remote && chat_only {
+            self.say(format!(
+                "{} cannot call tools: it can chat, but not read files, edit them or run commands",
+                model.id
+            ));
+        }
+        self.remember_model(&model.id);
+        self.context_length = model.context_length();
+        self.model_status = ModelStatus::Ready(model.id);
     }
 
     /// Keys while the session list is open: Up/Down move, Enter resumes the
@@ -715,21 +791,12 @@ impl App {
         };
         match code {
             KeyCode::Char('y' | 'Y') => {
-                let chosen = &models[*selected];
-                let id = chosen.id.clone();
-                let already_loaded = chosen.state == ModelState::Loaded;
-                let context_length = chosen.context_length();
+                // Only a local model that is not in memory gets here (see
+                // `on_picker_key`), so this always loads.
+                let id = models[*selected].id.clone();
                 self.mode = Mode::Normal;
-                // `lms load` on a loaded model starts a second copy in memory
-                // (`<id>:2`), so a loaded model is reported, not reloaded.
-                if already_loaded {
-                    self.say(format!("already loaded: {id}"));
-                    self.context_length = context_length;
-                    self.model_status = ModelStatus::Ready(id);
-                } else {
-                    self.model_status = ModelStatus::Loading(id.clone());
-                    self.spawn_load(id);
-                }
+                self.model_status = ModelStatus::Loading(id.clone());
+                self.spawn_load(id);
             }
             KeyCode::Char('n' | 'N') | KeyCode::Esc => {
                 let models = std::mem::take(models);
@@ -827,16 +894,258 @@ impl App {
         }
     }
 
-    /// Keys while the input box takes a key: Enter checks it, Esc gives up,
-    /// everything else edits the (masked) box as in normal typing.
+    /// Keys while the input box takes a key or an address: Enter checks it,
+    /// Esc gives up, everything else edits the box as in normal typing.
     fn on_login_key(&mut self, key: KeyEvent) {
+        let address = matches!(self.mode, Mode::Login(LoginStep::Address { .. }));
+        // While an address is being checked the box takes nothing: only Esc,
+        // which gives up, does anything.
+        if self.connecting() && key.code != KeyCode::Esc {
+            return;
+        }
         match key.code {
+            KeyCode::Enter if address => self.submit_address(),
             KeyCode::Enter => self.submit_key(),
             KeyCode::Esc => {
+                let was_connecting = self.connecting();
                 self.end_login();
-                self.restore_saved_key();
+                // An address check changes nothing until it succeeds.
+                if !address {
+                    self.restore_saved_key();
+                }
+                if was_connecting {
+                    self.say("connect cancelled");
+                }
             }
             _ => self.on_input_key(key),
+        }
+    }
+
+    /// True while `/connect` waits for the machine to answer.
+    pub fn connecting(&self) -> bool {
+        matches!(
+            self.mode,
+            Mode::Login(LoginStep::Address { abort: Some(_), .. })
+        )
+    }
+
+    /// Shows or hides the input box's cursor; hidden while it takes nothing.
+    fn show_cursor(&mut self, shown: bool) {
+        let style = if shown {
+            Style::new().add_modifier(Modifier::REVERSED)
+        } else {
+            Style::default()
+        };
+        self.input.set_cursor_style(style);
+    }
+
+    /// `/connect [address [name]]`: asks for the address of a machine that
+    /// serves models in the input box, or checks `address` straight away
+    /// when it is given. `name`, if given, is what the model list calls it.
+    fn connect(&mut self, address: Option<&str>) {
+        if self.router.is_none() {
+            self.say(NO_PROVIDERS_TEXT);
+            return;
+        }
+        let id = self.next_turn;
+        self.next_turn += 1;
+        self.mode = Mode::Login(LoginStep::Address { id, abort: None });
+        self.wipe_input();
+        self.input.set_placeholder_text(self.address_placeholder());
+        if let Some(address) = address {
+            self.check_address(address);
+        }
+    }
+
+    /// Enter on the address step: checks the address in the box and empties
+    /// the box. A blank box does nothing.
+    fn submit_address(&mut self) {
+        let text = self.input.lines().concat();
+        let address = text.trim().to_owned();
+        if address.is_empty() {
+            return;
+        }
+        self.wipe_input();
+        self.check_address(&address);
+    }
+
+    /// Starts checking the address `typed` begins with (see
+    /// [`Self::spawn_address_check`]), or says why it is not one. Whatever
+    /// follows the address is the machine's name. The address step stays
+    /// open either way.
+    fn check_address(&mut self, typed: &str) {
+        let Some(router) = &self.router else {
+            return;
+        };
+        let connection = Arc::clone(router.connection());
+        let (address, name) = match typed.trim().split_once(char::is_whitespace) {
+            Some((address, name)) => (address, Some(name.trim().to_owned())),
+            None => (typed.trim(), None),
+        };
+        let name = name.filter(|name| !name.is_empty());
+        let address = match Address::parse(address) {
+            Ok(address) => address,
+            Err(err) => {
+                self.say(format!("error: {err}"));
+                return;
+            }
+        };
+        self.say(format!("looking for model servers at {address}…"));
+        self.scroll_up = 0;
+        // The box is closed to typing until the answer comes (see
+        // `on_login_key`), and says so.
+        self.input
+            .set_placeholder_text(format!("connecting to {address}… · Esc to cancel"));
+        self.show_cursor(false);
+        let id = self.next_turn;
+        self.next_turn += 1;
+        let abort = self.spawn_address_check(id, connection, address, name);
+        if let Mode::Login(LoginStep::Address {
+            id: step_id,
+            abort: step_abort,
+        }) = &mut self.mode
+        {
+            if let Some(old) = step_abort.replace(abort) {
+                old.abort();
+            }
+            *step_id = id;
+        }
+    }
+
+    /// Looks for model servers at `address` in the background (see
+    /// [`remote::discover`]). If one answers, the address is saved and
+    /// connected; until then nothing changes. The result arrives as
+    /// [`AppEvent::ConnectResult`].
+    fn spawn_address_check(
+        &self,
+        id: u64,
+        connection: Arc<Remote>,
+        address: Address,
+        name: Option<String>,
+    ) -> AbortHandle {
+        let creds_path = self.creds_path.clone();
+        let events = self.events.clone();
+        let task = tokio::spawn(async move {
+            let found = remote::discover(&address).await;
+            let result = found.map_err(|err| format!("{err:#}")).and_then(|found| {
+                let mut credentials = load_credentials(creds_path.as_deref());
+                credentials.set(REMOTE, address.to_string());
+                credentials.set(REMOTE_SERVERS, found.server_list());
+                match &name {
+                    Some(name) => credentials.set(REMOTE_NAME, name.clone()),
+                    None => drop(credentials.remove(REMOTE_NAME)),
+                }
+                credentials
+                    .save()
+                    .map_err(|err| format!("a server answers but could not be saved: {err}"))?;
+                let label = match &name {
+                    Some(name) => format!("{name} ({address})"),
+                    None => address.to_string(),
+                };
+                let shown = (label, found.summary());
+                connection.connect_to(address, &found, name);
+                Ok(shown)
+            });
+            // A send error means the app has quit; nobody is left to tell.
+            let _ = events.send(AppEvent::ConnectResult { id, result }).await;
+        });
+        task.abort_handle()
+    }
+
+    /// Applies the result of an address check; results of any check but the
+    /// running one are dropped. On success `/connect` ends and the model list
+    /// opens, the server's models in it; on failure it says why and waits
+    /// for another address.
+    fn on_connect_result(&mut self, id: u64, result: Result<(String, String), String>) {
+        let Mode::Login(LoginStep::Address { id: step_id, abort }) = &mut self.mode else {
+            return;
+        };
+        if *step_id != id {
+            return;
+        }
+        *abort = None;
+        match result {
+            Ok((address, found)) => {
+                self.end_login();
+                self.say(format!("connected to {address} · {found}"));
+                self.spawn_list();
+            }
+            Err(err) => {
+                // Open to typing again, for another address.
+                self.input.set_placeholder_text(self.address_placeholder());
+                self.show_cursor(true);
+                self.say(format!("error: {err}"));
+            }
+        }
+    }
+
+    /// The address step's placeholder: how to enter one, or which is in use.
+    fn address_placeholder(&self) -> String {
+        let label = self.router.as_ref().and_then(|r| r.connection().label());
+        match label {
+            Some(label) => format!("connected to {label} · type a new address to replace"),
+            None => ADDRESS_PLACEHOLDER.to_owned(),
+        }
+    }
+
+    /// What kind of server on the connected machine runs `id`: `vLLM`,
+    /// `Ollama`, `LM Studio`.
+    pub fn server_kind(&self, id: &str) -> Option<String> {
+        let kind = self.router.as_ref()?.connection().kind_of(id)?;
+        Some(kind.to_string())
+    }
+
+    /// [`Self::server_of`], for a model the connected machine serves; `None`
+    /// for a local or Claude model.
+    pub fn server_of_listed(&self, id: &str) -> Option<String> {
+        let router = self.router.as_ref()?;
+        (router.provider_of(id) == Provider::Remote)
+            .then(|| router.connection().place_of(id))
+            .flatten()
+    }
+
+    /// Whether `id` is a model on the connected machine that cannot call
+    /// tools, so only chats.
+    pub fn chat_only(&self, id: &str) -> bool {
+        let router = self.router.as_ref();
+        router.is_some_and(|router| router.connection().lacks_tools(id))
+    }
+
+    /// Where on the connected machine `id` runs (`10.0.0.5:8001`, or
+    /// `spark:8001` if the machine was named), if a machine is connected.
+    pub fn server_of(&self, id: &str) -> Option<String> {
+        self.router.as_ref()?.connection().place_of(id)
+    }
+
+    /// `/disconnect`: forgets the saved server. A model of its in use goes too.
+    fn disconnect(&mut self) {
+        let Some(router) = self.router.clone() else {
+            self.say(NO_PROVIDERS_TEXT);
+            return;
+        };
+        let Some(url) = router.connection().label() else {
+            self.say(NOT_CONNECTED_TEXT);
+            return;
+        };
+        let mut credentials = load_credentials(self.creds_path.as_deref());
+        credentials.remove(REMOTE_SERVERS);
+        credentials.remove(REMOTE_NAME);
+        let saved = match credentials.remove(REMOTE) {
+            true => credentials.save(),
+            false => Ok(()),
+        };
+        router.connection().disconnect();
+        if let Some(id) = self.loaded_model()
+            && router.provider_of(id) == Provider::Remote
+        {
+            self.model_status = ModelStatus::NoModel;
+            self.context_length = None;
+        }
+        match saved {
+            Ok(()) => self.say(format!("disconnected from {url}")),
+            Err(err) => self.say(format!(
+                "disconnected from {url} for this run; the saved address could not be removed: {err}"
+            )),
         }
     }
 
@@ -946,9 +1255,14 @@ impl App {
     /// Leaves `/login`: stops any check, empties and unmasks the box, and
     /// goes back to normal typing.
     fn end_login(&mut self) {
-        if let Mode::Login(LoginStep::Key {
-            abort: Some(abort), ..
-        }) = &self.mode
+        if let Mode::Login(
+            LoginStep::Key {
+                abort: Some(abort), ..
+            }
+            | LoginStep::Address {
+                abort: Some(abort), ..
+            },
+        ) = &self.mode
         {
             abort.abort();
         }
@@ -956,6 +1270,7 @@ impl App {
         self.wipe_input();
         self.input.clear_mask_char();
         self.input.set_placeholder_text(PLACEHOLDER);
+        self.show_cursor(true);
     }
 
     /// After a check was abandoned: signs Anthropic in with the saved key
@@ -1021,9 +1336,6 @@ impl App {
     fn creds_file(&self) -> Option<PathBuf> {
         if self.creds_path.is_some() {
             return self.creds_path.clone();
-        }
-        if cfg!(test) {
-            return None;
         }
         Credentials::path()
     }
@@ -1127,6 +1439,9 @@ impl App {
         let mut words = command.split_whitespace();
         let name = words.next().unwrap_or("");
         let arg = words.next();
+        // Everything after the command, for one that takes more than a word.
+        let rest = command.trim_start().strip_prefix(name).map(str::trim);
+        let rest = rest.filter(|rest| !rest.is_empty());
         match name {
             "quit" | "exit" => self.quit(),
             "help" => self.say(HELP_TEXT),
@@ -1136,12 +1451,15 @@ impl App {
             "think" => self.think(arg),
             "max-tokens" => self.max_tokens(arg),
             "model" | "unload" | "clear" | "new" | "compact" | "sessions" | "login" | "logout"
+            | "connect" | "disconnect"
                 if self.busy() =>
             {
                 self.say(BUSY_TEXT);
             }
             "login" => self.login(),
             "logout" => self.logout(),
+            "connect" => self.connect(rest),
+            "disconnect" => self.disconnect(),
             "model" if self.is_unloading() => self.say(UNLOADING_TEXT),
             "model" => self.spawn_list(),
             "unload" => self.unload(),
@@ -1255,6 +1573,12 @@ impl App {
             &self.session_title
         };
         self.say(format!("resumed \"{title}\" ({count} messages)"));
+        // With no model in use, go back to the one this session ran on.
+        if self.model_status == ModelStatus::NoModel
+            && let Some(id) = self.session_model.clone()
+        {
+            self.spawn_restore(id);
+        }
     }
 
     /// Writes the current session to the store. Does nothing when sessions
@@ -1553,7 +1877,10 @@ impl App {
     fn on_model(&mut self, event: ModelEvent) {
         if matches!(
             event,
-            ModelEvent::ServerReady(_) | ModelEvent::ModelsListed(_) | ModelEvent::ListFailed(_)
+            ModelEvent::ServerReady(_)
+                | ModelEvent::ModelsListed(_)
+                | ModelEvent::ListFailed(_)
+                | ModelEvent::Restored(_)
         ) {
             self.say_notices();
         }
@@ -1565,7 +1892,18 @@ impl App {
             ModelEvent::ServerReady(None) => {
                 self.context_length = None;
                 self.model_status = ModelStatus::NoModel;
+                // Nothing is loaded here; the model in use last time may
+                // still be there to use (one on another machine, say).
+                let last = load_credentials(self.creds_path.as_deref());
+                if let Some(id) = last.get(LAST_MODEL) {
+                    self.spawn_restore(id.to_owned());
+                }
             }
+            // Picked up only if nothing was chosen while it was looked for.
+            ModelEvent::Restored(Some(model)) if self.model_status == ModelStatus::NoModel => {
+                self.use_model(model);
+            }
+            ModelEvent::Restored(_) => {}
             // Asked for before the turn started; loading now would pull the model away.
             ModelEvent::ModelsListed(_) if self.busy() => self.say(BUSY_TEXT),
             // Asked for before `/unload`; a load now would race it.
@@ -1577,16 +1915,20 @@ impl App {
                 self.say("no chat models found in LM Studio");
             }
             ModelEvent::ModelsListed(models) => {
-                // Start on the loaded model so Enter on it is a no-op reload, not a surprise.
+                // Start on the model in use, else on one in memory, so Enter
+                // straight away changes nothing.
+                let in_use = self.loaded_model();
                 let selected = models
                     .iter()
-                    .position(|m| m.state == ModelState::Loaded)
+                    .position(|m| Some(m.id.as_str()) == in_use)
+                    .or_else(|| models.iter().position(|m| m.state == ModelState::Loaded))
                     .unwrap_or(0);
                 self.mode = Mode::Picker { models, selected };
             }
             // `usage` stays: the conversation is the same, only the window changes.
             ModelEvent::Loaded(model) => {
                 self.say(format!("loaded {}", model.id));
+                self.remember_model(&model.id);
                 self.context_length = model.context_length();
                 self.model_status = ModelStatus::Ready(model.id);
             }
@@ -1800,6 +2142,31 @@ impl App {
         self.say(format!("error: {err}"));
     }
 
+    /// Looks for `id`, a model in use before, among the backend's models; the
+    /// answer arrives as `Restored`. It is offered back only if using it
+    /// loads nothing here: a model on another machine or Claude, or a local
+    /// one still in memory.
+    fn spawn_restore(&self, id: String) {
+        let backend = Arc::clone(&self.agent.backend);
+        self.spawn(async move {
+            let models = backend.list_models().await.unwrap_or_default();
+            let ready = |m: &ModelInfo| {
+                m.id == id && (m.provider != Provider::LmStudio || m.state == ModelState::Loaded)
+            };
+            ModelEvent::Restored(models.into_iter().find(ready))
+        });
+    }
+
+    /// Saves `id` as the model in use, for the next start to pick up. Not
+    /// being able to save it only costs that convenience, so errors pass.
+    fn remember_model(&self, id: &str) {
+        let mut saved = load_credentials(self.creds_path.as_deref());
+        if saved.get(LAST_MODEL) != Some(id) {
+            saved.set(LAST_MODEL, id);
+            let _ = saved.save();
+        }
+    }
+
     /// Asks the backend for its models; the answer arrives as `ModelsListed`.
     fn spawn_list(&self) {
         let backend = Arc::clone(&self.agent.backend);
@@ -1938,13 +2305,10 @@ fn key_tail(key: &str) -> String {
     chars[chars.len().saturating_sub(4)..].iter().collect()
 }
 
-/// The keys saved at `path`, else at `~/.loops/auth.json`. A test build
-/// without `path` gets an empty set that cannot be saved, so no test ever
-/// touches the real file.
+/// The keys saved at `path`, else at `~/.loops/auth.json`.
 fn load_credentials(path: Option<&Path>) -> Credentials {
     match path {
         Some(path) => Credentials::load_from(path.to_owned()).0,
-        None if cfg!(test) => Credentials::default(),
         None => Credentials::load(),
     }
 }

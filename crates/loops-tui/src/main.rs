@@ -102,6 +102,19 @@ async fn run(mut terminal: DefaultTerminal, resume: Option<print::Resume>) -> Re
     // `$LOOPS_BASE_URL` points at a server elsewhere, e.g. from a container.
     let lmstudio = LmStudio::from_env(None);
     let router = Arc::new(Router::new(Arc::new(lmstudio), anthropic));
+    // The machine `/connect` saved, if any.
+    if let Some(url) = credentials.get(auth::REMOTE)
+        && let Err(err) = router.connection().connect(
+            url,
+            credentials.get(auth::REMOTE_SERVERS).unwrap_or(""),
+            credentials.get(auth::REMOTE_NAME),
+        )
+    {
+        // The receiver is right here, so the send cannot fail.
+        let _ = tx
+            .send(AppEvent::Say(format!("saved server ignored: {err}")))
+            .await;
+    }
     let backend: Arc<dyn ModelBackend> = router.clone();
     if let Some(notice) = notice {
         // The receiver is right here, so the send cannot fail.

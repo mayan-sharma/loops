@@ -11,6 +11,7 @@ use std::time::Duration;
 use loops_core::{
     Message, Role, ToolCall,
     agent::{DECLINED, DECLINED_NOBODY_TO_ASK},
+    backend::Provider,
     lmstudio::{ModelInfo, ModelState},
     session::{SessionSummary, relative_time, unix_now},
 };
@@ -69,7 +70,7 @@ const SPLASH_MIN_HEIGHT: u16 = 10;
 const SPLASH_MAX_WIDTH: u16 = 90;
 
 /// The dim line under the splash torus.
-const SPLASH_HINT: &str = "/login to add a provider · /model to pick a model · type to begin";
+const SPLASH_HINT: &str = "/connect or /login to add models · /model to pick one · type to begin";
 
 /// Lines of command output kept from each end while it is folded (see
 /// [`fold_output`]).
@@ -104,7 +105,17 @@ pub fn draw(frame: &mut Frame, app: &App) {
         Mode::Normal => draw_input(frame, bottom, app),
         Mode::Picker { models, selected } => {
             draw_input(frame, bottom, app);
-            draw_picker(frame, transcript, models, *selected);
+            let places: Vec<(String, String)> = models
+                .iter()
+                .map(|m| (where_label(app, m), via_label(app, m)))
+                .collect();
+            // The model turns go to, which need not be one in memory: a
+            // server keeps the last one loaded for a while after a switch.
+            let in_use = match &app.model_status {
+                ModelStatus::Ready(id) | ModelStatus::Busy(id) => Some(id.as_str()),
+                _ => None,
+            };
+            draw_picker(frame, transcript, models, *selected, &places, in_use);
         }
         Mode::Sessions { entries, selected } => {
             draw_input(frame, bottom, app);
@@ -126,7 +137,9 @@ pub fn draw(frame: &mut Frame, app: &App) {
             draw_input(frame, bottom, app);
             draw_login_providers(frame, transcript, *selected);
         }
-        Mode::Login(LoginStep::Key { .. }) => draw_input(frame, bottom, app),
+        Mode::Login(LoginStep::Key { .. } | LoginStep::Address { .. }) => {
+            draw_input(frame, bottom, app);
+        }
     }
 }
 
@@ -141,6 +154,10 @@ fn rounded() -> Block<'static> {
 fn draw_status(frame: &mut Frame, area: Rect, app: &App) {
     let waiting = matches!(app.mode, Mode::Permission { .. });
     let context = context_span(app.usage, app.context_length);
+    let place = match &app.model_status {
+        ModelStatus::Ready(id) | ModelStatus::Busy(id) => app.server_of_listed(id),
+        _ => None,
+    };
     let mut hints: Vec<&'static str> = Vec::new();
     if app.busy() {
         hints.push("Esc cancel");
@@ -159,6 +176,10 @@ fn draw_status(frame: &mut Frame, area: Rect, app: &App) {
                 app.compacting(),
             ),
         ];
+        // Where a model on another machine runs; first to go when tight.
+        if let Some(place) = place.as_ref().filter(|_| !short) {
+            spans.extend([separator(), Span::styled(place.clone(), Style::new().dim())]);
+        }
         if let Some(context) = context.as_ref().filter(|_| with_context) {
             spans.extend([separator(), context.clone()]);
         }
@@ -699,17 +720,22 @@ fn call_arguments(arguments: &str) -> String {
 /// The input box: rounded, ` ❯ ` in its top border, `Message loops…` while
 /// empty (the text area's placeholder). Its color tells the state at a glance:
 /// red after a model error, magenta while the model replies (or compacts),
-/// cyan otherwise. While `/login` takes a key, the title names what to type
-/// (the text area masks it and says how in its placeholder).
+/// cyan otherwise. While `/login` takes a key or `/connect` an address, the
+/// title names what to type (the text area masks a key, and says how in its
+/// placeholder).
 /// (The permission prompt, which takes its place, is yellow.)
 fn draw_input(frame: &mut Frame, area: Rect, app: &App) {
     let color = match app.model_status {
+        // Closed to typing while `/connect` waits for an answer.
+        _ if app.connecting() => Color::DarkGray,
         ModelStatus::Error(_) => Color::Red,
         ModelStatus::Busy(_) => Color::Magenta,
         _ => Color::Cyan,
     };
     let title = match app.mode {
+        _ if app.connecting() => " connecting… ".to_owned(),
         Mode::Login(LoginStep::Key { .. }) => format!(" {} API key ", LOGIN_PROVIDERS[0]),
+        Mode::Login(LoginStep::Address { .. }) => " server address ".to_owned(),
         _ => " ❯ ".to_owned(),
     };
     let block = rounded()
@@ -720,50 +746,153 @@ fn draw_input(frame: &mut Frame, area: Rect, app: &App) {
     frame.render_widget(&app.input, inner);
 }
 
-/// The model list popup: a dim header row, then one row per model with
-/// `loaded` in green; the selected row reversed.
-fn draw_picker(frame: &mut Frame, area: Rect, models: &[ModelInfo], selected: usize) {
-    const HEADER: [&str; 4] = ["model", "quant", "context", "state"];
-    let id_width = models
-        .iter()
-        .map(|m| m.id.chars().count())
-        .chain([HEADER[0].len()])
-        .max()
-        .unwrap_or(0);
-    let quant_width = models
-        .iter()
-        .filter_map(|m| m.quantization.as_deref())
-        .map(|q| q.chars().count())
-        .chain([HEADER[1].len()])
-        .max()
-        .unwrap_or(0);
+/// Where a model runs, for the model list: `local`, `Anthropic`, or the
+/// server on the `/connect` machine that lists it (`10.0.0.5:8001`).
+fn where_label(app: &App, model: &ModelInfo) -> String {
+    match model.provider {
+        Provider::LmStudio => "local".to_owned(),
+        Provider::Anthropic => "Anthropic".to_owned(),
+        Provider::Remote => app
+            .server_of(&model.id)
+            .unwrap_or_else(|| "remote".to_owned()),
+    }
+}
+
+/// What serves a model, for the model list: `LM Studio`, `Ollama`, `vLLM`,
+/// or `API` for Anthropic's.
+fn via_label(app: &App, model: &ModelInfo) -> String {
+    match model.provider {
+        Provider::LmStudio => "LM Studio".to_owned(),
+        Provider::Anthropic => "API".to_owned(),
+        Provider::Remote => {
+            let kind = app.server_kind(&model.id);
+            let kind = kind.unwrap_or_else(|| "-".to_owned());
+            if app.chat_only(&model.id) {
+                format!("{kind} · no tools")
+            } else {
+                kind
+            }
+        }
+    }
+}
+
+/// The model list popup: a dim header row, then one row per model with its
+/// state, where it runs and what serves it (`places`, one pair per model);
+/// the selected row reversed. The state is `in use` (cyan) for the model
+/// turns go to (`in_use`), else `loaded` (green) for one in its server's
+/// memory, else blank.
+fn draw_picker(
+    frame: &mut Frame,
+    area: Rect,
+    models: &[ModelInfo],
+    selected: usize,
+    places: &[(String, String)],
+    in_use: Option<&str>,
+) {
+    const HEADER: [&str; 6] = ["model", "quant", "context", "state", "where", "via"];
+    let widest = |cells: &mut dyn Iterator<Item = usize>, header: &str| {
+        cells.chain([header.len()]).max().unwrap_or(0)
+    };
+    let longest_id = widest(&mut models.iter().map(|m| m.id.chars().count()), HEADER[0]);
+    let quant_width = widest(
+        &mut models
+            .iter()
+            .filter_map(|m| m.quantization.as_deref())
+            .map(|q| q.chars().count()),
+        HEADER[1],
+    );
+    let where_width = widest(
+        &mut places.iter().map(|(p, _)| p.chars().count()),
+        HEADER[4],
+    );
+    let via_width = widest(
+        &mut places.iter().map(|(_, v)| v.chars().count()),
+        HEADER[5],
+    );
+
+    // On a narrow screen a long id is cut with `…` first, down to
+    // `ID_FLOOR`; then the least telling columns go (quant, via, where).
+    const ID_FLOOR: usize = 24;
+    let room = usize::from(area.width).saturating_sub(2);
+    let needed = |id: usize, quant: bool, via: bool, place: bool| {
+        let optional = |shown: bool, width: usize| if shown { width + 2 } else { 0 };
+        1 + id
+            + optional(quant, quant_width)
+            + 2 + 7 // context
+            + 2 + 6 // state
+            + optional(place, where_width)
+            + optional(via, via_width)
+            + 1
+    };
+    let layouts = [
+        (true, true, true),
+        (false, true, true),
+        (false, false, true),
+        (false, false, false),
+    ];
+    let (show_quant, show_via, show_where) = layouts
+        .into_iter()
+        .find(|&(quant, via, place)| needed(longest_id.min(ID_FLOOR), quant, via, place) <= room)
+        .unwrap_or((false, false, false));
+    let spare = room.saturating_sub(needed(0, show_quant, show_via, show_where));
+    let id_width = longest_id.min(spare.max(HEADER[0].len()));
+    let fitted = |id: &str| -> String {
+        if id.chars().count() <= id_width {
+            id.to_owned()
+        } else {
+            let kept: String = id.chars().take(id_width.saturating_sub(1)).collect();
+            format!("{kept}…")
+        }
+    };
     // Everything before the state column, which gets its own color.
-    let columns = |id: &str, quant: &str, context: &str| {
-        format!(" {id:<id_width$}  {quant:<quant_width$}  {context:>7}  ")
+    let before = |id: &str, quant: &str, context: &str| {
+        let id = fitted(id);
+        let quant = if show_quant {
+            format!("  {quant:<quant_width$}")
+        } else {
+            String::new()
+        };
+        format!(" {id:<id_width$}{quant}  {context:>7}  ")
+    };
+    // Everything after it.
+    let after = |place: &str, via: &str| {
+        let mut text = String::new();
+        if show_where {
+            text.push_str(&format!("  {place:<where_width$}"));
+        }
+        if show_via {
+            text.push_str(&format!("  {via:<via_width$}"));
+        }
+        text.push(' ');
+        text
     };
 
     let header = Line::styled(
         format!(
-            "{}{:<6} ",
-            columns(HEADER[0], HEADER[1], HEADER[2]),
-            HEADER[3]
+            "{}{:<6}{}",
+            before(HEADER[0], HEADER[1], HEADER[2]),
+            HEADER[3],
+            after(HEADER[4], HEADER[5])
         ),
         Style::new().dim(),
     );
     let rows: Vec<Line> = models
         .iter()
-        .map(|m| {
+        .zip(places)
+        .map(|(m, (place, via))| {
             let quant = m.quantization.as_deref().unwrap_or("-");
             let context = m.context_length().map_or("-".to_owned(), context_label);
-            let state = if m.state == ModelState::Loaded {
+            let state = if in_use == Some(m.id.as_str()) {
+                Span::styled("in use", Style::new().cyan().bold())
+            } else if m.state == ModelState::Loaded {
                 Span::styled("loaded", Style::new().green())
             } else {
                 Span::raw("      ")
             };
             Line::from(vec![
-                Span::raw(columns(&m.id, quant, &context)),
+                Span::raw(before(&m.id, quant, &context)),
                 state,
-                Span::raw(" "),
+                Span::raw(after(place, via)),
             ])
         })
         .collect();
@@ -777,7 +906,7 @@ fn draw_picker(frame: &mut Frame, area: Rect, models: &[ModelInfo], selected: us
     let popup = centered(area, content_width + 2, rows.len() + 3);
 
     let block = rounded()
-        .title(" load a model ")
+        .title(" pick a model ")
         .title_bottom(PICKER_HINT.dim());
     let inner = block.inner(popup);
     let [header_row, list_area] =

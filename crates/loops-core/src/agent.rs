@@ -359,7 +359,7 @@ impl Agent {
                 COMPACT_MAX_TOKENS_ANTHROPIC,
                 Some(COMPACT_MAX_TOKENS_ANTHROPIC),
             ),
-            Provider::LmStudio => (COMPACT_MAX_TOKENS, None),
+            Provider::LmStudio | Provider::Remote => (COMPACT_MAX_TOKENS, None),
         };
         let max_tokens = match options.context_length {
             Some(window) => {
