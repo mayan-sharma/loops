@@ -1,10 +1,10 @@
-//! Tools the model can call, and the five the harness ships.
+//! Tools the model can call, and the six the harness ships.
 //!
 //! A [`Tool`] describes itself with a [`ToolSpec`] (name, description, JSON
 //! schema of its arguments) and runs on the raw JSON arguments string the model
 //! produced. A [`ToolSet`] is the list handed to the agent loop.
 //!
-//! Two shipped tools only read (`read_file`, `list_files`); two change files
+//! Three shipped tools only read (`read_file`, `list_files`, `grep`); two change files
 //! (`edit_file`, `write_file`); one runs shell commands (`bash`). A tool that
 //! changes things says so with [`Tool::mutates`] and describes the change
 //! before making it with [`Tool::preview`], so the agent can show the user
@@ -39,6 +39,16 @@ const READ_MAX_BYTES: usize = 64 * 1024;
 const TRUNCATED: &str = "[truncated:";
 /// Directory entries `list_files` leaves out: big, and noise to the model.
 const LIST_SKIP: [&str; 2] = [".git", "target"];
+/// Directory names `grep` does not go into when git cannot say what to skip.
+const GREP_SKIP: [&str; 3] = [".git", "target", "node_modules"];
+/// Most matching lines `grep` returns.
+const GREP_MAX_MATCHES: usize = 200;
+/// Most characters of one line `grep` shows.
+const GREP_MAX_LINE: usize = 300;
+/// Files bigger than this many bytes are not searched: generated, most likely.
+const GREP_MAX_FILE_BYTES: u64 = 1024 * 1024;
+/// Most lines of context `grep` shows around a match.
+const GREP_MAX_CONTEXT: usize = 10;
 /// Most content lines a `write_file` preview shows.
 const PREVIEW_MAX_LINES: usize = 30;
 /// Seconds a `bash` command may run when the model does not say.
@@ -122,12 +132,13 @@ impl ToolSet {
         Self { tools }
     }
 
-    /// `read_file` and `list_files`, both confined to `root`.
+    /// `read_file`, `list_files` and `grep`, all confined to `root`.
     pub fn read_only(root: impl Into<PathBuf>) -> Self {
         let root = root.into();
         Self::new(vec![
             Arc::new(ReadFile { root: root.clone() }),
-            Arc::new(ListFiles { root }),
+            Arc::new(ListFiles { root: root.clone() }),
+            Arc::new(Grep { root }),
         ])
     }
 
@@ -144,6 +155,7 @@ impl ToolSet {
         let mut tools: Vec<Arc<dyn Tool>> = vec![
             Arc::new(ReadFile { root: root.clone() }),
             Arc::new(ListFiles { root: root.clone() }),
+            Arc::new(Grep { root: root.clone() }),
             Arc::new(EditFile { root: root.clone() }),
             Arc::new(WriteFile { root: root.clone() }),
         ];
@@ -201,7 +213,8 @@ impl ToolSet {
     }
 }
 
-/// `read_file { path }`: a text file with `N: ` line numbers, capped in size.
+/// `read_file { path, offset?, limit? }`: a text file, or a run of its
+/// lines, with `N: ` line numbers, capped in size.
 pub struct ReadFile {
     root: PathBuf,
 }
@@ -210,6 +223,22 @@ pub struct ReadFile {
 #[derive(Deserialize)]
 struct ReadArgs {
     path: String,
+    /// The first line to return, counted from 1.
+    #[serde(default = "first_line")]
+    offset: usize,
+    /// How many lines to return.
+    #[serde(default = "read_max_lines")]
+    limit: usize,
+}
+
+/// The default `read_file` offset: the top of the file.
+fn first_line() -> usize {
+    1
+}
+
+/// The default `read_file` limit: as much as one call returns.
+fn read_max_lines() -> usize {
+    READ_MAX_LINES
 }
 
 impl Tool for ReadFile {
@@ -218,12 +247,16 @@ impl Tool for ReadFile {
             name: "read_file".into(),
             description: format!(
                 "Read a text file in the working directory. Lines are prefixed with \
-                 their numbers; at most {READ_MAX_LINES} lines are returned."
+                 their numbers; at most {READ_MAX_LINES} lines are returned per call. \
+                 For a longer file, or to see the lines around a grep match, pass \
+                 `offset` (and `limit`)."
             ),
             parameters: json!({
                 "type": "object",
                 "properties": {
-                    "path": { "type": "string", "description": "File path, relative to the working directory" }
+                    "path": { "type": "string", "description": "File path, relative to the working directory" },
+                    "offset": { "type": "integer", "description": "First line to return, counted from 1. Default 1" },
+                    "limit": { "type": "integer", "description": format!("How many lines to return. Default and most: {READ_MAX_LINES}") }
                 },
                 "required": ["path"]
             }),
@@ -233,39 +266,57 @@ impl Tool for ReadFile {
     fn run(&self, arguments: &str) -> BoxFuture<'_, Result<String>> {
         let args = parse_args::<ReadArgs>(arguments);
         Box::pin(async move {
-            let (_, text) = read_text(&self.root, &args?.path).await?;
-            Ok(numbered(&text))
+            let args = args?;
+            let (_, text) = read_text(&self.root, &args.path).await?;
+            Ok(numbered(&text, args.offset, args.limit))
         })
     }
 
+    /// `31 lines` for a whole file; for part of one, which part:
+    /// `lines 401-800 of 2398`.
     fn summarize(&self, output: &str) -> String {
+        let note = output.lines().find(|l| l.starts_with(TRUNCATED));
+        let part = note.and_then(|note| {
+            let range = note.split_once("showing ")?.1;
+            let range = range.split(';').next()?.trim_end_matches(']');
+            Some(range.to_owned())
+        });
         let shown = output.lines().filter(|l| !l.starts_with(TRUNCATED)).count();
-        let cut = if output.contains(TRUNCATED) {
-            " (truncated)"
-        } else {
-            ""
-        };
-        format!("{shown} lines{cut}")
+        part.unwrap_or_else(|| format!("{shown} lines"))
     }
 }
 
-/// `text` as `N: line` rows, cut at [`READ_MAX_LINES`] or [`READ_MAX_BYTES`]
-/// with a closing note saying how much was shown.
-fn numbered(text: &str) -> String {
+/// `text` as `N: line` rows from line `offset` (counted from 1) on, at most
+/// `limit` of them and never more than [`READ_MAX_LINES`] or
+/// [`READ_MAX_BYTES`]. When that is not the whole file, a closing note says
+/// which lines were shown and how to get the next ones.
+fn numbered(text: &str, offset: usize, limit: usize) -> String {
     let total = text.lines().count();
+    let first = offset.max(1);
+    let limit = limit.clamp(1, READ_MAX_LINES);
     let mut out = String::new();
     let mut shown = 0;
-    for (i, line) in text.lines().enumerate() {
+    for (i, line) in text.lines().enumerate().skip(first - 1) {
         let row = format!("{}: {line}\n", i + 1);
-        if shown == READ_MAX_LINES || out.len() + row.len() > READ_MAX_BYTES {
+        if shown == limit || out.len() + row.len() > READ_MAX_BYTES {
             break;
         }
         out.push_str(&row);
         shown += 1;
     }
-    if shown < total {
+    let last = first + shown - usize::from(shown > 0);
+    if first > total {
         out.push_str(&format!(
-            "{TRUNCATED} showing first {shown} of {total} lines]\n"
+            "{TRUNCATED} the file has {total} lines; offset {first} is past its end]\n"
+        ));
+    } else if first > 1 || shown < total {
+        let more = if last < total {
+            format!("; pass offset {} for more", last + 1)
+        } else {
+            String::new()
+        };
+        out.push_str(&format!(
+            "{TRUNCATED} showing lines {first}-{last} of {total}{more}]\n"
         ));
     }
     out
@@ -328,6 +379,287 @@ impl Tool for ListFiles {
 
     fn summarize(&self, output: &str) -> String {
         format!("{} entries", output.lines().count())
+    }
+}
+
+/// `grep { pattern, path?, glob?, ignore_case?, context? }`: the lines that
+/// match a regular expression, as `path:line: text`, in one file or in every
+/// text file under a directory.
+///
+/// Under a directory the files are the ones git would show (tracked, or
+/// untracked and not ignored), so build output and dependencies stay out;
+/// where git cannot say, everything but [`GREP_SKIP`] is searched.
+pub struct Grep {
+    root: PathBuf,
+}
+
+/// Arguments of `grep`.
+#[derive(Deserialize)]
+struct GrepArgs {
+    pattern: String,
+    #[serde(default = "here")]
+    path: String,
+    glob: Option<String>,
+    #[serde(default)]
+    ignore_case: bool,
+    #[serde(default)]
+    context: usize,
+}
+
+impl Tool for Grep {
+    fn spec(&self) -> ToolSpec {
+        ToolSpec {
+            name: "grep".into(),
+            description: format!(
+                "Search file contents in the working directory for a regular \
+                 expression. Returns matching lines as `path:line: text`, at most \
+                 {GREP_MAX_MATCHES}; use it to find where something is defined or \
+                 used, then read_file with `offset` to see around a match. \
+                 Ignored files (build output, dependencies) are not searched."
+            ),
+            parameters: json!({
+                "type": "object",
+                "properties": {
+                    "pattern": { "type": "string", "description": "Regular expression (Rust regex syntax), e.g. \"fn \\\\w+_models\" or \"TODO\"" },
+                    "path": { "type": "string", "description": "File or directory to search, relative to the working directory. Default \".\"" },
+                    "glob": { "type": "string", "description": "Only search files whose name or path matches, e.g. \"*.rs\" or \"src/**/*.{ts,tsx}\"" },
+                    "ignore_case": { "type": "boolean", "description": "Match letters regardless of case. Default false" },
+                    "context": { "type": "integer", "description": format!("Lines to show before and after each match. Default 0, most {GREP_MAX_CONTEXT}") }
+                },
+                "required": ["pattern"]
+            }),
+        }
+    }
+
+    fn run(&self, arguments: &str) -> BoxFuture<'_, Result<String>> {
+        let args = parse_args::<GrepArgs>(arguments);
+        Box::pin(async move {
+            let args = args?;
+            let pattern = regex::RegexBuilder::new(&args.pattern)
+                .case_insensitive(args.ignore_case)
+                .build()
+                .map_err(|err| anyhow!("bad pattern: {err}"))?;
+            let root = tokio::fs::canonicalize(&self.root).await?;
+            let start = resolve(&self.root, &args.path).await?;
+            let files = if start.is_dir() {
+                files_under(&start).await
+            } else {
+                vec![start]
+            };
+            // Reading a whole tree is slow work for the async runtime's threads.
+            let search = move || search_files(&root, files, &pattern, &args);
+            tokio::task::spawn_blocking(search)
+                .await
+                .context("the search stopped early")
+        })
+    }
+
+    /// The closing `[12 matches in 4 files]` line, without its brackets.
+    fn summarize(&self, output: &str) -> String {
+        let last = output.lines().last().unwrap_or_default();
+        let summary = last.strip_prefix('[').and_then(|s| s.strip_suffix(']'));
+        summary.unwrap_or(last).to_owned()
+    }
+}
+
+/// The files under `dir`, sorted: what `git ls-files` lists there (tracked,
+/// or untracked and not ignored), else, where that fails (no git, not a
+/// repository), every file not under a [`GREP_SKIP`] directory.
+async fn files_under(dir: &Path) -> Vec<PathBuf> {
+    let listed = tokio::process::Command::new("git")
+        .arg("-C")
+        .arg(dir)
+        .args([
+            "ls-files",
+            "--cached",
+            "--others",
+            "--exclude-standard",
+            "-z",
+        ])
+        .stdin(Stdio::null())
+        .stderr(Stdio::null())
+        .output()
+        .await;
+    let mut files: Vec<PathBuf> = match listed {
+        Ok(output) if output.status.success() => output
+            .stdout
+            .split(|&byte| byte == 0)
+            .filter(|name| !name.is_empty())
+            .map(|name| dir.join(String::from_utf8_lossy(name).as_ref()))
+            .collect(),
+        _ => {
+            let dir = dir.to_owned();
+            let walked = tokio::task::spawn_blocking(move || {
+                let mut files = Vec::new();
+                walk(&dir, &mut files);
+                files
+            });
+            walked.await.unwrap_or_default()
+        }
+    };
+    files.sort();
+    files.dedup();
+    files
+}
+
+/// Adds every file under `dir` to `files`, leaving [`GREP_SKIP`] directories
+/// out and not following links to directories.
+fn walk(dir: &Path, files: &mut Vec<PathBuf>) {
+    let Ok(entries) = std::fs::read_dir(dir) else {
+        return;
+    };
+    for entry in entries.flatten() {
+        let Ok(kind) = entry.file_type() else {
+            continue;
+        };
+        let name = entry.file_name();
+        if kind.is_dir() {
+            if !GREP_SKIP.iter().any(|skip| name == *skip) {
+                walk(&entry.path(), files);
+            }
+        } else if kind.is_file() {
+            files.push(entry.path());
+        }
+    }
+}
+
+/// Searches `files` for `pattern` and writes the result: `path:line: text`
+/// for a match and `path-line- text` for a line of context, paths relative
+/// to `root`, `--` between runs of lines that are apart; then a closing
+/// `[N matches in M files]`. A file that is too big, not text, or gone is
+/// passed over. Past [`GREP_MAX_MATCHES`] matches are only counted.
+fn search_files(
+    root: &Path,
+    files: Vec<PathBuf>,
+    pattern: &regex::Regex,
+    args: &GrepArgs,
+) -> String {
+    let context = args.context.min(GREP_MAX_CONTEXT);
+    let mut out = String::new();
+    let (mut matches, mut matched_files) = (0, 0);
+    for file in files {
+        let shown = file.strip_prefix(root).unwrap_or(&file);
+        let shown = shown.to_string_lossy().replace('\\', "/");
+        if let Some(glob) = &args.glob
+            && !glob_matches(glob, &shown)
+        {
+            continue;
+        }
+        let small = std::fs::metadata(&file).is_ok_and(|meta| meta.len() <= GREP_MAX_FILE_BYTES);
+        let Some(text) = small.then(|| std::fs::read(&file).ok()).flatten() else {
+            continue;
+        };
+        let Ok(text) = String::from_utf8(text) else {
+            continue;
+        };
+        if text.contains('\0') {
+            continue;
+        }
+        let lines: Vec<&str> = text.lines().collect();
+        let hits: Vec<usize> = (0..lines.len())
+            .filter(|&i| pattern.is_match(lines[i]))
+            .collect();
+        if hits.is_empty() {
+            continue;
+        }
+        matched_files += 1;
+        // The last line written for this file, so context does not repeat.
+        let mut written: Option<usize> = None;
+        for &hit in &hits {
+            matches += 1;
+            if matches > GREP_MAX_MATCHES {
+                continue;
+            }
+            let from = hit
+                .saturating_sub(context)
+                .max(written.map_or(0, |w| w + 1));
+            let to = (hit + context).min(lines.len() - 1);
+            if context > 0 && written.is_some_and(|w| from > w + 1) {
+                out.push_str("--\n");
+            }
+            for (i, line) in lines.iter().enumerate().take(to + 1).skip(from) {
+                let mut line: String = line.chars().take(GREP_MAX_LINE).collect();
+                if line.len() < lines[i].len() {
+                    line.push('…');
+                }
+                let mark = if hits.binary_search(&i).is_ok() {
+                    ':'
+                } else {
+                    '-'
+                };
+                out.push_str(&format!("{shown}{mark}{}{mark} {line}\n", i + 1));
+            }
+            written = Some(to);
+        }
+        if context > 0 && matches <= GREP_MAX_MATCHES {
+            out.push_str("--\n");
+        }
+    }
+    if matches == 0 {
+        return "[no matches]".to_owned();
+    }
+    let count = |n: usize, one: &str, many: &str| {
+        let word = if n == 1 { one } else { many };
+        format!("{n} {word}")
+    };
+    let found = format!(
+        "{} in {}",
+        count(matches, "match", "matches"),
+        count(matched_files, "file", "files")
+    );
+    if matches > GREP_MAX_MATCHES {
+        out.push_str(&format!(
+            "[{found}; showing the first {GREP_MAX_MATCHES}: narrow the pattern, path or glob]"
+        ));
+    } else {
+        out.push_str(&format!("[{found}]"));
+    }
+    out
+}
+
+/// Whether the file at `path` (relative, `/` between parts) matches `glob`:
+/// `*` is any run of characters within a name, `**` any run at all, `?` one
+/// character, and `{a,b}` either of `a` and `b`. A glob without a `/` is
+/// matched against the file's name alone, so `*.rs` finds Rust files anywhere.
+fn glob_matches(glob: &str, path: &str) -> bool {
+    // `{a,b}`: try the glob once with each alternative in its place.
+    if let Some(open) = glob.find('{')
+        && let Some(close) = glob[open..].find('}').map(|at| at + open)
+    {
+        let (before, after) = (&glob[..open], &glob[close + 1..]);
+        return glob[open + 1..close]
+            .split(',')
+            .any(|choice| glob_matches(&format!("{before}{choice}{after}"), path));
+    }
+    let text = if glob.contains('/') {
+        path
+    } else {
+        path.rsplit('/').next().unwrap_or(path)
+    };
+    let glob: Vec<char> = glob.chars().collect();
+    let text: Vec<char> = text.chars().collect();
+    wildcard_matches(&glob, &text)
+}
+
+/// [`glob_matches`] once the alternatives are out, character by character.
+fn wildcard_matches(glob: &[char], text: &[char]) -> bool {
+    match glob {
+        [] => text.is_empty(),
+        // `**/` also matches no directory at all: `src/**/a.rs` is `src/a.rs` too.
+        ['*', '*', '/', rest @ ..] => {
+            wildcard_matches(rest, text)
+                || (0..text.len())
+                    .filter(|&i| text[i] == '/')
+                    .any(|i| wildcard_matches(rest, &text[i + 1..]))
+        }
+        ['*', '*', rest @ ..] => (0..=text.len()).any(|i| wildcard_matches(rest, &text[i..])),
+        ['*', rest @ ..] => (0..=text.len())
+            .take_while(|&i| i == 0 || text[i - 1] != '/')
+            .any(|i| wildcard_matches(rest, &text[i..])),
+        ['?', rest @ ..] => {
+            text.first().is_some_and(|&c| c != '/') && wildcard_matches(rest, &text[1..])
+        }
+        [c, rest @ ..] => text.first() == Some(c) && wildcard_matches(rest, &text[1..]),
     }
 }
 

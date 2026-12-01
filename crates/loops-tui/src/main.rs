@@ -22,6 +22,7 @@
 //! opens on a saved session (see [`loops_core::session`]).
 
 mod app;
+mod markdown;
 mod print;
 mod torus;
 mod ui;
@@ -29,7 +30,10 @@ mod ui;
 use std::{process::ExitCode, sync::Arc, time::Duration};
 
 use anyhow::{Result, anyhow};
-use crossterm::event::{Event, EventStream};
+use crossterm::event::{
+    DisableBracketedPaste, EnableBracketedPaste, Event, EventStream, KeyboardEnhancementFlags,
+    PopKeyboardEnhancementFlags, PushKeyboardEnhancementFlags,
+};
 use futures::StreamExt;
 use loops_core::{
     agent::{Agent, INSTRUCTIONS_FILE, default_system_prompt, environment_with, load_instructions},
@@ -80,8 +84,17 @@ async fn main() -> Result<ExitCode> {
     // `init` enables raw mode, enters the alternate screen, and installs a
     // panic hook that restores the terminal before the panic message prints.
     let terminal = ratatui::init();
+    // "Alternate scroll": ask the terminal to send the mouse wheel as Up and
+    // Down keys while the alternate screen is up, so it scrolls the transcript
+    // without capturing the mouse (which would take text selection away).
+    // Many terminals do this unasked; one that does not know the request
+    // ignores it.
+    set_alternate_scroll(true);
+    let enhanced = set_input_modes(true, false);
     let result = run(terminal, resume).await;
     // Restore on every exit path that is not a panic (quit or error).
+    set_input_modes(false, enhanced);
+    set_alternate_scroll(false);
     ratatui::restore();
     result.map(|()| ExitCode::SUCCESS)
 }
@@ -185,6 +198,43 @@ async fn run(mut terminal: DefaultTerminal, resume: Option<print::Resume>) -> Re
     Ok(())
 }
 
+/// Sets up, or with `on` false undoes, how the terminal sends typing:
+///
+/// - Pasted text arrives as one event, so its line breaks are not Enter
+///   presses that would send a message early.
+/// - Keys arrive with their modifiers told apart (the kitty keyboard
+///   protocol), which is what makes Shift+Enter differ from Enter. Only
+///   asked of a terminal that says it can; returns whether it was, and
+///   `enhanced` says whether there is that to undo. Elsewhere Shift+Enter is
+///   plain Enter, and Alt+Enter or Ctrl+J start a new line instead.
+fn set_input_modes(on: bool, enhanced: bool) -> bool {
+    let mut out = std::io::stdout();
+    if !on {
+        if enhanced {
+            let _ = crossterm::execute!(out, PopKeyboardEnhancementFlags);
+        }
+        let _ = crossterm::execute!(out, DisableBracketedPaste);
+        return false;
+    }
+    let _ = crossterm::execute!(out, EnableBracketedPaste);
+    let supported = crossterm::terminal::supports_keyboard_enhancement().unwrap_or(false);
+    if supported {
+        let flags = KeyboardEnhancementFlags::DISAMBIGUATE_ESCAPE_CODES;
+        let _ = crossterm::execute!(out, PushKeyboardEnhancementFlags(flags));
+    }
+    supported
+}
+
+/// Turns the terminal's alternate scroll mode (DECSET 1007) on or off.
+fn set_alternate_scroll(on: bool) {
+    use std::io::Write;
+
+    let request = if on { "\x1b[?1007h" } else { "\x1b[?1007l" };
+    let mut out = std::io::stdout();
+    // Nothing depends on it: a terminal that will not hear it scrolls as before.
+    let _ = out.write_all(request.as_bytes()).and_then(|()| out.flush());
+}
+
 /// Makes sure the backend is up and reports what is already loaded.
 async fn start_backend(backend: Arc<dyn ModelBackend>, tx: mpsc::Sender<AppEvent>) {
     let event = match backend.start().await {
@@ -203,6 +253,7 @@ async fn forward_terminal_events(tx: mpsc::Sender<AppEvent>) -> std::io::Result<
     while let Some(event) = events.next().await {
         let app_event = match event? {
             Event::Key(key) => AppEvent::Key(key),
+            Event::Paste(text) => AppEvent::Paste(text),
             Event::Resize(..) => AppEvent::Resize,
             _ => continue,
         };

@@ -965,6 +965,7 @@ name = "loops-core"
 version = "0.1.0"
 dependencies = [
  "anyhow",
+ "regex",
  "reqwest",
  "serde",
  "serde_json",
@@ -984,6 +985,7 @@ dependencies = [
  "serde",
  "serde_json",
  "tokio",
+ "unicode-width",
 ]
 
 [[package]]

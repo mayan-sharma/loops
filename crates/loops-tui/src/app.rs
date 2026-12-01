@@ -83,7 +83,7 @@ use loops_core::{
     session::{Session, SessionStore, SessionSummary, title_from, unix_now},
 };
 use ratatui::style::{Modifier, Style};
-use ratatui_textarea::TextArea;
+use ratatui_textarea::{TextArea, WrapMode};
 use serde::{Deserialize, Serialize};
 use tokio::{sync::mpsc, task::AbortHandle};
 
@@ -95,6 +95,9 @@ use tokio::{sync::mpsc, task::AbortHandle};
 pub enum AppEvent {
     /// A key press from the terminal.
     Key(KeyEvent),
+    /// Text pasted into the terminal, all at once. Its line breaks are part
+    /// of the text, not Enter presses.
+    Paste(String),
     /// The terminal was resized; the next draw picks up the new size.
     Resize,
     /// Periodic timer; advances the spinners and turns the splash torus.
@@ -339,7 +342,7 @@ impl PermissionOption {
 }
 
 /// Text pushed into the transcript by `/help`.
-const HELP_TEXT: &str = "commands:\n  /help             show this list\n  /model            pick a model: local, on a connected machine, or Claude\n  /unload           unload the current model\n  /login            sign in to a provider (Anthropic)\n  /logout           remove the saved Anthropic key\n  /connect [ip]     use models on another machine (vLLM, Ollama, LM Studio)\n                    add a name to label it: /connect 10.0.0.5 spark\n  /disconnect       forget that machine\n  /clear            start a new session; the old one stays saved\n  /new              start a new session (same as /clear)\n  /sessions         list this directory's sessions and resume one\n  /context          tokens used and left in the model's window\n  /compact          summarise the chat so far to free the window\n  /think [level]    how much the model thinks: off, low, medium, high, default\n  /max-tokens [n]   cap each reply at n tokens (off for no cap)\n  /quit (or /exit)  exit (also Ctrl+C or Ctrl+D)\nkeys:\n  Esc               cancel the running turn\n  Ctrl+O            show full command output (toggle)\n  PageUp/PageDown/End  scroll the transcript\n  ↑/↓ + Enter       answer a permission prompt (1/2/3 also work)\ntools the model can use (inside this directory):\n  read_file, list_files         read only; never ask\n  edit_file, write_file, bash   change things; ask first\n  \"don't ask again\" for bash is per exact command\n  AGENTS.md in the working directory is read at start and sent to the model";
+const HELP_TEXT: &str = "commands:\n  /help             show this list\n  /model            pick a model: local, on a connected machine, or Claude\n  /unload           unload the current model\n  /login            sign in to a provider (Anthropic)\n  /logout           remove the saved Anthropic key\n  /connect [ip]     use models on another machine (vLLM, Ollama, LM Studio)\n                    add a name to label it: /connect 10.0.0.5 spark\n  /disconnect       forget that machine\n  /clear            start a new session; the old one stays saved\n  /new              start a new session (same as /clear)\n  /sessions         list this directory's sessions and resume one\n  /context          tokens used and left in the model's window\n  /compact          summarise the chat so far to free the window\n  /think [level]    how much the model thinks: off, low, medium, high, default\n  /max-tokens [n]   cap each reply at n tokens (off for no cap)\n  /quit (or /exit)  exit (also Ctrl+C or Ctrl+D)\nkeys:\n  Esc               cancel the running turn\n  Ctrl+O            show full command output (toggle)\n  Shift+Enter       new line in your message (or Alt+Enter, Ctrl+J, \\ then Enter)\n  wheel or ↑/↓      scroll the transcript (PageUp/PageDown: more, End: bottom)\n  ↑/↓ + Enter       answer a permission prompt (1/2/3 also work)\ntools the model can use (inside this directory):\n  read_file, list_files, grep   read only; never ask\n  edit_file, write_file, bash   change things; ask first\n  \"don't ask again\" for bash is per exact command\n  AGENTS.md in the working directory is read at start and sent to the model";
 
 /// Said when something must wait for the current turn (or `/compact`).
 const BUSY_TEXT: &str = "a turn is running; wait for it or press Esc to cancel";
@@ -383,8 +386,12 @@ const STATUS_ERROR_CHARS: usize = 40;
 /// Lines moved by one PageUp or PageDown.
 const SCROLL_STEP: usize = 10;
 
+/// How many rows one Up or Down scrolls the transcript. The mouse wheel
+/// arrives as these keys (see `main`), several to a notch.
+const LINE_STEP: usize = 2;
+
 /// Shown in the empty input box.
-const PLACEHOLDER: &str = "Message loops…";
+const PLACEHOLDER: &str = "Message loops…  (Shift+Enter for a new line)";
 
 /// All state the TUI needs to draw a frame.
 pub struct App {
@@ -521,6 +528,8 @@ impl App {
         // The default underlines the cursor line, which looks noisy in a one-line box.
         input.set_cursor_line_style(Style::default());
         input.set_placeholder_text(PLACEHOLDER);
+        // A long line wraps inside the box, which grows with it (see `ui`).
+        input.set_wrap_mode(WrapMode::WordOrGlyph);
         // The default is dark gray; dim matches every other secondary text.
         input.set_placeholder_style(Style::new().add_modifier(Modifier::DIM));
         Self {
@@ -600,6 +609,7 @@ impl App {
     pub fn update(&mut self, event: AppEvent) {
         match event {
             AppEvent::Key(key) => self.on_key(key),
+            AppEvent::Paste(text) => self.on_paste(&text),
             AppEvent::Tick => {
                 self.spinner = self.spinner.wrapping_add(1);
                 // Kept within one turn so the angles never lose precision.
@@ -652,23 +662,68 @@ impl App {
             KeyCode::Char('o') if key.modifiers.contains(KeyModifiers::CONTROL) => {
                 self.full_output = !self.full_output;
             }
+            // A new line in the message: Shift+Enter where the terminal can
+            // tell it from Enter (see `main`), Alt+Enter and Ctrl+J anywhere.
             KeyCode::Enter if newline_modifier => self.input.insert_newline(),
+            KeyCode::Char('j') if key.modifiers.contains(KeyModifiers::CONTROL) => {
+                self.input.insert_newline();
+            }
+            // And a `\` just before Enter, which every terminal can send.
+            KeyCode::Enter if self.ends_with_backslash() => {
+                self.input.delete_char();
+                self.input.insert_newline();
+            }
             KeyCode::Enter => self.submit(),
             KeyCode::Esc => {
                 self.cancel_turn();
                 self.cancel_compaction();
             }
-            // Keys, not the wheel: capturing the mouse to scroll would take
-            // away the terminal's own text selection and copy.
+            // Keys, not mouse events: capturing the mouse to scroll would take
+            // away the terminal's own text selection and copy. The wheel still
+            // works, because in the alternate screen terminals send it as Up
+            // and Down (see `main`). Those scroll the transcript whenever
+            // the cursor has nowhere to go in the box: Up on its first line,
+            // Down on its last.
             KeyCode::PageUp => {
                 self.scroll_up = (self.scroll_up + SCROLL_STEP).min(self.transcript_lines());
             }
             KeyCode::PageDown => self.scroll_up = self.scroll_up.saturating_sub(SCROLL_STEP),
+            KeyCode::Up if key.modifiers.is_empty() && self.input.cursor().0 == 0 => {
+                self.scroll_up = (self.scroll_up + LINE_STEP).min(self.transcript_lines());
+            }
+            KeyCode::Down
+                if key.modifiers.is_empty()
+                    && self.input.cursor().0 + 1 >= self.input.lines().len() =>
+            {
+                self.scroll_up = self.scroll_up.saturating_sub(LINE_STEP);
+            }
             // End scrolls back to the bottom; once there it is the input box's.
             KeyCode::End if self.scroll_up > 0 => self.scroll_up = 0,
             _ => {
                 self.input.input(key);
             }
+        }
+    }
+
+    /// Whether the cursor is at the end of a line that ends in `\`.
+    fn ends_with_backslash(&self) -> bool {
+        let cursor = self.input.cursor();
+        let (row, column) = (cursor.0, cursor.1);
+        let line = &self.input.lines()[row];
+        line.ends_with('\\') && column == line.chars().count()
+    }
+
+    /// Puts pasted `text` in the input box as it is, line breaks included,
+    /// so pasting several lines does not send the first. Only while the box
+    /// takes typing.
+    fn on_paste(&mut self, text: &str) {
+        let typing = matches!(
+            self.mode,
+            Mode::Normal | Mode::Login(LoginStep::Key { .. } | LoginStep::Address { .. })
+        );
+        if typing && !self.connecting() {
+            self.input
+                .insert_str(text.replace("\r\n", "\n").replace('\r', "\n"));
         }
     }
 

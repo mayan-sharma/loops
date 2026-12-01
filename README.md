@@ -16,6 +16,9 @@ It is written in Rust and ships as a single binary.
   works out what is running on which port, and lists every model it finds.
 - **Tools with a permission prompt.** The model can read and list files freely;
   editing, writing and running commands ask first, with a preview of the change.
+- **Readable output.** Replies render as Markdown (headings, lists, tables,
+  code blocks), wrapped to the terminal with their indentation kept; tool calls
+  are one line each unless they have output worth showing.
 - **Sessions.** Every conversation is saved per directory and can be resumed.
 - **Context control.** See how full the model's window is, compact the
   conversation, cap reply length and set how much the model thinks.
@@ -116,8 +119,15 @@ it. A key in `ANTHROPIC_API_KEY` takes precedence over the saved one.
 | `/help` | list commands and keys |
 | `/quit`, `/exit` | exit (also Ctrl+C or Ctrl+D) |
 
-Keys: Esc cancels the running turn, Ctrl+O toggles full command output, and
-PageUp, PageDown and End scroll the transcript.
+Writing a message: Enter sends it and Shift+Enter starts a new line; the box
+grows as you type and pasted text keeps its line breaks. In a terminal that
+cannot tell Shift+Enter from Enter, use Alt+Enter, Ctrl+J, or end the line
+with `\` and press Enter.
+
+Keys: Esc cancels the running turn and Ctrl+O toggles full command output. The
+mouse wheel and the ↑/↓ keys scroll the transcript, PageUp and PageDown scroll
+further, and End returns to the bottom. Text selection with the mouse works as
+usual, since loops does not capture it.
 
 ## Tools and permissions
 
@@ -125,7 +135,7 @@ The model works inside the directory loops was started in.
 
 | Tool | Asks first |
 |---|---|
-| `read_file`, `list_files` | no |
+| `read_file`, `list_files`, `grep` | no |
 | `edit_file`, `write_file`, `bash` | yes |
 
 A permission prompt shows what the call would do and offers yes, yes and don't

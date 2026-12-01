@@ -29,7 +29,7 @@ use crate::{
         App, LOGIN_PROVIDERS, LoginStep, Mode, ModelStatus, PermissionOption, ReplyEnd,
         ToolOutcome, Usage,
     },
-    torus,
+    markdown, torus,
 };
 
 /// Braille spinner frames, advanced by `AppEvent::Tick`.
@@ -49,10 +49,13 @@ const NEW_OUTPUT: &str = "↓ new output (End)";
 const HIGHLIGHT: Style = Style::new().add_modifier(Modifier::REVERSED);
 
 /// Most characters of a `bash` command shown on its tool line.
-const COMMAND_CHARS: usize = 60;
+const COMMAND_CHARS: usize = 72;
 
 /// Height of the bottom area holding the input box: one line and its border.
 const INPUT_HEIGHT: u16 = 3;
+
+/// The most rows of text the input box grows to; past that it scrolls.
+const INPUT_MAX_ROWS: u16 = 10;
 
 /// Height of the bottom area while the permission prompt replaces the input
 /// box: one row per option and the border.
@@ -86,7 +89,7 @@ const INDENT: &str = "  ";
 pub fn draw(frame: &mut Frame, app: &App) {
     let bottom_height = match app.mode {
         Mode::Permission { .. } => PERMISSION_HEIGHT,
-        _ => INPUT_HEIGHT,
+        _ => input_height(app, frame.area()),
     };
     let [transcript, bottom, status] = Layout::vertical([
         Constraint::Fill(1),
@@ -144,6 +147,24 @@ pub fn draw(frame: &mut Frame, app: &App) {
 }
 
 /// A bordered box with rounded corners, the one box style used everywhere.
+/// How tall the input box is: its borders and a row for every line of the
+/// message as it wraps, from one up to [`INPUT_MAX_ROWS`] and never more
+/// than half the screen.
+fn input_height(app: &App, screen: Rect) -> u16 {
+    // Borders, and a column of padding each side.
+    let inner = usize::from(screen.width.saturating_sub(4)).max(1);
+    // Close enough to how the box wraps: a row short only makes it scroll.
+    let rows: usize = app
+        .input
+        .lines()
+        .iter()
+        .map(|line| Line::raw(line.as_str()).width().div_ceil(inner).max(1))
+        .sum();
+    let most = INPUT_MAX_ROWS.min(screen.height / 2).max(1);
+    let rows = u16::try_from(rows).unwrap_or(u16::MAX).clamp(1, most);
+    rows + (INPUT_HEIGHT - 1)
+}
+
 fn rounded() -> Block<'static> {
     Block::bordered().border_type(BorderType::Rounded)
 }
@@ -304,7 +325,9 @@ fn draw_transcript(frame: &mut Frame, area: Rect, app: &App) {
         return;
     }
 
-    let paragraph = Paragraph::new(transcript_lines(app)).wrap(Wrap { trim: false });
+    // The lines come wrapped to the width already (see `transcript_lines`).
+    let paragraph =
+        Paragraph::new(transcript_lines(app, usize::from(area.width))).wrap(Wrap { trim: false });
     // Pin the last wrapped line to the bottom row, then back off by however
     // far the user scrolled up, but never past the first line. Recomputed every
     // frame from the content, so a resize or new output needs no bookkeeping.
@@ -358,7 +381,8 @@ fn draw_splash(frame: &mut Frame, area: Rect, app: &App) -> bool {
     if area.width < SPLASH_MIN_WIDTH || area.height < SPLASH_MIN_HEIGHT {
         return false;
     }
-    let notes = Paragraph::new(transcript_lines(app)).wrap(Wrap { trim: false });
+    let notes =
+        Paragraph::new(transcript_lines(app, usize::from(area.width))).wrap(Wrap { trim: false });
     let used = u16::try_from(notes.line_count(area.width)).unwrap_or(u16::MAX);
     let [notes_area, rest] =
         Layout::vertical([Constraint::Length(used), Constraint::Fill(1)]).areas(area);
@@ -428,24 +452,33 @@ fn torus_lines(rows: Vec<String>) -> Vec<Line<'static>> {
         .collect()
 }
 
-/// Every drawn message, oldest first, with a blank line between messages.
-/// The replies of one turn (split by tool rounds) read as one message: only
-/// the first gets the bullet, and no blank line separates them.
-fn transcript_lines(app: &App) -> Vec<Line<'_>> {
-    let mut lines = Vec::new();
+/// Every drawn message, oldest first, wrapped to `width` columns, with a
+/// blank line between messages. The replies of one turn (split by tool
+/// rounds) read as one message: only the first gets the bullet, and a blank
+/// line parts them only where text follows tool calls.
+fn transcript_lines(app: &App, width: usize) -> Vec<Line<'static>> {
+    let mut lines: Vec<Line<'static>> = Vec::new();
     // The role of the last message drawn; tool results and system prompts are not.
     let mut previous = None;
+    // Whether the last message drawn ended in tool calls.
+    let mut after_tools = false;
     for (index, message) in app.conversation.messages().iter().enumerate() {
         let continues = message.role == Role::Assistant && previous == Some(Role::Assistant);
-        let block = message_lines(app, index, message, continues);
+        let block = message_lines(app, index, message, continues, width);
         if block.is_empty() {
             continue;
         }
-        if previous.is_some() && !continues {
+        let text_after_tools = after_tools && !message.content.trim().is_empty();
+        if previous.is_some() && (!continues || text_after_tools) {
             lines.push(Line::default());
         }
-        lines.extend(block);
+        lines.extend(
+            block
+                .into_iter()
+                .flat_map(|line| markdown::wrap_line(line, width)),
+        );
         previous = Some(message.role);
+        after_tools = message.role == Role::Assistant && !message.tool_calls.is_empty();
     }
     lines
 }
@@ -458,6 +491,7 @@ fn message_lines<'a>(
     index: usize,
     message: &'a Message,
     continues: bool,
+    width: usize,
 ) -> Vec<Line<'a>> {
     match message.role {
         Role::User => prefixed(
@@ -477,7 +511,7 @@ fn message_lines<'a>(
                 style,
             )
         }
-        Role::Assistant => assistant_lines(app, index, message, continues),
+        Role::Assistant => assistant_lines(app, index, message, continues, width),
         Role::Tool | Role::System => Vec::new(),
     }
 }
@@ -497,14 +531,16 @@ fn prefixed<'a>(text: &'a str, prefix: Span<'static>, style: Style) -> Vec<Line<
         .collect()
 }
 
-/// A reply: its text after a magenta `●` (none when it `continues` the one
-/// above), or a dim spinner and `thinking…` while the model has said nothing
-/// yet; its tool calls; then how it ended, if that needs saying.
+/// A reply: its text as Markdown after a magenta `●` (none when it
+/// `continues` the one above), or a dim spinner and `thinking…` while the
+/// model has said nothing yet; its tool calls, a blank line under any text;
+/// then how it ended, if that needs saying.
 fn assistant_lines<'a>(
     app: &'a App,
     index: usize,
     message: &'a Message,
     continues: bool,
+    width: usize,
 ) -> Vec<Line<'a>> {
     let dim = Style::new().dim();
     let lead = if continues {
@@ -512,7 +548,7 @@ fn assistant_lines<'a>(
     } else {
         Span::styled("● ", Style::new().magenta())
     };
-    let mut lines = reply_text_lines(&message.content, lead.clone());
+    let mut lines = markdown::render(&message.content, lead.clone(), width);
 
     let end = app.reply_ends.get(&index);
     if end == Some(&ReplyEnd::Empty) {
@@ -529,6 +565,9 @@ fn assistant_lines<'a>(
             _ if !continues && message.tool_calls.is_empty() => lines.push(Line::from(lead)),
             _ => {}
         }
+    }
+    if !lines.is_empty() && !message.tool_calls.is_empty() {
+        lines.push(Line::default());
     }
     for call in &message.tool_calls {
         lines.extend(tool_lines(app, call));
@@ -564,58 +603,50 @@ fn thinking_line(spinner: usize, waited: Duration) -> Line<'static> {
     Line::styled(format!("{frame} thinking…{elapsed}"), Style::new().dim())
 }
 
-/// A reply's text: `lead` before the first line, [`INDENT`] before the rest.
-/// Inside a ``` fence the indent becomes a dim `│ ` bar, and the fence lines
-/// themselves (language tag and all) are just the bar, so a code block reads
-/// as one block. An open fence runs to the end, which is what a reply still
-/// streaming its code block needs.
-fn reply_text_lines<'a>(text: &'a str, lead: Span<'static>) -> Vec<Line<'a>> {
-    let bar = Style::new().dim();
-    let mut in_code = false;
-    text.lines()
-        .enumerate()
-        .map(|(i, line)| {
-            let lead = (i == 0).then(|| lead.clone());
-            if line.trim_start().starts_with("```") {
-                in_code = !in_code;
-                return Line::from(lead.unwrap_or_else(|| Span::styled("│", bar)));
-            }
-            let indent = if in_code {
-                Span::styled("│ ", bar)
-            } else {
-                Span::raw(INDENT)
-            };
-            Line::from(vec![lead.unwrap_or(indent), Span::raw(line)])
-        })
-        .collect()
-}
-
-/// One tool call, indented under its reply: `● name(args)` with the bullet
-/// and name magenta, then `⎿` and how it went, then the preview of the change
-/// it asked permission for, if any, then a command's output (dim, folded
-/// unless [`App::full_output`]).
+/// One tool call, indented under its reply. A call that went well and has
+/// nothing more to show is one line, `● read_file(notes.txt)  31 lines`, the
+/// bullet and name magenta and the result dim. Otherwise `● name(args)`, then
+/// `⎿` and how it went, then the preview of the change it asked permission
+/// for, if any, then a command's output (dim, folded unless
+/// [`App::full_output`]).
 fn tool_lines(app: &App, call: &ToolCall) -> Vec<Line<'static>> {
     let magenta = Style::new().magenta();
-    let mut lines = vec![
-        Line::from(vec![
-            Span::raw(INDENT),
-            Span::styled("● ", magenta),
-            Span::styled(call.name.clone(), magenta),
-            Span::raw(format!("({})", call_arguments(&call.arguments))),
-        ]),
-        outcome_line(app.tool_outcomes.get(&call.id), app.spinner),
+    let dim = Style::new().dim();
+    let (arguments, whole) = call_arguments(&call.arguments);
+    // The bullet is one span with its indent, so a long call wraps under its name.
+    let mut head = vec![
+        Span::styled(format!("{INDENT}● "), magenta),
+        Span::styled(call.name.clone(), magenta),
+        Span::raw(format!("({arguments})")),
     ];
+    let outcome = app.tool_outcomes.get(&call.id);
+    let mut detail = Vec::new();
     if let Some(preview) = app.tool_previews.get(&call.id) {
-        lines.extend(preview_lines(preview, "      "));
+        // A command the line above shows in full is not said twice.
+        let repeated = whole && preview.starts_with("$ ");
+        let shown: Vec<&str> = preview.lines().skip(usize::from(repeated)).collect();
+        detail.extend(preview_lines(&shown.join("\n"), "      "));
     }
     if let Some(output) = app.tool_outputs.get(&call.id) {
-        let dim = Style::new().dim();
-        lines.extend(
+        detail.extend(
             output_lines(output, app.full_output)
                 .into_iter()
                 .map(|line| Line::styled(format!("      {line}"), dim)),
         );
     }
+    if let Some(outcome) = outcome
+        && !outcome.is_error
+        && detail.is_empty()
+    {
+        head.push(Span::styled(format!("  {}", outcome.summary), dim));
+        return vec![Line::from(head)];
+    }
+    let awaiting = matches!(&app.mode, Mode::Permission { id, .. } if *id == call.id);
+    let mut lines = vec![
+        Line::from(head),
+        outcome_line(outcome, app.spinner, awaiting),
+    ];
+    lines.extend(detail);
     lines
 }
 
@@ -643,10 +674,12 @@ fn fold_output(lines: &[&str], full: bool) -> Vec<String> {
 }
 
 /// `    ⎿ 31 lines`: dim when it worked, yellow if the user said no, red
-/// `error: …` (first line only) if it failed, and a dim spinner and `running`
-/// while there is no outcome yet.
-fn outcome_line(outcome: Option<&ToolOutcome>, spinner: usize) -> Line<'static> {
+/// `error: …` (first line only) if it failed. With no outcome yet: yellow
+/// `waiting for your answer` while the call is the one being asked about
+/// (`awaiting`), else a dim spinner and `running`.
+fn outcome_line(outcome: Option<&ToolOutcome>, spinner: usize, awaiting: bool) -> Line<'static> {
     let (text, style) = match outcome {
+        None if awaiting => ("waiting for your answer".to_owned(), Style::new().yellow()),
         None => (
             format!("{} running", SPINNER[spinner % SPINNER.len()]),
             Style::new().dim(),
@@ -658,7 +691,11 @@ fn outcome_line(outcome: Option<&ToolOutcome>, spinner: usize) -> Line<'static> 
         }
         Some(outcome) => (outcome.summary.clone(), Style::new().dim()),
     };
-    Line::styled(format!("    ⎿ {text}"), style)
+    // Two spans, so a long outcome wraps under its text.
+    Line::from(vec![
+        Span::styled("    ⎿ ", style),
+        Span::styled(text, style),
+    ])
 }
 
 /// Whether the call was declined rather than failed. The agent marks both as
@@ -686,34 +723,43 @@ fn preview_lines(preview: &str, indent: &str) -> Vec<Line<'static>> {
         .collect()
 }
 
-/// A call's arguments for display. A call that names a `path` shows just
-/// that, unquoted (`notes.txt`): the rest of an edit or write is in its
-/// preview, and would flood the line. A `command` (`bash`) shows just that
-/// too, as a JSON string so its quotes and newlines stay on one line, cut
-/// after [`COMMAND_CHARS`] characters; the preview has all of it. Otherwise
-/// the values of the JSON object, as JSON, comma-separated. Anything else is
+/// A call's arguments for display, and whether that is all of them. A
+/// search (`grep`) shows its pattern, then its path and glob if it has them.
+/// A call that names a `path` shows just that, unquoted (`notes.txt`): the rest of
+/// an edit or write is in its preview, and would flood the line. A `command`
+/// (`bash`) shows just that too, as typed but on one line and cut after
+/// [`COMMAND_CHARS`] characters; the preview has all of it. Otherwise the
+/// values of the JSON object, as JSON, comma-separated. Anything else is
 /// shown as it came.
-fn call_arguments(arguments: &str) -> String {
+fn call_arguments(arguments: &str) -> (String, bool) {
     match serde_json::from_str::<Value>(arguments) {
+        // A search shows what it looks for, then where: `"TODO", src, *.rs`.
+        Ok(Value::Object(map)) if map.get("pattern").is_some_and(Value::is_string) => {
+            let text = |key: &str| map.get(key).and_then(Value::as_str);
+            let mut shown = vec![format!("{:?}", text("pattern").unwrap_or_default())];
+            shown.extend(text("path").filter(|path| *path != ".").map(str::to_owned));
+            shown.extend(text("glob").map(str::to_owned));
+            (shown.join(", "), false)
+        }
         Ok(Value::Object(map)) => match (map.get("path"), map.get("command")) {
-            (Some(Value::String(path)), _) => path.clone(),
-            (Some(path), _) => path.to_string(),
+            (Some(Value::String(path)), _) => (path.clone(), false),
+            (Some(path), _) => (path.to_string(), false),
             (None, Some(Value::String(command))) => {
-                let shown = if command.chars().count() > COMMAND_CHARS {
-                    let cut: String = command.chars().take(COMMAND_CHARS).collect();
-                    format!("{cut}…")
+                let one_line = command.split_whitespace().collect::<Vec<_>>().join(" ");
+                if one_line.chars().count() > COMMAND_CHARS {
+                    let cut: String = one_line.chars().take(COMMAND_CHARS).collect();
+                    (format!("{cut}…"), false)
                 } else {
-                    command.clone()
-                };
-                Value::String(shown).to_string()
+                    let whole = !command.trim().contains('\n');
+                    (one_line, whole)
+                }
             }
-            _ => map
-                .values()
-                .map(Value::to_string)
-                .collect::<Vec<_>>()
-                .join(", "),
+            _ => {
+                let values: Vec<String> = map.values().map(Value::to_string).collect();
+                (values.join(", "), false)
+            }
         },
-        _ => arguments.to_owned(),
+        _ => (arguments.to_owned(), false),
     }
 }
 
@@ -740,7 +786,8 @@ fn draw_input(frame: &mut Frame, area: Rect, app: &App) {
     };
     let block = rounded()
         .border_style(Style::new().fg(color))
-        .title(Span::styled(title, Style::new().fg(color).bold()));
+        .title(Span::styled(title, Style::new().fg(color).bold()))
+        .padding(Padding::horizontal(1));
     let inner = block.inner(area);
     frame.render_widget(block, area);
     frame.render_widget(&app.input, inner);
@@ -1011,11 +1058,18 @@ fn draw_confirm(frame: &mut Frame, area: Rect, model: &ModelInfo) {
 /// bottom border. The change itself is not repeated: the transcript shows it
 /// under the call's tool line.
 fn draw_permission_prompt(frame: &mut Frame, area: Rect, name: &str, scope: &str, selected: usize) {
+    // Borders, padding and the `❯ ` marker take six columns; a long scope
+    // (a whole command) is cut rather than run under the border.
+    let room = usize::from(area.width).saturating_sub(6);
     let lines: Vec<Line> = PermissionOption::ALL
         .iter()
         .enumerate()
         .map(|(i, option)| {
-            let label = option.label(scope);
+            let mut label = option.label(scope);
+            if label.chars().count() > room {
+                label = label.chars().take(room.saturating_sub(1)).collect();
+                label.push('…');
+            }
             if i == selected {
                 Line::styled(format!("❯ {label}"), HIGHLIGHT.bold())
             } else {
