@@ -26,7 +26,7 @@ use serde_json::Value;
 
 use crate::{
     app::{
-        App, LOGIN_PROVIDERS, LoginStep, Mode, ModelStatus, PermissionOption, ReplyEnd,
+        App, Command, LOGIN_PROVIDERS, LoginStep, Mode, ModelStatus, PermissionOption, ReplyEnd,
         ToolOutcome, Usage,
     },
     markdown, torus,
@@ -105,7 +105,12 @@ pub fn draw(frame: &mut Frame, app: &App) {
     draw_status(frame, status, app);
 
     match &app.mode {
-        Mode::Normal => draw_input(frame, bottom, app),
+        Mode::Normal => {
+            draw_input(frame, bottom, app);
+            if let Some(selected) = app.suggestion {
+                draw_suggestions(frame, transcript, &app.suggestions(), selected);
+            }
+        }
         Mode::Picker { models, selected } => {
             draw_input(frame, bottom, app);
             let places: Vec<(String, String)> = models
@@ -791,6 +796,63 @@ fn draw_input(frame: &mut Frame, area: Rect, app: &App) {
     let inner = block.inner(area);
     frame.render_widget(block, area);
     frame.render_widget(&app.input, inner);
+}
+
+/// The most rows the command list shows at once: all the commands where
+/// the screen has room. On a shorter screen it scrolls.
+const SUGGESTION_ROWS: usize = 16;
+
+/// The keys of the command list, in its bottom border.
+const SUGGESTION_HINT: &str = " ↑↓ move · Tab complete · Enter run · Esc close ";
+
+/// The command list, shown while a `/command` is typed: one row per command
+/// that fits what is typed, `/name [args]` then what it does (dim), the
+/// `selected` row reversed. It sits on the input box's top-left corner, over
+/// the bottom of `area` (the transcript).
+fn draw_suggestions(frame: &mut Frame, area: Rect, commands: &[&Command], selected: usize) {
+    let usage = |command: &Command| {
+        let gap = if command.args.is_empty() { "" } else { " " };
+        format!("/{}{gap}{}", command.name, command.args)
+    };
+    let usage_width = commands
+        .iter()
+        .map(|command| usage(command).chars().count())
+        .max()
+        .unwrap_or(0);
+    let rows: Vec<Line> = commands
+        .iter()
+        .map(|command| {
+            Line::from(vec![
+                Span::raw(format!(" {:<usage_width$}  ", usage(command))),
+                Span::styled(format!("{} ", command.about), Style::new().dim()),
+            ])
+        })
+        .collect();
+    let content_width = rows
+        .iter()
+        .map(Line::width)
+        .chain([SUGGESTION_HINT.chars().count()])
+        .max()
+        .unwrap_or(0);
+    let width = u16::try_from(content_width + 2)
+        .unwrap_or(u16::MAX)
+        .min(area.width);
+    let height = u16::try_from(rows.len().min(SUGGESTION_ROWS) + 2)
+        .unwrap_or(u16::MAX)
+        .min(area.height);
+    let popup = Rect {
+        x: area.x,
+        y: area.bottom() - height,
+        width,
+        height,
+    };
+    let block = rounded()
+        .border_style(Style::new().cyan())
+        .title_bottom(SUGGESTION_HINT.dim());
+    let list = List::new(rows.into_iter().map(ListItem::new)).highlight_style(HIGHLIGHT);
+    let mut state = ListState::default().with_selected(Some(selected));
+    frame.render_widget(Clear, popup);
+    frame.render_stateful_widget(list.block(block), popup, &mut state);
 }
 
 /// Where a model runs, for the model list: `local`, `Anthropic`, or the

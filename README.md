@@ -124,6 +124,9 @@ grows as you type and pasted text keeps its line breaks. In a terminal that
 cannot tell Shift+Enter from Enter, use Alt+Enter, Ctrl+J, or end the line
 with `\` and press Enter.
 
+Typing `/` opens the list of commands and narrows it as you type: ↑/↓ move,
+Tab completes the highlighted one, Enter runs it, Esc closes the list.
+
 Keys: Esc cancels the running turn and Ctrl+O toggles full command output. The
 mouse wheel and the ↑/↓ keys scroll the transcript, PageUp and PageDown scroll
 further, and End returns to the bottom. Text selection with the mouse works as

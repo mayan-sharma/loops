@@ -341,8 +341,44 @@ impl PermissionOption {
     }
 }
 
+/// A slash command, as the list shown while one is typed describes it.
+#[derive(Debug, PartialEq, Eq)]
+pub struct Command {
+    /// What follows the `/`.
+    pub name: &'static str,
+    /// The arguments it takes, as `/help` writes them; empty for none.
+    pub args: &'static str,
+    /// What it does, in a few words.
+    pub about: &'static str,
+}
+
+/// Every slash command, in the order the list shows them.
+pub const COMMANDS: [Command; 16] = [
+    command("model", "", "pick a model"),
+    command("connect", "[ip] [name]", "use models on another machine"),
+    command("disconnect", "", "forget that machine"),
+    command("sessions", "", "resume a saved session"),
+    command("new", "", "start a new session"),
+    command("clear", "", "start a new session"),
+    command("context", "", "tokens used and left"),
+    command("compact", "", "summarise the chat to free the window"),
+    command("think", "[level]", "how much the model thinks"),
+    command("max-tokens", "[n]", "cap each reply"),
+    command("unload", "", "unload the current local model"),
+    command("login", "", "add an Anthropic API key"),
+    command("logout", "", "remove the saved key"),
+    command("help", "", "list commands and keys"),
+    command("quit", "", "exit"),
+    command("exit", "", "exit"),
+];
+
+/// One entry of [`COMMANDS`].
+const fn command(name: &'static str, args: &'static str, about: &'static str) -> Command {
+    Command { name, args, about }
+}
+
 /// Text pushed into the transcript by `/help`.
-const HELP_TEXT: &str = "commands:\n  /help             show this list\n  /model            pick a model: local, on a connected machine, or Claude\n  /unload           unload the current model\n  /login            sign in to a provider (Anthropic)\n  /logout           remove the saved Anthropic key\n  /connect [ip]     use models on another machine (vLLM, Ollama, LM Studio)\n                    add a name to label it: /connect 10.0.0.5 spark\n  /disconnect       forget that machine\n  /clear            start a new session; the old one stays saved\n  /new              start a new session (same as /clear)\n  /sessions         list this directory's sessions and resume one\n  /context          tokens used and left in the model's window\n  /compact          summarise the chat so far to free the window\n  /think [level]    how much the model thinks: off, low, medium, high, default\n  /max-tokens [n]   cap each reply at n tokens (off for no cap)\n  /quit (or /exit)  exit (also Ctrl+C or Ctrl+D)\nkeys:\n  Esc               cancel the running turn\n  Ctrl+O            show full command output (toggle)\n  Shift+Enter       new line in your message (or Alt+Enter, Ctrl+J, \\ then Enter)\n  wheel or ↑/↓      scroll the transcript (PageUp/PageDown: more, End: bottom)\n  ↑/↓ + Enter       answer a permission prompt (1/2/3 also work)\ntools the model can use (inside this directory):\n  read_file, list_files, grep   read only; never ask\n  edit_file, write_file, bash   change things; ask first\n  \"don't ask again\" for bash is per exact command\n  AGENTS.md in the working directory is read at start and sent to the model";
+const HELP_TEXT: &str = "commands:\n  /help             show this list\n  /model            pick a model: local, on a connected machine, or Claude\n  /unload           unload the current model\n  /login            sign in to a provider (Anthropic)\n  /logout           remove the saved Anthropic key\n  /connect [ip]     use models on another machine (vLLM, Ollama, LM Studio)\n                    add a name to label it: /connect 10.0.0.5 spark\n  /disconnect       forget that machine\n  /clear            start a new session; the old one stays saved\n  /new              start a new session (same as /clear)\n  /sessions         list this directory's sessions and resume one\n  /context          tokens used and left in the model's window\n  /compact          summarise the chat so far to free the window\n  /think [level]    how much the model thinks: off, low, medium, high, default\n  /max-tokens [n]   cap each reply at n tokens (off for no cap)\n  /quit (or /exit)  exit (also Ctrl+C or Ctrl+D)\nkeys:\n  Esc               cancel the running turn\n  Ctrl+O            show full command output (toggle)\n  /                 lists commands as you type: Tab completes, Enter runs\n  Shift+Enter       new line in your message (or Alt+Enter, Ctrl+J, \\ then Enter)\n  wheel or ↑/↓      scroll the transcript (PageUp/PageDown: more, End: bottom)\n  ↑/↓ + Enter       answer a permission prompt (1/2/3 also work)\ntools the model can use (inside this directory):\n  read_file, list_files, grep   read only; never ask\n  edit_file, write_file, bash   change things; ask first\n  \"don't ask again\" for bash is per exact command\n  AGENTS.md in the working directory is read at start and sent to the model";
 
 /// Said when something must wait for the current turn (or `/compact`).
 const BUSY_TEXT: &str = "a turn is running; wait for it or press Esc to cancel";
@@ -426,6 +462,13 @@ pub struct App {
     /// Whether command output is drawn whole rather than folded to its first
     /// and last lines; Ctrl+O toggles it.
     pub full_output: bool,
+    /// The highlighted row of the command list, which is open while a
+    /// `/command` is being typed (see [`App::suggestions`]); `None` while it
+    /// is closed.
+    pub suggestion: Option<usize>,
+    /// Set by Esc on the command list: it stays closed until the box no
+    /// longer holds the start of a command.
+    suggestions_dismissed: bool,
     /// Permission scopes the user allowed for the rest of the run
     /// ([`PermissionOption::AlwaysAllow`] in the prompt): tool names, and
     /// `bash: <command>` for single commands.
@@ -545,6 +588,8 @@ impl App {
             tool_previews: HashMap::new(),
             tool_outputs: HashMap::new(),
             full_output: false,
+            suggestion: None,
+            suggestions_dismissed: false,
             always_allowed: HashSet::new(),
             context_length: None,
             thinking: Thinking::Default,
@@ -658,6 +703,48 @@ impl App {
             .modifiers
             .intersects(KeyModifiers::SHIFT | KeyModifiers::ALT);
 
+        // While the command list is open it takes the keys that pick from it.
+        if let Some(selected) = self.suggestion {
+            let commands = self.suggestions();
+            let count = commands.len().max(1);
+            match key.code {
+                KeyCode::Up => {
+                    self.suggestion = Some((selected + count - 1) % count);
+                    return;
+                }
+                KeyCode::Down => {
+                    self.suggestion = Some((selected + 1) % count);
+                    return;
+                }
+                // Tab writes the command out, ready for its arguments.
+                KeyCode::Tab => {
+                    if let Some(command) = commands.get(selected) {
+                        let gap = if command.args.is_empty() { "" } else { " " };
+                        self.input.clear();
+                        self.input.insert_str(format!("/{}{gap}", command.name));
+                    }
+                    self.refresh_suggestions();
+                    return;
+                }
+                // Enter runs it as it is; every argument is optional.
+                KeyCode::Enter if !newline_modifier => {
+                    if let Some(command) = commands.get(selected) {
+                        self.input.clear();
+                        self.input.insert_str(format!("/{}", command.name));
+                    }
+                    self.submit();
+                    self.refresh_suggestions();
+                    return;
+                }
+                KeyCode::Esc => {
+                    self.suggestions_dismissed = true;
+                    self.refresh_suggestions();
+                    return;
+                }
+                _ => {}
+            }
+        }
+
         match key.code {
             KeyCode::Char('o') if key.modifiers.contains(KeyModifiers::CONTROL) => {
                 self.full_output = !self.full_output;
@@ -703,6 +790,43 @@ impl App {
                 self.input.input(key);
             }
         }
+        self.refresh_suggestions();
+    }
+
+    /// The commands the box's text could become, best first: those whose
+    /// name starts with what follows the `/`, then those that only contain
+    /// it. Empty unless the box is taking a message and holds a `/` and the
+    /// start of one word, so the list closes once arguments are typed.
+    pub fn suggestions(&self) -> Vec<&'static Command> {
+        let [line] = self.input.lines() else {
+            return Vec::new();
+        };
+        let typed = match line.strip_prefix('/') {
+            Some(typed) if self.mode == Mode::Normal && !typed.contains(char::is_whitespace) => {
+                typed.to_lowercase()
+            }
+            _ => return Vec::new(),
+        };
+        let starts = COMMANDS.iter().filter(|c| c.name.starts_with(&typed));
+        let contains = COMMANDS
+            .iter()
+            .filter(|c| !c.name.starts_with(&typed) && c.name.contains(&typed));
+        starts.chain(contains).collect()
+    }
+
+    /// Opens, moves or closes the command list to fit the box's text. Called
+    /// after anything that changes it.
+    fn refresh_suggestions(&mut self) {
+        let count = self.suggestions().len();
+        // Esc holds only until the box stops being the start of a command.
+        if !self.input.lines().concat().starts_with('/') {
+            self.suggestions_dismissed = false;
+        }
+        self.suggestion = if count == 0 || self.suggestions_dismissed {
+            None
+        } else {
+            Some(self.suggestion.unwrap_or(0).min(count - 1))
+        };
     }
 
     /// Whether the cursor is at the end of a line that ends in `\`.
@@ -725,6 +849,7 @@ impl App {
             self.input
                 .insert_str(text.replace("\r\n", "\n").replace('\r', "\n"));
         }
+        self.refresh_suggestions();
     }
 
     /// An upper bound on the transcript's height in rows, so PageUp cannot
