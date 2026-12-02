@@ -60,6 +60,10 @@ pub const DEFAULT_MAX_ITERATIONS: usize = 20;
 /// turn stops before sending.
 pub const MIN_REPLY_TOKENS: u64 = 256;
 
+/// Tokens always held back from a reply's cap, on top of the share of the
+/// guessed part of the request (see [`reply_room`]).
+const GUESS_MARGIN: u64 = 64;
+
 /// How many times one reply cut off at the output limit is continued before
 /// the turn gives up.
 pub const MAX_CONTINUATIONS: u32 = 2;
@@ -369,7 +373,7 @@ impl Agent {
                         "too full to compact: about {used} of {window} tokens used; /clear to start over"
                     );
                 }
-                cap.min(window - used)
+                cap.min(reply_room(conversation, used, window))
             }
             None => cap,
         };
@@ -677,7 +681,7 @@ fn request_options(
                 options
                     .max_output_tokens
                     .unwrap_or(u64::MAX)
-                    .min(window - used),
+                    .min(reply_room(conversation, used, window)),
             )
         }
         None => options.max_output_tokens,
@@ -687,6 +691,22 @@ fn request_options(
         user_max_tokens: options.max_output_tokens,
         thinking: options.thinking,
     })
+}
+
+/// The most tokens a reply may be capped at, for a request of about `used`
+/// tokens in a `window`: what is left, less a margin for how wrong `used` may
+/// be. Only the part the server has not counted yet is a guess (characters
+/// divided by four), so the margin is half of that part and
+/// [`GUESS_MARGIN`]. Without it a server that adds the prompt and the cap up
+/// exactly (vLLM does) refuses a request that is over by a single token.
+/// Never less than [`MIN_REPLY_TOKENS`], or the cap itself would cut every
+/// reply short.
+fn reply_room(conversation: &Conversation, used: u64, window: u64) -> u64 {
+    let counted = conversation.token_mark().map_or(0, |(_, tokens)| tokens);
+    let guessed = used.saturating_sub(counted);
+    let margin = guessed / 2 + GUESS_MARGIN;
+    let left = window.saturating_sub(used);
+    left.saturating_sub(margin).max(MIN_REPLY_TOKENS.min(left))
 }
 
 /// Sets the token mark after a round whose request carried the first `sent`
