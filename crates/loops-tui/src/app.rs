@@ -1172,6 +1172,12 @@ impl App {
     /// follows the address is the machine's name. The address step stays
     /// open either way.
     fn check_address(&mut self, typed: &str) {
+        // A command typed at the address prompt is meant as a command.
+        if let Some(command) = typed.trim().strip_prefix('/') {
+            self.end_login();
+            self.run_command(command);
+            return;
+        }
         let Some(router) = &self.router else {
             return;
         };
@@ -1252,8 +1258,8 @@ impl App {
 
     /// Applies the result of an address check; results of any check but the
     /// running one are dropped. On success `/connect` ends and the model list
-    /// opens, the server's models in it; on failure it says why and waits
-    /// for another address.
+    /// opens, the server's models in it; on failure it says why and goes back
+    /// to the normal prompt, so every command works again straight away.
     fn on_connect_result(&mut self, id: u64, result: Result<(String, String), String>) {
         let Mode::Login(LoginStep::Address { id: step_id, abort }) = &mut self.mode else {
             return;
@@ -1269,10 +1275,11 @@ impl App {
                 self.spawn_list();
             }
             Err(err) => {
-                // Open to typing again, for another address.
-                self.input.set_placeholder_text(self.address_placeholder());
-                self.show_cursor(true);
+                // Not left waiting for another address: the box would take
+                // the next thing typed, a command included, for one.
+                self.end_login();
                 self.say(format!("error: {err}"));
+                self.say("nothing was changed · /connect to try again");
             }
         }
     }
@@ -1353,6 +1360,14 @@ impl App {
         let text = self.input.lines().concat();
         let key = text.trim();
         if key.is_empty() {
+            return;
+        }
+        // A command typed at the key prompt is meant as a command.
+        if let Some(command) = key.strip_prefix('/') {
+            let command = command.to_owned();
+            self.end_login();
+            self.restore_saved_key();
+            self.run_command(&command);
             return;
         }
         let Some(router) = &self.router else {
