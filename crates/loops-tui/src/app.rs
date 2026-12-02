@@ -378,7 +378,7 @@ const fn command(name: &'static str, args: &'static str, about: &'static str) ->
 }
 
 /// Text pushed into the transcript by `/help`.
-const HELP_TEXT: &str = "commands:\n  /help             show this list\n  /model            pick a model: local, on a connected machine, or Claude\n  /unload           unload the current model\n  /login            sign in to a provider (Anthropic)\n  /logout           remove the saved Anthropic key\n  /connect [ip]     use models on another machine (vLLM, Ollama, LM Studio)\n                    add a name to label it: /connect 10.0.0.5 spark\n  /disconnect       forget that machine\n  /clear            start a new session; the old one stays saved\n  /new              start a new session (same as /clear)\n  /sessions         list this directory's sessions and resume one\n  /context          tokens used and left in the model's window\n  /compact          summarise the chat so far to free the window\n  /think [level]    how much the model thinks: off, low, medium, high, default\n  /max-tokens [n]   cap each reply at n tokens (off for no cap)\n  /quit (or /exit)  exit (also Ctrl+C or Ctrl+D)\nkeys:\n  Esc               cancel the running turn\n  Ctrl+O            show full command output (toggle)\n  /                 lists commands as you type: Tab completes, Enter runs\n  Shift+Enter       new line in your message (or Alt+Enter, Ctrl+J, \\ then Enter)\n  wheel or ↑/↓      scroll the transcript (PageUp/PageDown: more, End: bottom)\n  ↑/↓ + Enter       answer a permission prompt (1/2/3 also work)\ntools the model can use (inside this directory):\n  read_file, list_files, grep   read only; never ask\n  edit_file, write_file, bash   change things; ask first\n  \"don't ask again\" for bash is per exact command\n  AGENTS.md in the working directory is read at start and sent to the model";
+const HELP_TEXT: &str = "commands:\n  /help             show this list\n  /model            pick a model: local, on a connected machine, or Claude\n  /unload           unload the current model\n  /login            sign in to a provider (Anthropic)\n  /logout           remove the saved Anthropic key\n  /connect [ip]     use models on another machine (vLLM, Ollama, LM Studio)\n                    add a name to label it: /connect 10.0.0.5 spark\n  /disconnect       forget that machine\n  /clear            start a new session; the old one stays saved\n  /new              start a new session (same as /clear)\n  /sessions         list this directory's sessions and resume one\n  /context          tokens used and left in the model's window\n  /compact          summarise the chat so far to free the window\n  /think [level]    how much the model thinks: off, low, medium, high, default\n  /max-tokens [n]   cap each reply at n tokens (off for no cap)\n  /quit (or /exit)  exit (also Ctrl+C or Ctrl+D)\nkeys:\n  Esc               cancel the running turn\n  Ctrl+O            show full command output (toggle)\n  /                 lists commands as you type: Tab completes, Enter runs\n  Cmd+Delete        delete back to the start of the line (Ctrl+U); Ctrl+Z undoes\n  Shift+Enter       new line in your message (or Alt+Enter, Ctrl+J, \\ then Enter)\n  wheel or ↑/↓      scroll the transcript (PageUp/PageDown: more, End: bottom)\n  ↑/↓ + Enter       answer a permission prompt (1/2/3 also work)\ntools the model can use (inside this directory):\n  read_file, list_files, grep   read only; never ask\n  edit_file, write_file, bash   change things; ask first\n  \"don't ask again\" for bash is per exact command\n  AGENTS.md in the working directory is read at start and sent to the model";
 
 /// Said when something must wait for the current turn (or `/compact`).
 const BUSY_TEXT: &str = "a turn is running; wait for it or press Esc to cancel";
@@ -786,6 +786,24 @@ impl App {
             }
             // End scrolls back to the bottom; once there it is the input box's.
             KeyCode::End if self.scroll_up > 0 => self.scroll_up = 0,
+            // Cmd+Delete on a Mac deletes back to the start of the line. A
+            // terminal sends it as Ctrl+U, as a shell expects, or as
+            // Backspace with the Cmd key where it reports modifiers. The
+            // text area would take Ctrl+U for undo, which un-types what was
+            // typed before instead; undo is Ctrl+Z here.
+            KeyCode::Char('u') if key.modifiers.contains(KeyModifiers::CONTROL) => {
+                self.input.delete_line_by_head();
+            }
+            KeyCode::Backspace
+                if key
+                    .modifiers
+                    .intersects(KeyModifiers::SUPER | KeyModifiers::META) =>
+            {
+                self.input.delete_line_by_head();
+            }
+            KeyCode::Char('z') if key.modifiers.contains(KeyModifiers::CONTROL) => {
+                self.input.undo();
+            }
             _ => {
                 self.input.input(key);
             }
