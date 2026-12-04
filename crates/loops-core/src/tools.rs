@@ -2,7 +2,9 @@
 //!
 //! A [`Tool`] describes itself with a [`ToolSpec`] (name, description, JSON
 //! schema of its arguments) and runs on the raw JSON arguments string the model
-//! produced. A [`ToolSet`] is the list handed to the agent loop.
+//! produced, handing back a [`ToolOutput`]: text, and for a tool that looks at
+//! something, a picture. A [`ToolSet`] is the list handed to the agent loop.
+//! The tools that drive a browser are in [`crate::browser`].
 //!
 //! Three shipped tools only read (`read_file`, `list_files`, `grep`); two change files
 //! (`edit_file`, `write_file`); one runs shell commands (`bash`). A tool that
@@ -29,7 +31,7 @@ use serde::{Deserialize, de::DeserializeOwned};
 use serde_json::{Value, json};
 use tokio::io::{AsyncRead, AsyncReadExt};
 
-use crate::backend::BoxFuture;
+use crate::{Image, backend::BoxFuture};
 
 /// Most file lines `read_file` returns.
 const READ_MAX_LINES: usize = 400;
@@ -77,6 +79,25 @@ pub struct ToolSpec {
     pub parameters: Value,
 }
 
+/// What a tool hands back to the model.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct ToolOutput {
+    /// What the model reads. Never left empty by the shipped tools.
+    pub text: String,
+    /// What the tool saw, for one that looks (a screenshot); usually none.
+    pub images: Vec<Image>,
+}
+
+/// Text alone, as every tool that does not look returns.
+impl From<String> for ToolOutput {
+    fn from(text: String) -> Self {
+        Self {
+            text,
+            images: Vec::new(),
+        }
+    }
+}
+
 /// Something the model can ask the harness to do.
 pub trait Tool: Send + Sync {
     /// Name, description and argument schema.
@@ -84,9 +105,9 @@ pub trait Tool: Send + Sync {
 
     /// Runs the tool on `arguments`, the raw JSON string from the model. An
     /// error is reported to the model as the result; it does not end the turn.
-    fn run(&self, arguments: &str) -> BoxFuture<'_, Result<String>>;
+    fn run(&self, arguments: &str) -> BoxFuture<'_, Result<ToolOutput>>;
 
-    /// A few words about a successful `output`, for the transcript.
+    /// A few words about the text of a successful `output`, for the transcript.
     fn summarize(&self, output: &str) -> String {
         format!("{} lines", output.lines().count())
     }
@@ -165,6 +186,13 @@ impl ToolSet {
         Self::new(tools)
     }
 
+    /// This set with `more` after its own tools.
+    pub fn with(&self, more: Vec<Arc<dyn Tool>>) -> Self {
+        let mut tools = self.tools.clone();
+        tools.extend(more);
+        Self::new(tools)
+    }
+
     /// Whether the set has a tool called `name`.
     pub fn has(&self, name: &str) -> bool {
         self.find(name).is_ok()
@@ -177,7 +205,7 @@ impl ToolSet {
 
     /// Runs the tool called `name`. An unknown name is an error like any other,
     /// so the model reads "unknown tool" as the result instead of the turn failing.
-    pub async fn run(&self, name: &str, arguments: &str) -> Result<String> {
+    pub async fn run(&self, name: &str, arguments: &str) -> Result<ToolOutput> {
         self.find(name)?.run(arguments).await
     }
 
@@ -263,12 +291,12 @@ impl Tool for ReadFile {
         }
     }
 
-    fn run(&self, arguments: &str) -> BoxFuture<'_, Result<String>> {
+    fn run(&self, arguments: &str) -> BoxFuture<'_, Result<ToolOutput>> {
         let args = parse_args::<ReadArgs>(arguments);
         Box::pin(async move {
             let args = args?;
             let (_, text) = read_text(&self.root, &args.path).await?;
-            Ok(numbered(&text, args.offset, args.limit))
+            Ok(numbered(&text, args.offset, args.limit).into())
         })
     }
 
@@ -355,7 +383,7 @@ impl Tool for ListFiles {
         }
     }
 
-    fn run(&self, arguments: &str) -> BoxFuture<'_, Result<String>> {
+    fn run(&self, arguments: &str) -> BoxFuture<'_, Result<ToolOutput>> {
         let args = parse_args::<ListArgs>(arguments);
         Box::pin(async move {
             let path = args?.path;
@@ -373,7 +401,7 @@ impl Tool for ListFiles {
                 names.push(if is_dir { format!("{name}/") } else { name });
             }
             names.sort();
-            Ok(names.join("\n"))
+            Ok(names.join("\n").into())
         })
     }
 
@@ -431,7 +459,7 @@ impl Tool for Grep {
         }
     }
 
-    fn run(&self, arguments: &str) -> BoxFuture<'_, Result<String>> {
+    fn run(&self, arguments: &str) -> BoxFuture<'_, Result<ToolOutput>> {
         let args = parse_args::<GrepArgs>(arguments);
         Box::pin(async move {
             let args = args?;
@@ -450,6 +478,7 @@ impl Tool for Grep {
             let search = move || search_files(&root, files, &pattern, &args);
             tokio::task::spawn_blocking(search)
                 .await
+                .map(ToolOutput::from)
                 .context("the search stopped early")
         })
     }
@@ -762,7 +791,7 @@ impl Tool for EditFile {
         }
     }
 
-    fn run(&self, arguments: &str) -> BoxFuture<'_, Result<String>> {
+    fn run(&self, arguments: &str) -> BoxFuture<'_, Result<ToolOutput>> {
         let args = parse_args::<EditArgs>(arguments);
         Box::pin(async move {
             let args = args?;
@@ -778,11 +807,12 @@ impl Tool for EditFile {
             tokio::fs::write(&full, text)
                 .await
                 .with_context(|| format!("writing {}", args.path))?;
-            Ok(format!(
+            let done = format!(
                 "replaced {} with {} at line {line}",
                 count_lines(old.lines().count()),
                 new.lines().count()
-            ))
+            );
+            Ok(done.into())
         })
     }
 
@@ -905,7 +935,7 @@ impl Tool for WriteFile {
         }
     }
 
-    fn run(&self, arguments: &str) -> BoxFuture<'_, Result<String>> {
+    fn run(&self, arguments: &str) -> BoxFuture<'_, Result<ToolOutput>> {
         let args = parse_args::<WriteArgs>(arguments);
         Box::pin(async move {
             let WriteArgs { path, content } = args?;
@@ -918,10 +948,8 @@ impl Tool for WriteFile {
             tokio::fs::write(&full, &content)
                 .await
                 .with_context(|| format!("writing {path}"))?;
-            Ok(format!(
-                "wrote {path} ({})",
-                count_lines(content.lines().count())
-            ))
+            let done = format!("wrote {path} ({})", count_lines(content.lines().count()));
+            Ok(done.into())
         })
     }
 
@@ -1097,11 +1125,11 @@ impl Tool for Bash {
         }
     }
 
-    fn run(&self, arguments: &str) -> BoxFuture<'_, Result<String>> {
+    fn run(&self, arguments: &str) -> BoxFuture<'_, Result<ToolOutput>> {
         let args = BashArgs::parse(arguments);
         Box::pin(async move {
             let (command, timeout) = args?;
-            self.execute(&command, timeout).await
+            self.execute(&command, timeout).await.map(ToolOutput::from)
         })
     }
 
@@ -1293,7 +1321,7 @@ fn git_exec_path() -> Option<PathBuf> {
 }
 
 /// Every file called `file` in a directory on PATH, in PATH order.
-fn on_path(file: &str) -> Vec<PathBuf> {
+pub(crate) fn on_path(file: &str) -> Vec<PathBuf> {
     let Some(path) = std::env::var_os("PATH") else {
         return Vec::new();
     };
@@ -1323,7 +1351,7 @@ fn count_lines(n: usize) -> String {
 
 /// Parses a tool's JSON arguments. Empty text counts as `{}`: some models send
 /// that for a call with no arguments.
-fn parse_args<T: DeserializeOwned>(arguments: &str) -> Result<T> {
+pub(crate) fn parse_args<T: DeserializeOwned>(arguments: &str) -> Result<T> {
     let arguments = if arguments.trim().is_empty() {
         "{}"
     } else {

@@ -77,7 +77,9 @@ use loops_core::{
     anthropic::HTTP_TIMEOUT,
     auth::{self, ANTHROPIC, Credentials, LAST_MODEL, REMOTE, REMOTE_NAME, REMOTE_SERVERS},
     backend::{Provider, Router},
+    browser::{self, Browser},
     chat::Thinking,
+    desktop::Desktop,
     lmstudio::{ModelInfo, ModelState},
     remote::{self, Address, Remote},
     session::{Session, SessionStore, SessionSummary, title_from, unix_now},
@@ -353,7 +355,7 @@ pub struct Command {
 }
 
 /// Every slash command, in the order the list shows them.
-pub const COMMANDS: [Command; 16] = [
+pub const COMMANDS: [Command; 18] = [
     command("model", "", "pick a model"),
     command("connect", "[ip] [name]", "use models on another machine"),
     command("disconnect", "", "forget that machine"),
@@ -364,6 +366,8 @@ pub const COMMANDS: [Command; 16] = [
     command("compact", "", "summarise the chat to free the window"),
     command("think", "[level]", "how much the model thinks"),
     command("max-tokens", "[n]", "cap each reply"),
+    command("browser", "[on|off]", "let the model use a Chrome window"),
+    command("computer", "[on|off]", "let the model use your screen"),
     command("unload", "", "unload the current local model"),
     command("login", "", "add an Anthropic API key"),
     command("logout", "", "remove the saved key"),
@@ -378,7 +382,7 @@ const fn command(name: &'static str, args: &'static str, about: &'static str) ->
 }
 
 /// Text pushed into the transcript by `/help`.
-const HELP_TEXT: &str = "commands:\n  /help             show this list\n  /model            pick a model: local, on a connected machine, or Claude\n  /unload           unload the current model\n  /login            sign in to a provider (Anthropic)\n  /logout           remove the saved Anthropic key\n  /connect [ip]     use models on another machine (vLLM, Ollama, LM Studio)\n                    add a name to label it: /connect 10.0.0.5 spark\n  /disconnect       forget that machine\n  /clear            start a new session; the old one stays saved\n  /new              start a new session (same as /clear)\n  /sessions         list this directory's sessions and resume one\n  /context          tokens used and left in the model's window\n  /compact          summarise the chat so far to free the window\n  /think [level]    how much the model thinks: off, low, medium, high, default\n  /max-tokens [n]   cap each reply at n tokens (off for no cap)\n  /quit (or /exit)  exit (also Ctrl+C or Ctrl+D)\nkeys:\n  Esc               cancel the running turn\n  Ctrl+O            show full command output (toggle)\n  /                 lists commands as you type: Tab completes, Enter runs\n  Cmd+Delete        delete back to the start of the line (Ctrl+U); Ctrl+Z undoes\n  Shift+Enter       new line in your message (or Alt+Enter, Ctrl+J, \\ then Enter)\n  wheel or ↑/↓      scroll the transcript (PageUp/PageDown: more, End: bottom)\n  ↑/↓ + Enter       answer a permission prompt (1/2/3 also work)\ntools the model can use (inside this directory):\n  read_file, list_files, grep   read only; never ask\n  edit_file, write_file, bash   change things; ask first\n  \"don't ask again\" for bash is per exact command\n  AGENTS.md in the working directory is read at start and sent to the model";
+const HELP_TEXT: &str = "commands:\n  /help             show this list\n  /model            pick a model: local, on a connected machine, or Claude\n  /unload           unload the current model\n  /login            sign in to a provider (Anthropic)\n  /logout           remove the saved Anthropic key\n  /connect [ip]     use models on another machine (vLLM, Ollama, LM Studio)\n                    add a name to label it: /connect 10.0.0.5 spark\n  /disconnect       forget that machine\n  /clear            start a new session; the old one stays saved\n  /new              start a new session (same as /clear)\n  /sessions         list this directory's sessions and resume one\n  /context          tokens used and left in the model's window\n  /compact          summarise the chat so far to free the window\n  /think [level]    how much the model thinks: off, low, medium, high, default\n  /max-tokens [n]   cap each reply at n tokens (off for no cap)\n  /browser [on|off] let the model use a Chrome window of its own\n  /computer [on|off] let the model use your screen, mouse and keyboard\n  /quit (or /exit)  exit (also Ctrl+C or Ctrl+D)\nkeys:\n  Esc               cancel the running turn\n  Ctrl+O            show full command output (toggle)\n  /                 lists commands as you type: Tab completes, Enter runs\n  Cmd+Delete        delete back to the start of the line (Ctrl+U); Ctrl+Z undoes\n  Shift+Enter       new line in your message (or Alt+Enter, Ctrl+J, \\ then Enter)\n  wheel or ↑/↓      scroll the transcript (PageUp/PageDown: more, End: bottom)\n  ↑/↓ + Enter       answer a permission prompt (1/2/3 also work)\ntools the model can use (inside this directory):\n  read_file, list_files, grep   read only; never ask\n  edit_file, write_file, bash   change things; ask first\n  \"don't ask again\" for bash is per exact command\n  with /browser on: screenshot, scroll, wait never ask; click, type, key, navigate ask first\n  with /computer on: nothing it does on the screen asks; Esc or your mouse stops it\n  \"don't ask again\" for navigate is per site\n  AGENTS.md in the working directory is read at start and sent to the model";
 
 /// Said when something must wait for the current turn (or `/compact`).
 const BUSY_TEXT: &str = "a turn is running; wait for it or press Esc to cancel";
@@ -412,6 +416,20 @@ const KEY_PLACEHOLDER: &str = "paste your key · Enter to check · Esc to cancel
 
 /// Masks the key in the input box.
 const KEY_MASK: char = '●';
+
+/// Said by `/browser on`, and by `/browser` while the tools are on.
+const BROWSER_ON_TEXT: &str = "browser tools on: the model can use a Chrome window of its own (navigate, click, type, key, scroll, wait, screenshot); click, type, key and navigate ask first";
+
+/// Said by `/computer on`, and by `/computer` while the tools are on.
+const COMPUTER_ON_TEXT: &str = "computer use on: the model can see your main screen and use your mouse and keyboard, without asking before a click or a key. The edges of the screen glow while it does; press Esc or move the mouse to stop it";
+
+/// Said by `/computer off`, and by `/computer` while the tools are off.
+const COMPUTER_OFF_TEXT: &str =
+    "computer use off (/computer on lets the model use your screen, mouse and keyboard)";
+
+/// Said by `/browser off`, and by `/browser` while the tools are off.
+const BROWSER_OFF_TEXT: &str =
+    "browser tools off (/browser on lets the model use a Chrome window of its own)";
 
 /// Said when something must wait for `/unload` to finish.
 const UNLOADING_TEXT: &str = "a model is unloading; wait for it";
@@ -526,7 +544,15 @@ pub struct App {
     /// environment; tests only.
     pub env_key_override: Option<bool>,
     /// The agent loop, and through it the backend for model lists and loads.
+    /// With `/browser on` it is `plain_agent` plus the browser tools.
     agent: Arc<Agent>,
+    /// The agent as the app was given it, without the browser tools.
+    plain_agent: Arc<Agent>,
+    /// Whether the model has the browser tools (`/browser`). Off at start.
+    pub browser_on: bool,
+    /// Whether the model has the screen tools (`/computer`). Off at start,
+    /// and never on together with the browser tools: they share their names.
+    pub computer_on: bool,
     /// Where spawned tasks report back.
     events: mpsc::Sender<AppEvent>,
 }
@@ -610,6 +636,9 @@ impl App {
             router: None,
             creds_path: None,
             env_key_override: None,
+            plain_agent: Arc::clone(&agent),
+            browser_on: false,
+            computer_on: false,
             agent,
             events,
         }
@@ -1664,7 +1693,7 @@ impl App {
             "think" => self.think(arg),
             "max-tokens" => self.max_tokens(arg),
             "model" | "unload" | "clear" | "new" | "compact" | "sessions" | "login" | "logout"
-            | "connect" | "disconnect"
+            | "connect" | "disconnect" | "browser" | "computer"
                 if self.busy() =>
             {
                 self.say(BUSY_TEXT);
@@ -1679,6 +1708,8 @@ impl App {
             "clear" | "new" => self.start_new_session(),
             "sessions" => self.open_sessions(),
             "compact" => self.compact(),
+            "browser" => self.browser(arg),
+            "computer" => self.computer(arg),
             _ => self.say(format!("unknown command: /{name}")),
         }
     }
@@ -1958,6 +1989,84 @@ impl App {
             }
             None => self.say(format!("unknown thinking level: {level}")),
         }
+    }
+
+    /// `/computer`: says whether the model has the screen tools, or with `on`
+    /// or `off` gives or takes them (see [`loops_core::desktop`]). They are
+    /// off at the start of every run, and turning them on is the one time
+    /// the person is asked: after it, nothing the model does on the screen
+    /// asks. Nothing moves until the model first uses a tool. Both change
+    /// what the next request offers, so they wait for a running turn.
+    fn computer(&mut self, switch: Option<&str>) {
+        let on = match switch.map(str::to_ascii_lowercase).as_deref() {
+            None if self.computer_on => return self.say(COMPUTER_ON_TEXT),
+            None => return self.say(COMPUTER_OFF_TEXT),
+            Some("on") => true,
+            Some("off") => false,
+            Some(other) => return self.say(format!("not on or off: {other}")),
+        };
+        if !on {
+            if self.computer_on {
+                self.agent = Arc::clone(&self.plain_agent);
+                self.computer_on = false;
+            }
+            return self.say(COMPUTER_OFF_TEXT);
+        }
+        if self.computer_on {
+            return self.say(COMPUTER_ON_TEXT);
+        }
+        let desktop = match Desktop::new() {
+            Ok(desktop) => Arc::new(desktop),
+            Err(err) => return self.say(format!("{err:#}")),
+        };
+        self.agent = Arc::new(self.plain_agent.with_desktop(desktop));
+        self.computer_on = true;
+        if std::mem::take(&mut self.browser_on) {
+            self.say("browser tools off: computer use takes their place");
+        }
+        self.say(COMPUTER_ON_TEXT);
+    }
+
+    /// `/browser`: says whether the model has the browser tools, or with `on`
+    /// or `off` gives or takes them (see [`loops_core::browser`]). They are
+    /// off at the start of every run. Turning them on starts nothing: Chrome
+    /// opens when the model first uses it. Turning them off closes it. Both
+    /// change what the next request offers, so they wait for a running turn.
+    fn browser(&mut self, switch: Option<&str>) {
+        let on = match switch.map(str::to_ascii_lowercase).as_deref() {
+            None if self.browser_on => return self.say(BROWSER_ON_TEXT),
+            None => return self.say(BROWSER_OFF_TEXT),
+            Some("on") => true,
+            Some("off") => false,
+            Some(other) => return self.say(format!("not on or off: {other}")),
+        };
+        if !on {
+            if self.browser_on {
+                // Dropping the agent drops its browser, which closes Chrome.
+                self.agent = Arc::clone(&self.plain_agent);
+                self.browser_on = false;
+            }
+            return self.say(BROWSER_OFF_TEXT);
+        }
+        if self.browser_on {
+            return self.say(BROWSER_ON_TEXT);
+        }
+        let Some(chrome) = browser::find_chrome() else {
+            return self.say(format!(
+                "no Chrome found: install it, or set {} to a Chrome or Chromium program",
+                browser::CHROME_ENV
+            ));
+        };
+        let Some(profile) = browser::default_profile() else {
+            return self.say("the browser needs a home directory for its profile; there is none");
+        };
+        let browser = Arc::new(Browser::new(chrome, profile, false));
+        self.agent = Arc::new(self.plain_agent.with_browser(browser));
+        self.browser_on = true;
+        if std::mem::take(&mut self.computer_on) {
+            self.say("computer use off: the browser tools take its place");
+        }
+        self.say(BROWSER_ON_TEXT);
     }
 
     /// `/max-tokens`: says the reply cap, or sets it from `value` (`off`

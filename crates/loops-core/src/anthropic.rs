@@ -421,7 +421,8 @@ pub fn anthropic_body(
 }
 
 /// The `messages` array of a request. System and harness messages are left
-/// out; tool results become `tool_result` blocks of a user message. Blank text
+/// out; tool results become `tool_result` blocks of a user message, with any
+/// images the tool returned as `image` blocks inside them. Blank text
 /// is dropped, since the API refuses it. Every run of messages with the same
 /// role becomes one message, since the API wants them to alternate; in a
 /// merged user message the tool results come first.
@@ -447,7 +448,21 @@ pub fn to_anthropic_messages(messages: &[Message]) -> Value {
                     "type": "tool_result",
                     "tool_use_id": message.tool_call_id.as_deref().unwrap_or_default(),
                 });
-                if !message.content.trim().is_empty() {
+                if !message.images.is_empty() {
+                    // What the tool saw (a screenshot) rides with what it said.
+                    let mut parts: Vec<Value> = text_block(&message.content).into_iter().collect();
+                    parts.extend(message.images.iter().map(|image| {
+                        json!({
+                            "type": "image",
+                            "source": {
+                                "type": "base64",
+                                "media_type": image.media_type,
+                                "data": image.data,
+                            },
+                        })
+                    }));
+                    block["content"] = json!(parts);
+                } else if !message.content.trim().is_empty() {
                     block["content"] = json!(message.content);
                 }
                 ("user", vec![block])

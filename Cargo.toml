@@ -20,7 +20,8 @@ ratatui = { version = "0.30.2", features = ["unstable-rendered-line-info"] }
 # Successor of `tui-textarea` (0.7 is pinned to ratatui 0.29 / crossterm 0.28).
 ratatui-textarea = "0.9.4"
 # `io-util` reads a `bash` child's output in chunks; it only adds `bytes`, which `process` already pulls in.
-tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "sync", "time", "process", "fs", "io-util"] }
+# `net` is the socket to Chrome's DevTools port; reqwest already turns it on.
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "sync", "time", "process", "fs", "io-util", "net"] }
 
 # Default features off: they pull in rustls + aws-lc-rs (a C build) and system-proxy
 # lookup. TLS for cloud APIs comes from `native-tls` instead: the OS's own stack
@@ -32,3 +33,18 @@ serde_json = "1.0.154"
 regex = "1.13.1"
 # Already in the tree through ratatui; used to wrap the transcript by display width.
 unicode-width = "0.2.0"
+# Already in the tree (tokio and crossterm use it); only its features are new.
+# The screen, mouse and keyboard on Windows, for `/computer`. Bindings only, no code.
+windows-sys = { version = "0.61.2", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_GdiPlus",
+    "Win32_Media",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_Threading",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+] }

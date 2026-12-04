@@ -29,7 +29,9 @@ use loops_core::{
     anthropic::Anthropic,
     auth::{self, Credentials},
     backend::{ModelBackend, Router},
+    browser::{self, Browser},
     chat::Thinking,
+    desktop::Desktop,
     lmstudio::{LmStudio, ModelInfo, ModelState},
     tools::ToolSet,
 };
@@ -65,6 +67,13 @@ Options (with --print):
                            (default: the room left in the context window)
       --base-url <url>     the LM Studio server (default: $LOOPS_BASE_URL,
                            else http://localhost:1234)
+      --browser            let the model use a Chrome window of its own:
+                           screenshot, navigate, click, scroll, wait. Each
+                           action is a round, so raise --max-rounds
+      --headless           with --browser: run that Chrome without a window
+      --computer           let the model use this computer's screen, mouse and
+                           keyboard (Windows). Not with --browser. Esc or
+                           moving the mouse stops it
   -h, --help               print this help
 
 Every tool call is allowed without asking.
@@ -121,6 +130,12 @@ pub struct PrintArgs {
     pub max_tokens: Option<u64>,
     /// The LM Studio server; `None` means `$LOOPS_BASE_URL` or the default.
     pub base_url: Option<String>,
+    /// Whether the model gets the browser tools ([`loops_core::browser`]).
+    pub browser: bool,
+    /// Whether the browser runs without a window.
+    pub headless: bool,
+    /// Whether the model gets the screen tools ([`loops_core::desktop`]).
+    pub computer: bool,
 }
 
 /// Parses the arguments after the program name. Options other than `--help`
@@ -137,6 +152,9 @@ pub fn parse(args: &[String]) -> Result<Command> {
     let mut thinking = Thinking::Default;
     let mut max_tokens = None;
     let mut base_url = None;
+    let mut browser = false;
+    let mut headless = false;
+    let mut computer = false;
     let mut resume = None;
     // The first `--print` option seen, for the error if `--print` is missing.
     let mut option = None;
@@ -163,6 +181,9 @@ pub fn parse(args: &[String]) -> Result<Command> {
             }
             "--max-tokens" => max_tokens = Some(positive(arg, value()?)?),
             "--base-url" => base_url = Some(value()?.to_owned()),
+            "--browser" => browser = true,
+            "--headless" => headless = true,
+            "--computer" => computer = true,
             "--resume" => {
                 resume = Some(match args.next_if(|next| !next.starts_with('-')) {
                     Some(id) => Resume::Id(id.clone()),
@@ -189,6 +210,12 @@ pub fn parse(args: &[String]) -> Result<Command> {
     if prompt.trim().is_empty() {
         bail!("--print needs a non-empty prompt");
     }
+    if headless && !browser {
+        bail!("--headless needs --browser");
+    }
+    if computer && browser {
+        bail!("--computer and --browser cannot be used together: their tools share names");
+    }
     Ok(Command::Print(PrintArgs {
         prompt,
         max_rounds,
@@ -198,6 +225,9 @@ pub fn parse(args: &[String]) -> Result<Command> {
         thinking,
         max_tokens,
         base_url,
+        browser,
+        headless,
+        computer,
     }))
 }
 
@@ -425,6 +455,42 @@ pub async fn run(args: PrintArgs) -> Result<u8> {
     };
     let mut agent = Agent::new(backend, tools, Some(default_system_prompt()))
         .with_environment(environment_with(&cwd, instructions.as_ref()));
+    if args.browser {
+        let Some(chrome) = browser::find_chrome() else {
+            eprintln!(
+                "error: no Chrome found: install it, or set {} to a Chrome or Chromium program",
+                browser::CHROME_ENV
+            );
+            return Ok(2);
+        };
+        let Some(profile) = browser::default_profile() else {
+            eprintln!("error: the browser needs a home directory for its profile");
+            return Ok(2);
+        };
+        let window = if args.headless {
+            "no window"
+        } else {
+            "a window"
+        };
+        eprintln!(
+            "loops: browser tools on, {} with {window}",
+            chrome.display()
+        );
+        agent = agent.with_browser(Arc::new(Browser::new(chrome, profile, args.headless)));
+    }
+    if args.computer {
+        let desktop = match Desktop::new() {
+            Ok(desktop) => Arc::new(desktop),
+            Err(err) => {
+                eprintln!("error: {err:#}");
+                return Ok(2);
+            }
+        };
+        let (width, height) = desktop.size();
+        eprintln!("loops: computer use on, the screen as {width}x{height}");
+        agent = agent.with_desktop(desktop);
+    }
+    // After the browser tools, which would raise it: the caller's limit stands.
     agent.max_iterations = args.max_rounds;
     let options = TurnOptions {
         context_length: info.context_length(),

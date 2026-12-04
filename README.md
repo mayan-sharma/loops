@@ -16,6 +16,11 @@ It is written in Rust and ships as a single binary.
   works out what is running on which port, and lists every model it finds.
 - **Tools with a permission prompt.** The model can read and list files freely;
   editing, writing and running commands ask first, with a preview of the change.
+- **A browser of its own.** With `/browser on` the model can open pages in a
+  Chrome window, see them as screenshots, and click, type and scroll.
+- **Your screen.** With `/computer on` the model sees your main screen and
+  uses your mouse and keyboard, in any program, while a glow round the
+  screen shows that it does. Windows only so far.
 - **Readable output.** Replies render as Markdown (headings, lists, tables,
   code blocks), wrapped to the terminal with their indentation kept; tool calls
   are one line each unless they have output worth showing.
@@ -116,6 +121,8 @@ it. A key in `ANTHROPIC_API_KEY` takes precedence over the saved one.
 | `/compact` | summarise the conversation to free the window |
 | `/think [level]` | how much the model thinks: `off`, `low`, `medium`, `high`, `default` |
 | `/max-tokens [n]` | cap each reply at `n` tokens (`off` for no cap) |
+| `/browser [on\|off]` | let the model use a Chrome window of its own |
+| `/computer [on\|off]` | let the model use your screen, mouse and keyboard |
 | `/help` | list commands and keys |
 | `/quit`, `/exit` | exit (also Ctrl+C or Ctrl+D) |
 
@@ -145,6 +152,64 @@ A permission prompt shows what the call would do and offers yes, yes and don't
 ask again, or no. "Don't ask again" lasts for the run; for `bash` it covers
 only that exact command.
 
+### Browser
+
+`/browser on` adds seven tools, for the rest of the run or until `/browser off`:
+
+| Tool | Asks first |
+|---|---|
+| `screenshot`, `scroll`, `wait` | no |
+| `navigate`, `click`, `type`, `key` | yes |
+
+- The model sees the page as a 1280x800 screenshot and clicks by pixel
+  position, so it needs a model that takes images. Each action returns a new
+  screenshot with the page's address, title and scroll position; only the
+  newest three screenshots are kept in the conversation.
+- Chrome (or Edge or Chromium) starts when the model first uses a tool, with
+  its own profile in `~/.loops/browser`: your own tabs and logins are out of
+  its reach, and what the model signs in to there stays for the next run.
+  `/browser off` or quitting closes it.
+- "Don't ask again" for `navigate` covers one site. `navigate` opens `http`
+  and `https` addresses only.
+- `type` types into the field that was clicked; a line break in the text
+  presses Enter. `key` presses a key or several together (`enter`, `ctrl+a`);
+  `alt+left`, `alt+right` and `f5` go back, forward and reload.
+- A page's `alert` or `confirm` dialog is accepted and reported to the model.
+  A link that opens a new tab is followed.
+- A turn may take 50 rounds instead of 20 while the tools are on, since every
+  click is a round.
+
+### Computer use
+
+`/computer on` lets the model use the computer you are sitting at: it sees
+your main screen and moves your mouse and types on your keyboard, in whatever
+programs are open. It adds `screenshot`, `zoom`, `click`, `drag`, `type`,
+`key`, `scroll` and `wait`, the same names and results as the browser tools,
+so the two cannot be on together: turning one on turns the other off.
+
+- **Nothing here asks first.** Turning it on is the one time you are asked;
+  after that the model clicks and types without a prompt. There is no sandbox:
+  it acts in your own session, with your windows and your logins.
+- **You can see it.** While a turn uses the screen its edges glow, in
+  colours that flow round it. The pointer glides to where it clicks, with a
+  light under it, a tail behind it and a ripple from each click. All of it
+  fades when the turn ends.
+- **You can stop it.** Press Esc, click, turn the wheel, or move the mouse
+  more than a nudge: the colour drains from the glow, the pointer's light
+  goes, and every further action of the turn is refused. Esc still reaches
+  the program in front.
+- **Recording it.** Windows keeps that light out of screenshots and screen
+  recordings, the model's included. To film loops at work, start it with
+  `LOOPS_RECORDABLE=1`: recorders then see the light, and it goes dark for
+  an instant at each of the model's screenshots.
+- The model gets the main monitor as a picture at most 1280 pixels wide and
+  clicks by position, so it needs a model that takes images. `zoom` shows it
+  a part of the screen at full size, for small text.
+- Keep loops itself on a second monitor if you have one: the model sees and
+  uses only the main one, and a click on loops's own window would type into it.
+- Windows only so far. Programs running as administrator cannot be driven:
+  Windows drops the input.
+
 ## Sessions
 
 Conversations are saved under `~/.loops/sessions`, grouped by working
@@ -161,8 +226,10 @@ runs one agent turn in the current directory and exits. The final answer goes
 to stdout and a log of the turn to stderr. Every tool call is allowed without
 asking, so use it where that is acceptable. `loops --help` lists the options,
 among them `--max-rounds`, `--timeout`, `--think`, `--max-tokens` and
-`--stats <path>` for a JSON summary. Exit codes: 0 done, 1 the turn failed or
-timed out, 2 setup error.
+`--stats <path>` for a JSON summary. `--browser` adds the browser tools, and
+`--headless` runs that Chrome without a window; `--computer` adds the
+computer-use tools instead. Exit codes: 0 done, 1 the turn
+failed or timed out, 2 setup error.
 
 ## Configuration
 
@@ -171,6 +238,10 @@ timed out, 2 setup error.
 - `ANTHROPIC_API_KEY` overrides the saved key.
 - `LOOPS_BASE_URL` points loops at a different address for the local LM Studio
   server, for one run (from inside a container, for example).
+- `LOOPS_CHROME` names the browser program to run for `/browser`, when Chrome
+  is not installed in the usual place.
+- `LOOPS_RECORDABLE`, set to anything, lets screen recorders see the light
+  `/computer` draws on the screen.
 
 ## Benchmark
 
@@ -181,7 +252,8 @@ that scores loops against other agents on the same model. See
 
 ## Layout
 
-- `crates/loops-core`: model providers, the agent loop, tools and sessions. No UI.
+- `crates/loops-core`: model providers, the agent loop, tools (files, shell,
+  browser, screen) and sessions. No UI.
 - `crates/loops-tui`: the terminal interface and the `loops` binary.
 - `bench/`: the benchmark tasks, agent adapters and runner.
 

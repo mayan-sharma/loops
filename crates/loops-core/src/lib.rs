@@ -4,8 +4,9 @@
 //! [`lmstudio`] and the Anthropic Messages API in [`anthropic`], both behind
 //! the [`backend::ModelBackend`] seam (joined by [`backend::Router`]), and
 //! streamed chat parsing is in [`chat`]. The agent loop is in [`agent`], and
-//! the tools it can run are in [`tools`]. Saved conversations are in
-//! [`session`], saved API keys in [`auth`].
+//! the tools it can run are in [`tools`]; the ones that drive a Chrome window
+//! are in [`browser`], over the connection in [`ws`]. Saved conversations are
+//! in [`session`], saved API keys in [`auth`].
 
 use serde::{Deserialize, Serialize};
 
@@ -13,11 +14,28 @@ pub mod agent;
 pub mod anthropic;
 pub mod auth;
 pub mod backend;
+pub mod browser;
 pub mod chat;
+pub mod desktop;
+pub mod keys;
 pub mod lmstudio;
 pub mod remote;
 pub mod session;
 pub mod tools;
+pub mod ws;
+
+/// How many of a conversation's newest images are kept (see
+/// [`Conversation::forget_images`]). A screenshot is over a thousand tokens,
+/// and only the latest few say anything about the page as it is now.
+pub const IMAGES_KEPT: usize = 3;
+
+/// A rough token count for one image. Anthropic's documentation puts a
+/// screenshot at about 1,000 to 1,800 tokens, depending on its size.
+pub(crate) const IMAGE_TOKENS: u64 = 1_500;
+
+/// Appended to a message whose images [`Conversation::forget_images`] dropped,
+/// so the model knows it can no longer see them.
+const IMAGE_FORGOTTEN: &str = "[image no longer shown: only the newest few are kept]";
 
 /// Who authored a message.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -45,6 +63,15 @@ pub struct ToolCall {
     pub arguments: String,
 }
 
+/// A picture a tool returned, e.g. a screenshot of a web page.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Image {
+    /// What kind of file it is, e.g. `image/png`.
+    pub media_type: String,
+    /// The file's bytes, base64-encoded: the form every model API takes.
+    pub data: String,
+}
+
 /// One turn in a conversation.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Message {
@@ -56,6 +83,10 @@ pub struct Message {
     pub tool_calls: Vec<ToolCall>,
     /// Which call this answers. Set only on [`Role::Tool`] messages.
     pub tool_call_id: Option<String>,
+    /// Pictures that go with `content`. Only [`Role::Tool`] messages have
+    /// any so far: what a tool that looks at something saw.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub images: Vec<Image>,
 }
 
 impl Message {
@@ -66,6 +97,7 @@ impl Message {
             content: content.into(),
             tool_calls: Vec::new(),
             tool_call_id: None,
+            images: Vec::new(),
         }
     }
 
@@ -112,7 +144,8 @@ pub(crate) fn estimate_tokens(chars: usize) -> u64 {
 }
 
 /// [`estimate_tokens`] of what of `message` is sent: its content and its tool
-/// calls' arguments. Harness lines are never sent, so they count as nothing.
+/// calls' arguments, plus [`IMAGE_TOKENS`] for each image. Harness lines are
+/// never sent, so they count as nothing.
 fn estimate_message(message: &Message) -> u64 {
     if message.role == Role::Harness {
         return 0;
@@ -123,6 +156,7 @@ fn estimate_message(message: &Message) -> u64 {
         .map(|call| call.arguments.chars().count())
         .sum();
     estimate_tokens(message.content.chars().count() + arguments)
+        + IMAGE_TOKENS * message.images.len() as u64
 }
 
 impl Conversation {
@@ -167,6 +201,38 @@ impl Conversation {
     /// All messages, oldest first.
     pub fn messages(&self) -> &[Message] {
         &self.messages
+    }
+
+    /// Drops the images of every message older than the ones holding the
+    /// newest `keep` images, and says so at the end of each such message.
+    /// What is stored is then what is sent: an old screenshot costs its
+    /// tokens on every request and shows a page that has since changed.
+    ///
+    /// The token mark, if it covered a dropped image, is lowered by
+    /// [`IMAGE_TOKENS`] for each: a guess, until the next request is counted.
+    pub fn forget_images(&mut self, keep: usize) {
+        let mut newer = 0;
+        let mut dropped = 0;
+        for (index, message) in self.messages.iter_mut().enumerate().rev() {
+            if message.images.is_empty() {
+                continue;
+            }
+            if newer < keep {
+                newer += message.images.len();
+                continue;
+            }
+            if self.mark.is_some_and(|mark| index < mark.messages) {
+                dropped += message.images.len() as u64;
+            }
+            message.images.clear();
+            if !message.content.is_empty() {
+                message.content.push('\n');
+            }
+            message.content.push_str(IMAGE_FORGOTTEN);
+        }
+        if let Some(mark) = &mut self.mark {
+            mark.tokens = mark.tokens.saturating_sub(dropped * IMAGE_TOKENS);
+        }
     }
 
     /// Records that the first `messages` messages measured `tokens` tokens on
